@@ -921,3 +921,28 @@ message queue file system	消息队列文件系统	mqueue 类型的虚拟文件�
 message queue limits	消息队列限制	限制 mq_maxmsg、mq_msgsize 取值及队列总数的内核参数	52
 edge-triggered I/O notification	边沿触发 I/O 通知	仅在状态发生变化时通知的 I/O 通知方式（第 63 章）	52
 signal notification	信号通知	以信号递送实现的消息通知方式，对应 SIGEV_SIGNAL	52
+memory-based semaphore	基于内存的信号量	匿名信号量的别称，sem_t 变量存放在应用分配的内存中	53
+thread-shared semaphore	线程共享信号量	pshared 为 0 时由同一进程的多个线程共享，具进程持久性	53
+process-shared semaphore	进程共享信号量	pshared 非零时置于共享内存区供多个进程共享	53
+semaphore undo feature	信号量撤销特性	System V 信号量 SEM_UNDO 提供的特性，POSIX 信号量不提供对应机制	53
+sem_t	sem_t	POSIX 信号量类型，保留原文	53
+SEM_FAILED	SEM_FAILED	sem_open() 出错时返回的哨兵值，保留原文	53
+SEM_NSEMS_MAX	SEM_NSEMS_MAX	进程可拥有的 POSIX 信号量最大数目，SUSv3 要求至少 256，保留原文	53
+SEM_VALUE_MAX	SEM_VALUE_MAX	POSIX 信号量可到达的最大值，SUSv3 要求至少 32767，保留原文	53
+POSIX shared memory	POSIX 共享内存	POSIX.1b 定义的共享内存 API，无需创建磁盘文件即可共享映射区域	54
+shared memory object	共享内存对象	POSIX 对进程间共享内存区域的称谓，对应 System V 的共享内存段	54
+backing store	后备存储	为共享区域提供持久保存的底层存储，通常是磁盘文件	54
+memory-based file system	基于内存的文件系统	驻留内存的文件系统，Linux 上以 tmpfs 实现 POSIX 共享内存对象	54
+file locking	文件锁定	用文件上的锁来同步进程对文件访问的技术	55
+shared lock	共享锁	flock() 的 LOCK_SH 锁，可被多个进程同时持有	55
+exclusive lock	独占锁	flock() 的 LOCK_EX 锁，同一时刻仅一个进程可持有	55
+BSD file lock	BSD 文件锁	flock() 所加锁的别称，源于 BSD	55
+lock conversion	锁转换	把已有的共享锁改为独占锁或反之的操作	55
+mandatory locking	强制锁定	内核强制 I/O 遵守已有文件锁的机制，区别于劝告性加锁	55
+record lock	记录锁	fcntl() 在文件某一区域上放置的锁	55
+lock conflict	锁冲突	两个进程所持或请求的锁互不兼容的情形	55
+lock inheritance	锁继承	fork() 后子进程是否继承父进程所持文件锁的语义	55
+lock release	锁释放	解锁文件使其他进程可以加锁的操作	55
+lock starvation	锁饥饿	排队锁请求因后来请求不断插队而长期得不到满足	55
+lock file	锁文件	以文件存在与否表示锁状态的约定文件，常为 PID 锁文件	55
+lock list	锁列表	内核为单个文件维护的、记录所有记录锁的数据结构	55

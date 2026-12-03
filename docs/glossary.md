@@ -54,6 +54,7 @@ hide:
 | automatic variable | 自动变量 | C 中函数内的局部变量，随函数调用自动创建、随返回自动消失 | 6 |
 | background job | 后台作业 | 在后台进程组中运行、不能读控制终端的作业 | 34 |
 | background process group | 后台进程组 | 不能从控制终端读写的进程组 | 2 |
+| backing store | 后备存储 | 为共享区域提供持久保存的底层存储，通常是磁盘文件 | 54 |
 | barrier | 屏障 | 使一组线程相互等待、全部到达后才继续的同步原语 | 33 |
 | batch execution | 批处理执行 | SCHED_BATCH 策略的用途 | 35 |
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
@@ -72,6 +73,7 @@ hide:
 | broadcast signal | 广播信号 | 以 kill(-1) 向有权限发送的所有进程发送的信号 | 20 |
 | broken-down time | 分解时间 | 把日历时间拆成年、月、日、时、分、秒等字段的 struct tm | 10 |
 | BSD | BSD | Berkeley Software Distribution | 1 |
+| BSD file lock | BSD 文件锁 | flock() 所加锁的别称，源于 BSD | 55 |
 | bss segment | bss 段 | 未初始化数据段的别称，源自旧汇编助记符 block started by symbol | 6 |
 | buffer cache | 缓冲区高速缓存 | 内核用于缓存磁盘 I/O 的内存区域 | 4 |
 | buffer overrun | 缓冲区溢出 | 输入值或复制的字符串超出已分配的缓冲区空间 | 38 |
@@ -205,6 +207,7 @@ hide:
 | error-diagnostic function | 错误诊断函数 | 本书示例中统一处理错误的函数 | 3 |
 | event queue | 事件队列 | inotify 实例中有序排列的待读事件 | 19 |
 | eventfd object | eventfd 对象 | 由 eventfd() 创建、内核维护 8 字节无符号整数的对象 | 43 |
+| exclusive lock | 独占锁 | flock() 的 LOCK_EX 锁，同一时刻仅一个进程可持有 | 55 |
 | exec operation | exec 操作 | 用任一 exec 系列调用装入新程序的通称 | 27 |
 | execed file | 被执行的文件 | 作为 exec() 参数装入进程内存的可执行文件 | 9 |
 | Executable and Linking Format | 可执行与可链接格式 | ELF，现代 UNIX 实现（含 Linux）采用的可执行文件格式 | 6 |
@@ -228,6 +231,7 @@ hide:
 | file event | 文件事件 | 受监控文件或目录上发生的事件 | 19 |
 | file hole | 文件空洞 | 文件末尾之外写入数据时留下的未分配区域 | 4 |
 | file lock | 文件锁 | 协调多进程对同一文件（或区域）访问的锁 | 43 |
+| file locking | 文件锁定 | 用文件上的锁来同步进程对文件访问的技术 | 55 |
 | file mapping | 文件映射 | 把文件某区域映射到进程虚拟内存 | 2 |
 | file metadata | 文件元数据 | 描述文件属性的数据；总表中已有 metadata（元数据），本章统一作「文件元数据」 | 15 |
 | file offset | 文件偏移量 | 下一次 read/write 的起始位置 | 4 |
@@ -375,8 +379,15 @@ hide:
 | locale category | 区域设置类别 | LC_TIME、LC_NUMERIC 等类别常量 | 10 |
 | locality of reference | 引用局部性 | 程序倾向于集中访问相近或最近访问过的内存地址 | 6 |
 | localization | 本地化 | 使程序在特定区域按当地习惯工作的过程 | 10 |
+| lock conflict | 锁冲突 | 两个进程所持或请求的锁互不兼容的情形 | 55 |
 | lock contention | 锁竞争 | 多个线程争用同一把锁、需要内核介入的情形 | 30 |
+| lock conversion | 锁转换 | 把已有的共享锁改为独占锁或反之的操作 | 55 |
 | lock count | 锁计数 | 递归互斥量中记录同一线程已加锁次数的计数器 | 30 |
+| lock file | 锁文件 | 以文件存在与否表示锁状态的约定文件，常为 PID 锁文件 | 55 |
+| lock inheritance | 锁继承 | fork() 后子进程是否继承父进程所持文件锁的语义 | 55 |
+| lock list | 锁列表 | 内核为单个文件维护的、记录所有记录锁的数据结构 | 55 |
+| lock release | 锁释放 | 解锁文件使其他进程可以加锁的操作 | 55 |
+| lock starvation | 锁饥饿 | 排队锁请求因后来请求不断插队而长期得不到满足 | 55 |
 | log rotation | 日志轮转 | 移走旧日志并让守护进程重开新文件 | 37 |
 | logical block | 逻辑块 | 文件系统分配空间的基本单位，由若干连续物理块组成 | 14 |
 | login accounting | 登录记账 | 记录当前及历史登录与注销的机制 | 40 |
@@ -398,6 +409,7 @@ hide:
 | malloc package | malloc 包 | C 库中 malloc/calloc/realloc/free 等堆内存分配函数的集合 | 7 |
 | manager thread | 管理线程 | LinuxThreads 中负责线程创建与终止的额外线程 | 33 |
 | mandatory file locking | 强制文件锁定 | 由内核强制执行的文件锁 | 5 |
+| mandatory locking | 强制锁定 | 内核强制 I/O 遵守已有文件锁的机制，区别于劝告性加锁 | 55 |
 | many-to-many | 多对多 | M:N 线程实现模型，亦称两级模型 | 33 |
 | many-to-one | 多对一 | M:1 线程实现模型，亦称用户级线程 | 33 |
 | MD5 | MD5 | 可替代 DES 的算法，产生 34 字符、以 $ 开头的串 | 8 |
@@ -408,6 +420,8 @@ hide:
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
 | memory protection | 内存保护 | 通过页表项标记页的可读、可写、可执行属性 | 6 |
 | memory residency | 内存驻留性 | 页当前是否位于物理内存中的状态 | 50 |
+| memory-based file system | 基于内存的文件系统 | 驻留内存的文件系统，Linux 上以 tmpfs 实现 POSIX 共享内存对象 | 54 |
+| memory-based semaphore | 基于内存的信号量 | 匿名信号量的别称，sem_t 变量存放在应用分配的内存中 | 53 |
 | memory-mapped file | 内存映射文件 | 被映射到进程虚拟地址空间的文件 | 49 |
 | memory-mapped I/O | 内存映射 I/O | 通过对映射内存的读写代替 read()/write() 完成文件 I/O | 49 |
 | memory-resident | 驻留内存 | 页面当前位于物理内存中 | 48 |
@@ -542,6 +556,7 @@ hide:
 | POSIX IPC | POSIX IPC | POSIX.1b 定义的消息队列、信号量与共享内存三类 IPC 机制的总称 | 51 |
 | POSIX IPC pathname | POSIX IPC 路径名 | 标识 POSIX IPC 对象的路径名 | 43 |
 | POSIX message queue | POSIX 消息队列 | POSIX IPC 之一，以完整消息为单位交换数据，消息带优先级；支持异步通知 | 52 |
+| POSIX shared memory | POSIX 共享内存 | POSIX.1b 定义的共享内存 API，无需创建磁盘文件即可共享映射区域 | 54 |
 | POSIX threads | POSIX 线程 | 由 POSIX.1c 标准化的线程接口 | 29 |
 | POSIX.1 | POSIX.1 | 基于 UNIX 的接口标准 | 1 |
 | POSIX.1b realtime extensions | POSIX.1b 实时扩展 | 定义 POSIX IPC 机制的标准扩展 | 51 |
@@ -574,6 +589,7 @@ hide:
 | process time | 进程时间 | 进程自创建以来消耗的 CPU 时间 | 10 |
 | process-directed signal | 进程定向信号 | 指向整个进程的信号 | 33 |
 | process-shared mutex | 进程共享互斥量 | 置于进程间共享内存、可供多个进程使用的互斥量 | 33 |
+| process-shared semaphore | 进程共享信号量 | pshared 非零时置于共享内存区供多个进程共享 | 53 |
 | profiling timer | 剖析定时器 | 统计进程所用 CPU 时间的定时器，含用户态与内核态 | 20 |
 | program | 程序 | 描述如何在运行时构造进程的信息集合，与进程相区别 | 6 |
 | program break | 程序中断点 | 堆的顶端边界 | 6 |
@@ -611,6 +627,7 @@ hide:
 | realtime signal | 实时信号 | SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限 | 11 |
 | realtime signal queue | 实时信号队列 | 内核中为实时信号维护、可容纳同一信号多个实例的队列 | 22 |
 | reap | 回收 | 父进程取回已终止子进程的状态并清除其进程表条目 | 26 |
+| record lock | 记录锁 | fcntl() 在文件某一区域上放置的锁 | 55 |
 | record locking | 记录锁定 | fcntl() 对文件区域（记录）加锁的机制 | 43 |
 | recursive bind mount | 递归绑定挂载 | 连同子挂载一并复制的绑定挂载 | 14 |
 | recursive mutex | 递归互斥量 | 以锁计数记录同一线程重入次数，计数归零才真正释放 | 30 |
@@ -667,10 +684,15 @@ hide:
 | segmentation fault | 段错误 | 访问无效内存地址时触发的 SIGSEGV 对应的错误 | 7 |
 | selector | 选择器 | syslog.conf 规则中由 facility.level 构成的部分 | 37 |
 | self-pipe trick | 自管道技巧 | 用管道把信号到达转换为文件描述符可读事件的技术（第 63 章） | 22 |
+| SEM_FAILED | SEM_FAILED | sem_open() 出错时返回的哨兵值，保留原文 | 53 |
+| SEM_NSEMS_MAX | SEM_NSEMS_MAX | 进程可拥有的 POSIX 信号量最大数目，SUSv3 要求至少 256，保留原文 | 53 |
+| sem_t | sem_t | POSIX 信号量类型，保留原文 | 53 |
+| SEM_VALUE_MAX | SEM_VALUE_MAX | POSIX 信号量可到达的最大值，SUSv3 要求至少 32767，保留原文 | 53 |
 | semadj value | 信号量调整值 | SUSv3 将 semadj 译为 semaphore adjustment，即撤销总量 | 47 |
 | semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
 | semaphore set | 信号量集 | semget() 一次创建的一组信号量 | 47 |
 | semaphore set identifier | 信号量集标识符 | semget() 返回的 semid | 47 |
+| semaphore undo feature | 信号量撤销特性 | System V 信号量 SEM_UNDO 提供的特性，POSIX 信号量不提供对应机制 | 53 |
 | semaphore undo structure | 信号量撤销结构 | 存放 semadj 值的内核结构 | 47 |
 | semaphore undo value | 信号量撤销值 | System V 信号量的 semadj 撤销量，随 fork()/exec() 处理不同 | 28 |
 | sembuf structure | sembuf 结构 | semop() 中描述单个信号量操作的结构 | 47 |
@@ -699,10 +721,12 @@ hide:
 | shared anonymous memory mapping | 共享匿名内存映射 | 无对应文件、可在进程间共享的匿名映射 | 48 |
 | shared file mapping | 共享文件映射 | 多进程共享同一文件区域并可写回文件 | 49 |
 | shared library | 共享库 | 运行时加载、可被多个程序共享的库 | 2 |
+| shared lock | 共享锁 | flock() 的 LOCK_SH 锁，可被多个进程同时持有 | 55 |
 | shared mapping | 共享映射 | MAP_SHARED，修改对其他进程可见并写回文件 | 49 |
 | shared memory | 共享内存 | 多个进程映射同一 RAM 页面从而共享数据的通信方式 | 43 |
 | shared memory identifier | 共享内存标识符 | `shmget()` 返回、供后续 `shmat()`/`shmctl()` 使用的句柄 | 48 |
 | shared memory low boundary address | 共享内存低边界地址 | SHMLBA，指定附加地址时需按此常数对齐 | 48 |
+| shared memory object | 共享内存对象 | POSIX 对进程间共享内存区域的称谓，对应 System V 的共享内存段 | 54 |
 | shared memory segment | 共享内存段 | 多个进程共享同一物理内存页的段 | 48 |
 | shared subtree | 共享子树 | 可在挂载命名空间之间受控传播挂载的机制 | 14 |
 | shell | 外壳 | 读取并执行用户命令的命令解释程序 | 2 |
@@ -844,6 +868,7 @@ hide:
 | thread-directed signal | 线程定向信号 | 指向特定线程的信号 | 33 |
 | thread-local storage (TLS) | 线程局部存储 | 每个线程各自独立的一份存储，见 31.4 节 | 28 |
 | thread-safe | 线程安全的 | 函数可被多个线程并发调用而不出错的性质 | 29 |
+| thread-shared semaphore | 线程共享信号量 | pshared 为 0 时由同一进程的多个线程共享，具进程持久性 | 53 |
 | thread-specific data | 线程特有数据 | 每个线程各自私有的一份数据，见 31.3 节 | 29 |
 | thread-specific data (TSD) | 线程特定数据 | 为每个调用线程维护独立变量副本、且不改变函数接口的技术 | 31 |
 | thread-specific data block | 线程特定数据块 | 为单个线程的某个键分配的存储块 | 31 |

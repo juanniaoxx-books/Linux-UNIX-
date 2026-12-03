@@ -124,6 +124,9 @@ nav:
       - 第 50 章　虚拟内存操作: chapters/ch50.md
       - 第 51 章　POSIX IPC 简介: chapters/ch51.md
       - 第 52 章　POSIX 消息队列: chapters/ch52.md
+      - 第 53 章　POSIX 信号量: chapters/ch53.md
+      - 第 54 章　POSIX 共享内存: chapters/ch54.md
+      - 第 55 章　文件锁定: chapters/ch55.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

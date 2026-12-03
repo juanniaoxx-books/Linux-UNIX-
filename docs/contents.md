@@ -581,4 +581,35 @@
 <a href="../chapters/ch52/#529-posix-与-system-v-消息队列的比较">52.9 POSIX 与 System V 消息队列的比较</a>
 <a href="../chapters/ch52/#5210-总结">52.10 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch53/"><span class="toc-ch-no">第 53 章</span><span class="toc-ch-title">POSIX 信号量</span><span class="toc-ch-en">POSIX Semaphores</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch53/#531-概述">53.1 概述</a>
+<a href="../chapters/ch53/#532-命名信号量">53.2 命名信号量</a>
+<a href="../chapters/ch53/#533-信号量操作">53.3 信号量操作</a>
+<a href="../chapters/ch53/#5332-释放信号量">53.3.2 释放信号量</a>
+<a href="../chapters/ch53/#534-匿名信号量">53.4 匿名信号量</a>
+<a href="../chapters/ch53/#535-与其他同步技术的比较">53.5 与其他同步技术的比较</a>
+<a href="../chapters/ch53/#536-信号量限制">53.6 信号量限制</a>
+<a href="../chapters/ch53/#537-总结">53.7 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch54/"><span class="toc-ch-no">第 54 章</span><span class="toc-ch-title">POSIX 共享内存</span><span class="toc-ch-en">POSIX Shared Memory</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch54/#541-概述">54.1 概述</a>
+<a href="../chapters/ch54/#542-创建共享内存对象">54.2 创建共享内存对象</a>
+<a href="../chapters/ch54/#543-使用共享内存对象">54.3 使用共享内存对象</a>
+<a href="../chapters/ch54/#544-移除共享内存对象">54.4 移除共享内存对象</a>
+<a href="../chapters/ch54/#545-共享内存-api-之间的比较">54.5 共享内存 API 之间的比较</a>
+<a href="../chapters/ch54/#546-总结">54.6 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch55/"><span class="toc-ch-no">第 55 章</span><span class="toc-ch-title">文件锁定</span><span class="toc-ch-en">File Locking</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch55/#551-概述">55.1 概述</a>
+<a href="../chapters/ch55/#552-用-flock-加锁">55.2 用 `flock()` 加锁</a>
+<a href="../chapters/ch55/#553-用-fcntl-做记录锁定">55.3 用 `fcntl()` 做记录锁定</a>
+<a href="../chapters/ch55/#554-强制锁定">55.4 强制锁定</a>
+<a href="../chapters/ch55/#555-proclocks-文件">55.5 `/proc/locks` 文件</a>
+<a href="../chapters/ch55/#556-只运行程序的一个实例">55.6 只运行程序的一个实例</a>
+<a href="../chapters/ch55/#557-较旧的加锁技术">55.7 较旧的加锁技术</a>
+<a href="../chapters/ch55/#558-总结">55.8 总结</a>
+</div>
 </div>
