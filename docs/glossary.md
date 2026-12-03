@@ -29,6 +29,7 @@ hide:
 | all-or-nothing | 要么全改要么不改 | setresuid() 等调用对多个 ID 的修改具备的原子语义 | 9 |
 | allocated block | 已分配块 | 已由 malloc() 等返回给调用者、正在使用的内存块 | 7 |
 | allowed capability | 允许能力 | 文件可继承能力的旧称，已废弃 | 39 |
+| alter permission | 修改权限 | 信号量的写权限别称 | 45 |
 | alternate signal stack | 备用信号栈 | 调用信号处理函数时替代标准进程栈使用的内存区域 | 21 |
 | anonymous mapping | 匿名映射 | 无对应文件、页面初始化为 0 的映射 | 2 |
 | anonymous version tag | 匿名版本标签 | 省略版本标签名时版本节点所具有的标签 | 42 |
@@ -38,6 +39,7 @@ hide:
 | application programming interface | 应用编程接口 | API，如 SUSv3 一类只保证源码级可移植性的标准化接口 | 6 |
 | archive | 归档文件 | 静态库的别称，由 ar(1) 创建维护 | 41 |
 | arm a timer | 装填定时器 | 用 timer_settime() 启动定时器 | 23 |
+| associated data structure | 关联数据结构 | 内核为每个 IPC 对象维护的信息结构 | 45 |
 | async-signal-safe | 异步信号安全的 | 可在信号处理函数中安全调用的函数所具备的性质 | 20 |
 | async-signal-safe function | 异步信号安全函数 | 实现保证可从信号处理函数中安全调用的函数 | 21 |
 | asynchronous cancelability | 异步可取消性 | 线程可在任意机器指令处被取消的可取消类型 | 32 |
@@ -95,6 +97,7 @@ hide:
 | child process | 子进程 | 由 fork() 创建的新进程，是父进程的（近乎）精确副本 | 24 |
 | chroot jail | chroot 监牢 | 通过 chroot() 把进程限制在文件系统某一子树中的隔离环境 | 18 |
 | cleanup handler | 清理处理函数 | 线程被取消或经 pthread_exit() 终止时自动执行的函数 | 32 |
+| client message queue | 客户端消息队列 | 客户-服务器模型中每个客户端自建的消息队列 | 46 |
 | client-server | 客户-服务器 | 由客户端与服务器两个进程组成的应用架构 | 2 |
 | clock tick | 时钟滴答 | clock_t 的计时单位；每秒滴答数由 sysconf(_SC_CLK_TCK) 取得 | 10 |
 | close-on-exec flag | 执行时关闭标志 | FD_CLOEXEC，exec 时自动关闭描述符 | 4 |
@@ -109,10 +112,12 @@ hide:
 | compatibility library | 兼容库 | 模拟另一 UNIX 变体行为的库 | 1 |
 | compressed clock ticks | 压缩时钟滴答 | comp_t 类型所表示的浮点式时钟滴答计数（3 位指数 + 13 位尾数） | 28 |
 | compromise | 攻破 | 系统、程序或安全因缺陷或攻击而受损 | 38 |
+| concurrent server | 并发服务器 | 为每个客户端派生新进程（或线程）并行处理的服务器 | 44 |
 | condition variable | 条件变量 | 线程间同步原语 | 2 |
 | condition variable attributes object | 条件变量属性对象 | pthread_condattr_t | 29 |
 | conditional-compilation facility | 条件编译设施 | 按条件选择编译代码的机制 | 1 |
 | conformance test | 一致性测试 | 判定实现是否符合规范的测试 | 1 |
+| connectionless | 无连接 | 内核不记录哪些进程打开了 IPC 对象 | 45 |
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
 | constructor attribute | constructor 属性 | gcc 属性，标记库加载时自动执行的函数 | 42 |
 | container | 容器 | 一种轻量级虚拟化形式，同内核上的进程组彼此隔离 | 28 |
@@ -128,8 +133,10 @@ hide:
 | CPU affinity | CPU 亲和性 | 限制线程只能在特定 CPU 上运行的 Linux 特有属性，见 35.4 节 | 29 |
 | CPU affinity mask | CPU 亲和性掩码 | 用 cpu_set_t 表示的 CPU 集合 | 35 |
 | CPU-time clock | CPU 时间时钟 | 度量进程或线程所消耗 CPU 时间的时钟 | 23 |
+| creator ID | 创建者 ID | 创建对象的进程的有效用户/组 ID，不可变 | 45 |
 | credentials | 凭证 | 进程用户 ID 与组 ID 的简称，同 process credentials | 9 |
 | critical section | 临界区 | 访问共享资源、其执行应具原子性的代码段 | 30 |
+| ctl call | ctl 调用 | 对 IPC 对象执行控制操作的系统调用（msgctl()/semctl()/shmctl()） | 45 |
 | current job | 当前作业 | 最近在前台停止、否则最近在后台启动的作业，记作 %% 或 %+ | 34 |
 | current working directory | 当前工作目录 | 解释相对路径名的基准目录 | 2 |
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
@@ -202,6 +209,7 @@ hide:
 | facility | 设施 | syslog 消息中标识产生程序类别的属性 | 37 |
 | feature test macro | 特性测试宏 | 控制头文件暴露哪些定义的宏 | 3 |
 | field separator | 字段分隔符 | IFS 变量定义、用于把命令切分为词的分隔字符 | 27 |
+| FIFO | FIFO | 命名管道，文件系统中具名的字节流 IPC，任意进程可按权限打开；首次出现作「FIFO（命名管道）」 | 44 |
 | file access mode | 文件访问模式 | O_RDONLY/O_WRONLY/O_RDWR | 4 |
 | file capabilities | 文件能力 | 与可执行文件关联的能力（第 39 章） | 16 |
 | file capability set | 文件能力集 | 与可执行文件关联的能力集，存于 security.capability | 39 |
@@ -217,6 +225,7 @@ hide:
 | file metadata | 文件元数据 | 描述文件属性的数据；总表中已有 metadata（元数据），本章统一作「文件元数据」 | 15 |
 | file offset | 文件偏移量 | 下一次 read/write 的起始位置 | 4 |
 | file permission mask | 文件权限掩码 | st_mode 中为属主/组/其他定义读、写、执行权限的 9 位掩码 | 15 |
+| file server | 文件服务器 | 按客户端请求返回文件内容的服务器程序 | 46 |
 | file system | 文件系统 | 文件与目录的有组织集合 | 14 |
 | file timestamp | 文件时间戳 | st_atime、st_mtime、st_ctime 三类时间戳 | 15 |
 | file tree walk | 文件树遍历 | nftw（new file tree walk）名称的由来，递归走完整棵目录树 | 18 |
@@ -244,6 +253,7 @@ hide:
 | fully buffered | 全缓冲 | stdio 缓冲模式 _IOFBF，按缓冲区大小为单位读写 | 13 |
 | futex | 快速用户空间互斥量 | futex，内核把 ctid 所指位置当作的高效同步原语 | 28 |
 | gather output | 聚集输出 | writev() 把多个缓冲区的数据聚集写出 | 5 |
+| get call | get 调用 | 创建或打开 IPC 对象的系统调用（msgget()/semget()/shmget()） | 45 |
 | global symbol | 全局符号 | 库或程序中定义的函数或变量 | 41 |
 | GNU C Library | GNU C 库 | glibc，Linux 上最常用的 C 库实现 | 3 |
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
@@ -303,7 +313,9 @@ hide:
 | IPC facility | IPC 设施 | 实现进程间通信功能的具体机制 | 43 |
 | IPC identifier | IPC 标识符 | 程序中引用 System V IPC 对象的句柄 | 43 |
 | IPC key | IPC 键 | 标识 System V IPC 对象的整数键值 | 43 |
+| ipc_perm structure | ipc_perm 结构 | 关联数据结构中记录键、属主与权限的子结构 | 45 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
+| iterative server | 迭代服务器 | 同一时刻只处理一个客户端请求、处理完再接受下一个的服务器 | 44 |
 | Java Native Interface | Java 本地接口 | JNI，Java 代码调用共享库中 C 函数的接口 | 41 |
 | jiffy | 节拍 | 软件时钟的计时单位，长度由内核常量 HZ 决定 | 10 |
 | job | 作业 | 命令或管道，作业控制中的调度单位，常与进程组同义 | 34 |
@@ -377,8 +389,11 @@ hide:
 | memory leak | 内存泄漏 | 长期运行的程序持续分配却不释放，导致堆不断增长 | 7 |
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
 | memory protection | 内存保护 | 通过页表项标记页的可读、可写、可执行属性 | 6 |
+| message boundary | 消息边界 | 字节流中区分独立消息的定界概念，管道与 FIFO 均不提供 | 44 |
 | message catalog | 消息目录 | 存放本地化消息的目录 | 10 |
 | message digest | 消息摘要 | MD5 对输入产生的 128 位散列值 | 8 |
+| message queue | 消息队列 | 进程间传递带类型字段消息的 IPC 机制 | 45 |
+| message type | 消息类型 | 消息队列中每条消息携带的整数类型字段 mtype | 46 |
 | metadata | 元数据 | 描述文件属性的数据（属主、权限、大小、时间戳等） | 13 |
 | minimal ACL | 最小 ACL | 仅含 ACL_USER_OBJ、ACL_GROUP_OBJ、ACL_OTHER 三个条目，语义等价于传统权限 | 17 |
 | minor ID | 次设备号 | 在同一大类内唯一标识某具体设备的编号 | 14 |
@@ -389,6 +404,9 @@ hide:
 | mount namespace | 挂载命名空间 | 每进程各自可见的一组挂载点 | 14 |
 | mount point | 挂载点 | 文件系统挂载到目录层级中的位置 | 14 |
 | mount stacking | 挂载堆叠 | 在同一挂载点上叠加多个挂载 | 14 |
+| msgbuf structure | msgbuf 结构 | 消息队列消息的模板结构，含 mtype 与 mtext 成员 | 46 |
+| msginfo structure | msginfo 结构 | IPC_INFO 操作返回的、含消息队列各项限制值的结构 | 46 |
+| msqid_ds structure | msqid_ds 结构 | 消息队列的关联数据结构，记录权限、大小与时间等信息 | 46 |
 | multiprocess | 多进程的 | 由多个进程而非多个线程实现并发 | 29 |
 | multithreaded | 多线程的 | 一个进程内含多个线程 | 29 |
 | mutex | 互斥量 | 线程间同步原语 | 2 |
@@ -439,6 +457,7 @@ hide:
 | out-of-band data | 带外数据 | 亦称紧急数据，socket 上需优先处理的数据 | 20 |
 | output event | 输出事件 | read() 返回的 inotify_event.mask 中可能出现的事件位 | 19 |
 | overrun count | 溢出计数 | 实时信号在被阻塞期间重复生成的次数，存于 si_overrun | 21 |
+| owner ID | 属主 ID | 对象属主的有效用户/组 ID，可经 IPC_SET 修改 | 45 |
 | padding null byte | 填充空字节 | 为使后续 inotify_event 对齐而填充的空字节 | 19 |
 | page | 页 | 虚拟内存被划分成的小而固定大小的单位 | 6 |
 | page boundary | 页边界 | 虚拟内存页的起始地址，程序中断点按页向上取整 | 7 |
@@ -473,6 +492,7 @@ hide:
 | permissions mask | 权限掩码 | 规定属主/组/其他用户权限的位掩码 | 43 |
 | permitted capability set | 许可能力集 | 能力集之一，为有效集的上界 | 39 |
 | physical block | 物理块 | 驱动器可读写的最小信息单位，通常 512 字节 | 14 |
+| pipe | 管道 | 单向字节流 IPC，仅可用于相关进程之间；注意与 pipeline（shell 管道线）区分 | 44 |
 | pipeline | 管道 | 用 | 连接的一组命令，shell 将其放入同一进程组 | 34 |
 | platter | 盘片 | 硬盘中高速旋转的磁性圆盘 | 14 |
 | poll | 轮询 | 以非阻塞方式反复检查事件是否发生 | 26 |
@@ -528,6 +548,7 @@ hide:
 | raw I/O | 裸 I/O | 直接 I/O 的别称，绕过缓冲区高速缓存直接在用户空间与设备间传输数据 | 13 |
 | reacquire privileges | 重新获得特权 | 借助保存的设置用户 ID 恢复有效用户 ID | 38 |
 | read (shared) lock | 读（共享）锁 | 可被任意多个进程同时持有的文件锁 | 43 |
+| read end of pipe | 管道读端 | pipe() 返回的 fd[0]，读取数据的描述符 | 44 |
 | read-ahead | 预读 | 内核在进程需要之前提前将文件后续块读入缓冲区高速缓存的优化 | 13 |
 | read-write lock | 读写锁 | 区分读锁与写锁的同步原语 | 33 |
 | read-write offset | 读写偏移量 | 文件偏移量的别称 | 4 |
@@ -600,6 +621,8 @@ hide:
 | semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
 | semaphore undo value | 信号量撤销值 | System V 信号量的 semadj 撤销量，随 fork()/exec() 处理不同 | 28 |
 | sensitive information | 敏感信息 | 口令等不应留在内存或核心转储中的数据 | 38 |
+| SEQ_MULTIPLIER | SEQ_MULTIPLIER | 标识符计算常数 32768，内核源码中的 IPCMNI | 45 |
+| sequence number | 序号 | 计算 IPC 标识符时使用的递增计数值 | 45 |
 | serialize | 串行化 | 通过互斥使同一时刻只有一个线程能执行某函数 | 31 |
 | session | 会话 | 一组进程组的集合 | 2 |
 | session ID (SID) | 会话 ID | 类型为 pid_t，等于会话首进程的进程 ID | 34 |
@@ -712,6 +735,7 @@ hide:
 | system log daemon | 系统日志守护进程 | syslogd，接收并分发日志消息 | 37 |
 | system option | 系统选项 | 实现可选择支持或不支持的标准特性 | 11 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
+| System V IPC | System V IPC | 消息队列、信号量、共享内存三类机制的总称 | 45 |
 | system-wide capability bounding set | 系统级能力边界集 | 2.6.25 前全系统共用的能力边界集 | 39 |
 | tag qualifier | 标签限定符 | ACL_USER 与 ACL_GROUP 条目中标识具体用户或组的 UID/GID | 17 |
 | tag type | 标签类型 | 条目适用的用户类别：ACL_USER_OBJ/ACL_USER/ACL_GROUP_OBJ/ACL_GROUP/ACL_MASK/ACL_OTHER | 17 |
@@ -818,11 +842,15 @@ hide:
 | watch item | 监控项 | 由路径名与事件掩码组成的监控条目 | 19 |
 | watch list | 监控列表 | inotify 实例中全部监控项的集合 | 19 |
 | watchdog process | 看门狗进程 | 以高实时优先级运行、监视其他进程的进程 | 35 |
+| well-known address | 众所周知地址 | 服务器公开的固定标识（如 FIFO 路径名），客户端据此建立连接 | 44 |
 | wrapper function | 包装函数 | C 库中封装系统调用的函数 | 3 |
 | write (exclusive) lock | 写（独占）锁 | 排他性的文件锁，与任何其他锁互斥 | 43 |
+| write end of pipe | 管道写端 | pipe() 返回的 fd[1]，写入数据的描述符 | 44 |
 | wtmp file | wtmp 文件 | 全部登录与注销的审计线索 | 40 |
 | X/Open | X/Open | X/Open Company，后与 OSF 合并为 The Open Group | 1 |
+| XSI IPC | XSI IPC | SUSv3 XSI 一致性所要求的 System V IPC 的别称 | 45 |
 | Year 2038 problem | 2038 年问题 | 32 位有符号 time_t 在 2038-01-19 溢出的问题 | 10 |
+| zero-length message | 零长度消息 | mtext 长度为 0 的消息，用于纯信号用途 | 46 |
 | zombie | 僵尸进程 | 已终止但父进程尚未 wait() 回收的进程，仅剩进程表条目 | 26 |
 | zombie thread | 僵尸线程 | 未分离且未被连接的已终止线程 | 32 |
 

@@ -115,6 +115,9 @@ nav:
       - 第 41 章　共享库基础: chapters/ch41.md
       - 第 42 章　共享库高级特性: chapters/ch42.md
       - 第 43 章　进程间通信概述: chapters/ch43.md
+      - 第 44 章　管道与 FIFO: chapters/ch44.md
+      - 第 45 章　System V IPC 简介: chapters/ch45.md
+      - 第 46 章　System V 消息队列: chapters/ch46.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

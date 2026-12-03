@@ -812,3 +812,31 @@ file-system persistence	文件系统持久性	IPC 对象信息在系统重启后
 permissions mask	权限掩码	规定属主/组/其他用户权限的位掩码	43
 eventfd object	eventfd 对象	由 eventfd() 创建、内核维护 8 字节无符号整数的对象	43
 reference count	引用计数	内核记录某对象正被多少个进程打开使用的计数	43
+pipe	管道	单向字节流 IPC，仅可用于相关进程之间；注意与 pipeline（shell 管道线）区分	44
+FIFO	FIFO	命名管道，文件系统中具名的字节流 IPC，任意进程可按权限打开；首次出现作「FIFO（命名管道）」	44
+write end of pipe	管道写端	pipe() 返回的 fd[1]，写入数据的描述符	44
+read end of pipe	管道读端	pipe() 返回的 fd[0]，读取数据的描述符	44
+message boundary	消息边界	字节流中区分独立消息的定界概念，管道与 FIFO 均不提供	44
+well-known address	众所周知地址	服务器公开的固定标识（如 FIFO 路径名），客户端据此建立连接	44
+iterative server	迭代服务器	同一时刻只处理一个客户端请求、处理完再接受下一个的服务器	44
+concurrent server	并发服务器	为每个客户端派生新进程（或线程）并行处理的服务器	44
+System V IPC	System V IPC	消息队列、信号量、共享内存三类机制的总称	45
+XSI IPC	XSI IPC	SUSv3 XSI 一致性所要求的 System V IPC 的别称	45
+message queue	消息队列	进程间传递带类型字段消息的 IPC 机制	45
+get call	get 调用	创建或打开 IPC 对象的系统调用（msgget()/semget()/shmget()）	45
+ctl call	ctl 调用	对 IPC 对象执行控制操作的系统调用（msgctl()/semctl()/shmctl()）	45
+associated data structure	关联数据结构	内核为每个 IPC 对象维护的信息结构	45
+ipc_perm structure	ipc_perm 结构	关联数据结构中记录键、属主与权限的子结构	45
+creator ID	创建者 ID	创建对象的进程的有效用户/组 ID，不可变	45
+owner ID	属主 ID	对象属主的有效用户/组 ID，可经 IPC_SET 修改	45
+alter permission	修改权限	信号量的写权限别称	45
+connectionless	无连接	内核不记录哪些进程打开了 IPC 对象	45
+SEQ_MULTIPLIER	SEQ_MULTIPLIER	标识符计算常数 32768，内核源码中的 IPCMNI	45
+sequence number	序号	计算 IPC 标识符时使用的递增计数值	45
+message type	消息类型	消息队列中每条消息携带的整数类型字段 mtype	46
+msgbuf structure	msgbuf 结构	消息队列消息的模板结构，含 mtype 与 mtext 成员	46
+msqid_ds structure	msqid_ds 结构	消息队列的关联数据结构，记录权限、大小与时间等信息	46
+msginfo structure	msginfo 结构	IPC_INFO 操作返回的、含消息队列各项限制值的结构	46
+client message queue	客户端消息队列	客户-服务器模型中每个客户端自建的消息队列	46
+file server	文件服务器	按客户端请求返回文件内容的服务器程序	46
+zero-length message	零长度消息	mtext 长度为 0 的消息，用于纯信号用途	46

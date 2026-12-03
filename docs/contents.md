@@ -472,4 +472,43 @@
 <a href="../chapters/ch43/#434-各项-ipc-设施的比较">43.4 各项 IPC 设施的比较</a>
 <a href="../chapters/ch43/#435-总结">43.5 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch44/"><span class="toc-ch-no">第 44 章</span><span class="toc-ch-title">管道与 FIFO</span><span class="toc-ch-en">Pipes and FIFOs</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch44/#441-概述">44.1 概述</a>
+<a href="../chapters/ch44/#442-创建和使用管道">44.2 创建和使用管道</a>
+<a href="../chapters/ch44/#443-管道作为进程同步的方法">44.3 管道作为进程同步的方法</a>
+<a href="../chapters/ch44/#444-用管道连接过滤器">44.4 用管道连接过滤器</a>
+<a href="../chapters/ch44/#445-通过管道与-shell-命令通信popen">44.5 通过管道与 shell 命令通信：popen()</a>
+<a href="../chapters/ch44/#446-管道与-stdio-缓冲">44.6 管道与 stdio 缓冲</a>
+<a href="../chapters/ch44/#447-fifo">44.7 FIFO</a>
+<a href="../chapters/ch44/#448-使用-fifo-的客户-服务器应用">44.8 使用 FIFO 的客户-服务器应用</a>
+<a href="../chapters/ch44/#449-非阻塞-io">44.9 非阻塞 I/O</a>
+<a href="../chapters/ch44/#4410-管道和-fifo-上-read-与-write-的语义">44.10 管道和 FIFO 上 read() 与 write() 的语义</a>
+<a href="../chapters/ch44/#4411-总结">44.11 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch45/"><span class="toc-ch-no">第 45 章</span><span class="toc-ch-title">System V IPC 简介</span><span class="toc-ch-en">Introduction to System V IPC</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch45/#451-api-概述">45.1 API 概述</a>
+<a href="../chapters/ch45/#452-ipc-键">45.2 IPC 键</a>
+<a href="../chapters/ch45/#453-关联数据结构与对象权限">45.3 关联数据结构与对象权限</a>
+<a href="../chapters/ch45/#454-ipc-标识符与客户-服务器应用程序">45.4 IPC 标识符与客户-服务器应用程序</a>
+<a href="../chapters/ch45/#455-system-v-ipc-get-调用采用的算法">45.5 System V IPC get 调用采用的算法</a>
+<a href="../chapters/ch45/#456-ipcs-与-ipcrm-命令">45.6 ipcs 与 ipcrm 命令</a>
+<a href="../chapters/ch45/#457-获取所有-ipc-对象的列表">45.7 获取所有 IPC 对象的列表</a>
+<a href="../chapters/ch45/#458-ipc-限制">45.8 IPC 限制</a>
+<a href="../chapters/ch45/#459-总结">45.9 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch46/"><span class="toc-ch-no">第 46 章</span><span class="toc-ch-title">System V 消息队列</span><span class="toc-ch-en">System V Message Queues</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch46/#461-创建或打开一个消息队列">46.1 创建或打开一个消息队列</a>
+<a href="../chapters/ch46/#462-消息的交换">46.2 消息的交换</a>
+<a href="../chapters/ch46/#463-消息队列控制操作">46.3 消息队列控制操作</a>
+<a href="../chapters/ch46/#464-消息队列关联数据结构">46.4 消息队列关联数据结构</a>
+<a href="../chapters/ch46/#465-消息队列限制">46.5 消息队列限制</a>
+<a href="../chapters/ch46/#466-显示系统上所有的消息队列">46.6 显示系统上所有的消息队列</a>
+<a href="../chapters/ch46/#467-基于消息队列的客户-服务器编程">46.7 基于消息队列的客户-服务器编程</a>
+<a href="../chapters/ch46/#468-使用消息队列的文件服务器应用程序">46.8 使用消息队列的文件服务器应用程序</a>
+<a href="../chapters/ch46/#469-system-v-消息队列的缺点">46.9 System V 消息队列的缺点</a>
+<a href="../chapters/ch46/#4610-总结">46.10 总结</a>
+</div>
 </div>
