@@ -69,4 +69,42 @@
 <a href="../chapters/ch05/#512-创建临时文件">5.12 创建临时文件</a>
 <a href="../chapters/ch05/#513-小结">5.13 小结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch06/"><span class="toc-ch-no">第 6 章</span><span class="toc-ch-title">进程</span><span class="toc-ch-en">Processes</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch06/#61-进程与程序">6.1 进程与程序</a>
+<a href="../chapters/ch06/#62-进程-id-与父进程-id">6.2 进程 ID 与父进程 ID</a>
+<a href="../chapters/ch06/#63-进程的内存布局">6.3 进程的内存布局</a>
+<a href="../chapters/ch06/#64-虚拟内存管理">6.4 虚拟内存管理</a>
+<a href="../chapters/ch06/#65-栈与栈帧">6.5 栈与栈帧</a>
+<a href="../chapters/ch06/#66-命令行参数argcargv">6.6 命令行参数（argc、argv）</a>
+<a href="../chapters/ch06/#67-环境列表">6.7 环境列表</a>
+<a href="../chapters/ch06/#68-执行非局部跳转setjmp-与-longjmp">6.8 执行非局部跳转：setjmp() 与 longjmp()</a>
+<a href="../chapters/ch06/#69-小结">6.9 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch07/"><span class="toc-ch-no">第 7 章</span><span class="toc-ch-title">内存分配</span><span class="toc-ch-en">Memory Allocation</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch07/#71-在堆上分配内存">7.1 在堆上分配内存</a>
+<a href="../chapters/ch07/#72-在栈上分配内存alloca">7.2 在栈上分配内存：`alloca()`</a>
+<a href="../chapters/ch07/#73-小结">7.3 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch08/"><span class="toc-ch-no">第 8 章</span><span class="toc-ch-title">用户与组</span><span class="toc-ch-en">Users and Groups</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch08/#81-口令文件etcpasswd">8.1 口令文件：`/etc/passwd`</a>
+<a href="../chapters/ch08/#82-影子口令文件etcshadow">8.2 影子口令文件：`/etc/shadow`</a>
+<a href="../chapters/ch08/#83-组文件etcgroup">8.3 组文件：`/etc/group`</a>
+<a href="../chapters/ch08/#84-获取用户与组信息">8.4 获取用户与组信息</a>
+<a href="../chapters/ch08/#85-口令加密与用户认证">8.5 口令加密与用户认证</a>
+<a href="../chapters/ch08/#86-小结">8.6 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch09/"><span class="toc-ch-no">第 9 章</span><span class="toc-ch-title">进程凭证</span><span class="toc-ch-en">Process Credentials</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch09/#91-实际用户-id-与实际组-id">9.1 实际用户 ID 与实际组 ID</a>
+<a href="../chapters/ch09/#92-有效用户-id-与有效组-id">9.2 有效用户 ID 与有效组 ID</a>
+<a href="../chapters/ch09/#93-set-user-id-程序与-set-group-id-程序">9.3 set-user-ID 程序与 set-group-ID 程序</a>
+<a href="../chapters/ch09/#94-保存的设置用户-id-与保存的设置组-id">9.4 保存的设置用户 ID 与保存的设置组 ID</a>
+<a href="../chapters/ch09/#95-文件系统用户-id-与文件系统组-id">9.5 文件系统用户 ID 与文件系统组 ID</a>
+<a href="../chapters/ch09/#96-附加组-id">9.6 附加组 ID</a>
+<a href="../chapters/ch09/#97-获取与修改进程凭证">9.7 获取与修改进程凭证</a>
+<a href="../chapters/ch09/#98-小结">9.8 小结</a>
+</div>
 </div>

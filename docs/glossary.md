@@ -13,22 +13,39 @@ hide:
 | English | 中文 | 说明 | 章 |
 |---|---|---|---|
 | /proc file system | /proc 文件系统 | 以文件形式暴露内核数据结构的虚拟文件系统 | 2 |
+| aligned memory | 对齐内存 | 起始地址按指定 2 的幂边界对齐而分配的内存 | 7 |
+| alignment | 对齐 | 内存起始地址为某个指定倍数的性质 | 7 |
+| all-or-nothing | 要么全改要么不改 | setresuid() 等调用对多个 ID 的修改具备的原子语义 | 9 |
+| allocated block | 已分配块 | 已由 malloc() 等返回给调用者、正在使用的内存块 | 7 |
 | anonymous mapping | 匿名映射 | 无对应文件、页面初始化为 0 的映射 | 2 |
 | ANSI C | ANSI C | 1989 年 ANSI 的 C 语言标准（C89） | 1 |
+| application binary interface | 应用二进制接口 | ABI，规定二进制程序运行时如何与内核或库交换信息的规则集 | 6 |
+| application programming interface | 应用编程接口 | API，如 SUSv3 一类只保证源码级可移植性的标准化接口 | 6 |
 | atomic | 原子的 | 不可被中断、要么全做要么不做 | 4 |
 | atomicity | 原子性 | 操作的原子性质 | 4 |
 | Austin CSRG | Austin CSRG | 负责合并 POSIX 与 SUS 的工作组 | 1 |
+| authenticate | 认证 | 验证用户所声称的身份 | 8 |
+| automatic variable | 自动变量 | C 中函数内的局部变量，随函数调用自动创建、随返回自动消失 | 6 |
 | background process group | 后台进程组 | 不能从控制终端读写的进程组 | 2 |
+| best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
+| binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
 | block | 块 | 文件系统分配磁盘空间的基本单位 | 4 |
 | BSD | BSD | Berkeley Software Distribution | 1 |
+| bss segment | bss 段 | 未初始化数据段的别称，源自旧汇编助记符 block started by symbol | 6 |
 | buffer cache | 缓冲区高速缓存 | 内核用于缓存磁盘 I/O 的内存区域 | 4 |
 | calendar time | 日历时间 | 自某个标准时点（UNIX 纪元）起度量的时间 | 2 |
+| call linkage information | 调用链接信息 | 栈帧中保存的程序计数器等 CPU 寄存器副本 | 6 |
+| CAP_FOWNER | CAP_FOWNER | 允许进程为任意文件设置 set-user-ID/set-group-ID 位的能力 | 9 |
+| CAP_SETGID | CAP_SETGID | 允许进程任意修改其组 ID 的能力 | 9 |
+| CAP_SETUID | CAP_SETUID | 允许进程任意修改其用户 ID 的能力 | 9 |
 | capability | 能力 | Linux 2.2 起将超级用户特权细分成的单元 | 2 |
 | client-server | 客户-服务器 | 由客户端与服务器两个进程组成的应用架构 | 2 |
 | close-on-exec flag | 执行时关闭标志 | FD_CLOEXEC，exec 时自动关闭描述符 | 4 |
+| coalesce | 合并 | 把相邻的空闲块合并为一个更大的空闲块 | 7 |
 | command interpreter | 命令解释器 | 读取并执行用户命令的程序 | 2 |
 | command-line argument | 命令行参数 | 运行程序时在命令行提供的词 | 2 |
 | command-line option | 命令行选项 | 以连字符开头的命令行参数 | 3 |
+| comment | 注释 | /etc/passwd 第五字段，passwd 结构的 pw_gecos，源自 GECOS | 8 |
 | compatibility library | 兼容库 | 模拟另一 UNIX 变体行为的库 | 1 |
 | condition variable | 条件变量 | 线程间同步原语 | 2 |
 | conditional-compilation facility | 条件编译设施 | 按条件选择编译代码的机制 | 1 |
@@ -36,20 +53,27 @@ hide:
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
 | controlling terminal | 控制终端 | 与会话关联、至多一个会话可占用的终端 | 2 |
 | core dump | 核心转储 | 进程异常终止时生成的内存转储文件 | 3 |
+| credentials | 凭证 | 进程用户 ID 与组 ID 的简称，同 process credentials | 9 |
 | current working directory | 当前工作目录 | 解释相对路径名的基准目录 | 2 |
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
 | dangling link | 悬空链接 | 指向不存在文件的符号链接 | 2 |
 | default access control list | 默认访问控制列表 | 父目录上的可选 ACL，影响新文件权限 | 4 |
+| DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
 | directory | 目录 | 内容为文件名及对应引用表的特殊文件 | 2 |
 | directory part | 目录部分 | 路径名中最后一个斜杠之前的部分 | 2 |
 | directory permissions | 目录权限 | 影响能否访问或创建目录中的文件 | 4 |
 | distribution | 发行版 | Linux 内核与用户态软件的组合与分发 | 1 |
+| dynamic data structure | 动态数据结构 | 大小仅在运行时才能确定的数据结构，如链表、二叉树 | 7 |
 | dynamic linker | 动态链接器 | 运行时加载共享库并完成符号解析的程序 | 2 |
 | effective user ID | 有效用户 ID | 决定进程访问受保护资源权限的用户 ID | 2 |
 | elapsed time | 经过时间 | 自进程起点等固定时点起度量的时间 | 2 |
+| encrypted password | 加密口令 | 经 crypt() 单向变换后存放的口令串 | 8 |
 | environment list | 环境列表 | 进程用户空间内存中维护的环境变量集合 | 2 |
+| environment variable | 环境变量 | 环境列表中 name=value 字符串的 name 部分 | 6 |
 | errno | errno | 全局整数变量，保留原文 | 3 |
 | error-diagnostic function | 错误诊断函数 | 本书示例中统一处理错误的函数 | 3 |
+| execed file | 被执行的文件 | 作为 exec() 参数装入进程内存的可执行文件 | 9 |
+| Executable and Linking Format | 可执行与可链接格式 | ELF，现代 UNIX 实现（含 Linux）采用的可执行文件格式 | 6 |
 | feature test macro | 特性测试宏 | 控制头文件暴露哪些定义的宏 | 3 |
 | file access mode | 文件访问模式 | O_RDONLY/O_WRONLY/O_RDWR | 4 |
 | file creation flags | 文件创建标志 | 影响 open() 行为、不可读取或修改 | 4 |
@@ -59,55 +83,97 @@ hide:
 | file hole | 文件空洞 | 文件末尾之外写入数据时留下的未分配区域 | 4 |
 | file mapping | 文件映射 | 把文件某区域映射到进程虚拟内存 | 2 |
 | file offset | 文件偏移量 | 下一次 read/write 的起始位置 | 4 |
+| file-system group ID | 文件系统组 ID | Linux 特有，文件系统操作中与文件系统用户 ID 配对使用 | 9 |
+| file-system IDs | 文件系统 ID | 文件系统用户 ID 与文件系统组 ID 的合称 | 9 |
+| file-system user ID | 文件系统用户 ID | Linux 特有，与附加组 ID 一起决定文件系统操作权限 | 9 |
 | filter | 过滤器 | 从标准输入读取、变换后写到标准输出的程序 | 2 |
 | FIPS | 联邦信息处理标准 | Federal Information Processing Standard | 1 |
+| first-fit | 首次适应 | 扫描空闲列表时取第一个足够大的块的策略 | 7 |
 | foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
+| free block | 空闲块 | 位于空闲列表中、尚未分配出去的内存块 | 7 |
+| free list | 空闲列表 | 由 free() 释放、可供后续 malloc() 复用的内存块链表 | 7 |
 | free software | 自由软件 | 与「免费」不同，强调使用/修改/再分发自由 | 1 |
 | gather output | 聚集输出 | writev() 把多个缓冲区的数据聚集写出 | 5 |
 | GNU C Library | GNU C 库 | glibc，Linux 上最常用的 C 库实现 | 3 |
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
 | GPL | GNU 通用公共许可证 | GNU General Public License | 1 |
+| group file | 组文件 | /etc/group，每行四个冒号分隔字段 | 8 |
 | group ID | 组 ID | GID，组的数字标识 | 2 |
+| group membership | 组成员身份 | 用户属于某个组的关系 | 8 |
+| group password | 组口令 | 组的可选口令，现极少使用 | 8 |
 | hard limit | 硬限制 | 软限制最多可调整到的上限 | 2 |
 | hard link | 硬链接 | 目录中「文件名 + 指针」形式的链接 | 2 |
+| hashing function | 散列函数 | 如 MD5 一类的复杂哈希函数 | 8 |
 | header file | 头文件 | 声明函数原型与常量的文件 | 3 |
+| heap | 堆 | 运行时可动态分配变量内存的区域 | 6 |
+| high-water mark | 高水位标记 | 程序运行期间程序中断点曾达到的最高位置 | 7 |
+| home directory | 主目录 | 登录后用户的初始目录，成为 HOME 环境变量的值 | 8 |
 | i-node | i-node | 索引节点，保留原文 | 5 |
 | i-node table | i-node 表 | 记录文件系统内所有文件的 i-node | 5 |
 | implementation standard | 实现标准 | 由具体 UNIX 实现（BSD/SVR4）事实形成的标准 | 1 |
 | independent software vendor | 独立软件供应商 | ISV，独立开发和销售软件的公司 | 1 |
 | init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
+| initialized data segment | 已初始化数据段 | 存放显式初始化的全局与静态变量，值从可执行文件读入 | 6 |
+| inline code | 内联代码 | 由编译器直接展开、无需函数调用开销的代码 | 7 |
 | interprocess communication | 进程间通信 | IPC，进程之间交换数据与同步动作的机制 | 2 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
 | job control | 作业控制 | shell 中同时执行和操作多个命令的交互功能 | 2 |
 | journaling file system | 日志文件系统 | 记录变更日志的文件系统 | 1 |
 | kernel | 内核 | 操作系统的核心 | 1 |
 | kernel mode | 内核态 | CPU 可访问用户空间与内核空间的运行模式 | 2 |
+| kernel stack | 内核栈 | 内核内存中每进程一块，供系统调用内部函数执行时用作栈 | 6 |
 | large file | 大文件 | 超出 32 位可表示范围的文件 | 5 |
 | Large File Summit | 大文件峰会 | LFS，扩展 SUSv2 以支持大文件 | 5 |
 | large file support | 大文件支持 | 32 位系统上访问大文件的机制 | 4 |
+| LDAP | 轻量目录访问协议 | Lightweight Directory Access Protocol，网络目录服务 | 8 |
 | LFS | LFS | Large File Summit 的缩写 | 5 |
 | library function | 库函数 | 标准 C 库中的函数 | 3 |
 | link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
+| locality of reference | 引用局部性 | 程序倾向于集中访问相近或最近访问过的内存地址 | 6 |
+| login name | 登录名 | 用户登录时输入的唯一名称；username 为同义俗称 | 8 |
 | login shell | 登录 shell | 用户登录时创建以运行 shell 的进程 | 2 |
 | LSB | Linux 标准库 | Linux Standard Base，Linux 的二进制兼容标准 | 1 |
 | lvalue | 左值 | 指代一块存储区域的表达式 | 3 |
 | macro | 宏 | C 预处理器的文本替换机制 | 3 |
 | mainline kernel | 主线内核 | Torvalds 维护的官方 Linux 内核 | 1 |
+| malloc debugging library | malloc 调试库 | 提供与 malloc 包相同的 API、额外检查内存分配错误的库 | 7 |
+| malloc family of functions | malloc 函数族 | malloc 包中用于分配和释放堆内存的一组函数 | 7 |
+| malloc package | malloc 包 | C 库中 malloc/calloc/realloc/free 等堆内存分配函数的集合 | 7 |
 | mandatory file locking | 强制文件锁定 | 由内核强制执行的文件锁 | 5 |
+| MD5 | MD5 | 可替代 DES 的算法，产生 34 字符、以 $ 开头的串 | 8 |
+| memory leak | 内存泄漏 | 长期运行的程序持续分配却不释放，导致堆不断增长 | 7 |
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
+| memory protection | 内存保护 | 通过页表项标记页的可读、可写、可执行属性 | 6 |
+| message digest | 消息摘要 | MD5 对输入产生的 128 位散列值 | 8 |
 | mutex | 互斥量 | 线程间同步原语 | 2 |
+| name-value pair | 名-值对 | 环境列表中 name=value 形式的信息单元 | 6 |
+| Network Information System | 网络信息系统 | 原文作 Network Information System (NIS)，在网络中分发口令等信息；标准名亦作 Network Information Service | 8 |
+| NGROUPS_MAX | NGROUPS_MAX | 进程可隶属的附加组数量上限，2.6.4 起为 65536 | 9 |
 | nonblocking | 非阻塞 | 不因等待而挂起的调用方式 | 3 |
 | nonblocking I/O | 非阻塞 I/O | 由 O_NONBLOCK 标志启用 | 5 |
 | nonblocking mode | 非阻塞模式 | O_NONBLOCK，I/O 不阻塞 | 4 |
+| nonlocal goto | 非局部跳转 | 从当前函数跳转到另一函数中某位置的跳转 | 6 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
+| off-by-one error | 差一错误 | 循环或指针运算中多访问或少访问一个字节的错误 | 7 |
+| one-way encryption | 单向加密 | 无法由密文反推明文的变换 | 8 |
 | open file description | 打开的文件描述 | 内核中记录打开文件全部信息的结构 | 5 |
 | open file handle | 打开文件句柄 | 打开文件表表项的别称 | 5 |
 | open file status flags | 打开文件状态标志 | 可用 fcntl() F_GETFL/F_SETFL 读写 | 4 |
 | open file table | 打开文件表 | 系统级的打开的文件描述表 | 5 |
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
+| page | 页 | 虚拟内存被划分成的小而固定大小的单位 | 6 |
+| page boundary | 页边界 | 虚拟内存页的起始地址，程序中断点按页向上取整 | 7 |
+| page fault | 缺页异常 | 进程引用未驻留页时内核挂起进程、从磁盘装入该页 | 6 |
+| page frame | 页框 | RAM 中与页等大的物理内存单元 | 6 |
+| page table | 页表 | 每进程一张，描述各虚拟页在 RAM 或磁盘上的位置 | 6 |
+| paged memory management unit | 分页内存管理单元 | PMMU，把虚拟地址翻译为物理地址并通告缺页的硬件 | 6 |
 | parent process ID | 父进程 ID | PPID，创建该进程的进程标识 | 2 |
 | partial write | 部分写 | write() 未能写完请求的全部字节 | 5 |
+| password | 口令 | 全章统一译「口令」，不译「密码」 | 8 |
+| password aging | 口令时效 | 强制用户定期更换口令的可选特性 | 8 |
+| password file | 口令文件 | /etc/passwd，每个用户账户一行 | 8 |
+| password shadowing | 口令遮蔽 | 把加密口令移入 /etc/shadow 的机制；启用后 /etc/passwd 口令字段惯例为 x | 8 |
 | pathname | 路径名 | 由斜杠分隔的文件名序列 | 2 |
 | PDP-7 | PDP-7 | DEC 小型机，第一个 UNIX 的运行平台 | 1 |
 | pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
@@ -117,9 +183,13 @@ hide:
 | preemptive multitasking | 抢占式多任务 | 由内核决定进程何时获得 CPU 及使用时长的多任务方式 | 2 |
 | privileged process | 特权进程 | 有效用户 ID 为 0、绕过权限检查的进程 | 2 |
 | process | 进程 | 运行中的程序实例 | 2 |
+| process credentials | 进程凭证 | 进程关联的一组用户 ID 与组 ID 的统称 | 9 |
 | process group | 进程组 | 一组相关进程，共享进程组标识 | 2 |
 | process group leader | 进程组组长 | 进程组中其 PID 成为进程组 ID 的进程 | 2 |
 | process ID | 进程 ID | PID，进程的唯一整数标识 | 2 |
+| program | 程序 | 描述如何在运行时构造进程的信息集合，与进程相区别 | 6 |
+| program break | 程序中断点 | 堆的顶端边界 | 6 |
+| program counter | 程序计数器 | 指向下一条待执行机器语言指令的寄存器 | 6 |
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
 | race condition | 竞争条件 | 结果异常地取决于进程获得 CPU 的相对顺序 | 5 |
 | race hazard | 竞争风险 | 竞争条件的别称 | 5 |
@@ -127,15 +197,32 @@ hide:
 | real time | 实时（日历/经过时间） | 指日历时间或经过时间 | 2 |
 | real user ID | 实际用户 ID | 标识进程所属用户的用户 ID | 2 |
 | realtime | 实时（系统/应用） | 保证在截止期限内响应的系统或应用 | 2 |
+| reentrant | 可重入的 | 函数不依赖静态分配内存等共享状态、可被重入的性质 | 6 |
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
+| resident set | 驻留集 | 某时刻驻留于物理内存页框中的页的集合 | 6 |
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
+| salt | 盐值 | crypt() 的 2 字符参数，扰动算法以抵御预计算攻击 | 8 |
+| saved group ID | 保存的组 ID | saved set-group-ID 的同义简称 | 9 |
+| saved set IDs | 保存的设置 ID | saved set-user-ID 与 saved set-group-ID 的合称 | 9 |
+| saved set-group-ID | 保存的设置组 ID | 执行程序时从有效组 ID 复制而来，供 set-group-ID 程序暂存特权 | 9 |
+| saved set-user-ID | 保存的设置用户 ID | 执行程序时从有效用户 ID 复制而来，供 set-user-ID 程序暂存特权 | 9 |
+| saved user ID | 保存的用户 ID | saved set-user-ID 的同义简称 | 9 |
 | scatter input | 分散输入 | readv() 把读到的数据分散到多个缓冲区 | 5 |
 | scatter-gather I/O | 分散-聚集 I/O | 一次系统调用在多个缓冲区间传输数据 | 5 |
 | segment | 段 | 进程的逻辑分区：文本、数据、堆、栈 | 2 |
+| segmentation fault | 段错误 | 访问无效内存地址时触发的 SIGSEGV 对应的错误 | 7 |
 | semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
 | session | 会话 | 一组进程组的集合 | 2 |
 | session leader | 会话首进程 | 创建会话、其 PID 成为会话 ID 的进程 | 2 |
+| set-group-ID permission bit | set-group-ID 权限位 | 可执行文件上的特殊权限位，由 chmod g+s 设置 | 9 |
+| set-group-ID program | set-group-ID 程序 | 执行时把进程有效组 ID 置为可执行文件属组 ID 的程序 | 9 |
+| set-user-ID permission bit | set-user-ID 权限位 | 可执行文件上的特殊权限位，由 chmod u+s 设置 | 9 |
+| set-user-ID program | set-user-ID 程序 | 执行时把进程有效用户 ID 置为可执行文件属主 ID 的程序；沿用 c2 保留原文 | 9 |
+| set-user-ID-root | set-user-ID-root 程序 | 由 root 拥有的 set-user-ID 程序，运行时取得超级用户特权 | 9 |
+| shadow group file | 影子组文件 | /etc/gshadow，存放组口令 | 8 |
+| shadow password | 影子口令 | 存放在影子口令文件中的加密口令 | 8 |
+| shadow password file | 影子口令文件 | /etc/shadow，仅特权程序可读 | 8 |
 | shared library | 共享库 | 运行时加载、可被多个程序共享的库 | 2 |
 | shell | 外壳 | 读取并执行用户命令的命令解释程序 | 2 |
 | shell script | shell 脚本 | 包含 shell 命令的文本文件 | 2 |
@@ -147,18 +234,27 @@ hide:
 | SMP | 对称多处理 | Symmetric Multiprocessing | 1 |
 | soft limit | 软限制 | 限制进程实际可消耗资源量的限值 | 2 |
 | sparsely populated file | 稀疏文件 | 含大量空洞、占用磁盘块少于名义大小的文件 | 4 |
+| spatial locality | 空间局部性 | 倾向于访问与最近访问地址邻近的内存 | 6 |
 | stable branch | 稳定分支 | 内核开发中的稳定版本线 | 1 |
+| stack | 栈 | 随函数调用与返回动态增减、由栈帧组成的段 | 6 |
+| stack frame | 栈帧 | 每次函数调用分配，保存局部变量、实参、返回值与调用链接信息 | 6 |
+| stack overflow | 栈溢出 | 栈空间耗尽，调用 alloca() 时行为不可预测 | 7 |
+| stack pointer | 栈指针 | 跟踪栈顶当前位置的专用寄存器 | 6 |
 | standard C library | 标准 C 库 | C 语言标准规定的函数库 | 3 |
 | standard error | 标准错误 | 文件描述符 2 | 2 |
 | standard input | 标准输入 | 文件描述符 0 | 2 |
 | standard output | 标准输出 | 文件描述符 1 | 2 |
 | static library | 静态库 | 编译目标模块的结构化集合 | 2 |
+| statically allocated | 静态分配 | 返回的指针指向静态缓冲区，后续调用会覆盖 | 8 |
+| statically allocated memory | 静态分配内存 | 位于已初始化或未初始化数据段，其存在独立于函数调用 | 6 |
 | stdio library | stdio 库 | C 标准 I/O 函数库 | 2 |
 | superuser | 超级用户 | 用户 ID 为 0、通常登录名为 root 的用户 | 2 |
 | supplementary group ID | 附加组 ID | 进程所属的额外组的 ID | 2 |
 | SUSv3 | SUSv3 | 单一 UNIX 规范第 3 版，等同 POSIX.1-2001 | 1 |
 | SUSv4 | SUSv4 | 单一 UNIX 规范第 4 版，等同 POSIX.1-2008 | 1 |
 | swap area | 交换区 | 用于补充 RAM 的预留磁盘空间 | 2 |
+| swap file | 交换文件 | 换出页可能泄露明文口令 | 8 |
+| symbolic identifier | 符号标识符 | 人类可读的名称，与数字 ID 相对 | 8 |
 | symbolic link | 符号链接 | 含有另一文件名的特殊标记文件 | 2 |
 | synchronized I/O data integrity completion | 同步 I/O 数据完整性完成 | O_DSYNC 的语义 | 4 |
 | synchronized write | 同步写 | O_SYNC，数据落盘后 write() 才返回 | 5 |
@@ -167,20 +263,32 @@ hide:
 | system data type | 系统数据类型 | SUSv3 规定的标准 typedef 类型 | 3 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
+| temporal locality | 时间局部性 | 倾向于在不久后再次访问刚访问过的地址 | 6 |
 | temporary file | 临时文件 | 程序运行期间使用、结束后删除的文件 | 5 |
 | termination status | 终止状态 | 进程终止时留给父进程检查的小非负整数 | 2 |
+| text segment | 文本段 | 存放程序机器语言指令、只读且可共享的内存段 | 6 |
 | The Open Group | The Open Group | UNIX 商标持有者 | 1 |
 | thread | 线程 | 共享同一虚拟内存与数据的执行流 | 2 |
+| tracing | 跟踪 | 把内存分配函数的调用记录到文件以供事后分析 | 7 |
 | transitional LFS API | 过渡性 LFS API | 以 64 为后缀的函数访问大文件的旧接口 | 5 |
 | trap | 陷阱 | 陷入内核的机器指令机制 | 3 |
 | trap handler | 陷阱处理程序 | 内核处理陷阱的例程 | 3 |
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
+| uninitialized data segment | 未初始化数据段 | 存放未显式初始化的全局与静态变量，程序启动前由系统清零 | 6 |
 | universal I/O model | 通用 I/O 模型 | open/read/write/close 一组系统调用 | 4 |
 | UNIX | UNIX | 操作系统家族与商标名，保留原文 | 1 |
+| unprivileged process | 非特权进程 | 有效用户 ID 非零、须遵守内核权限检查的进程 | 9 |
+| unwinding the stack | 栈展开 | longjmp() 丢弃中间各函数栈帧、重置栈指针的过程 | 6 |
+| user account | 用户账户 | 口令文件中的一条用户记录 | 8 |
+| user authentication | 用户认证 | 依据用户名与口令验证身份 | 8 |
 | user ID | 用户 ID | UID，用户的数字标识 | 2 |
+| user list | 用户列表 | 组文件第四字段，逗号分隔的用户名 | 8 |
 | user mode | 用户态 | CPU 只能访问用户空间的运行模式 | 2 |
+| user stack | 用户栈 | 进程用户空间中的栈，与内核栈相区别 | 6 |
+| username | 用户名 | 登录名的俗称，正文中与 login name 区分使用 | 8 |
 | virtual file system | 虚拟文件系统 | 以文件接口暴露内核对象的文件系统 | 2 |
 | virtual memory | 虚拟内存 | 进程独占的虚拟地址空间抽象 | 2 |
+| virtual memory management | 虚拟内存管理 | 利用引用局部性高效使用 CPU 与 RAM 的技术 | 6 |
 | wrapper function | 包装函数 | C 库中封装系统调用的函数 | 3 |
 | X/Open | X/Open | X/Open Company，后与 OSF 合并为 The Open Group | 1 |
 

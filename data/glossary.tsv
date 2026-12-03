@@ -170,3 +170,111 @@ mandatory file locking	强制文件锁定	由内核强制执行的文件锁	5
 temporary file	临时文件	程序运行期间使用、结束后删除的文件	5
 partial write	部分写	write() 未能写完请求的全部字节	5
 synchronized write	同步写	O_SYNC，数据落盘后 write() 才返回	5
+program	程序	描述如何在运行时构造进程的信息集合，与进程相区别	6
+binary format identification	二进制格式标识	程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息	6
+Executable and Linking Format	可执行与可链接格式	ELF，现代 UNIX 实现（含 Linux）采用的可执行文件格式	6
+application binary interface	应用二进制接口	ABI，规定二进制程序运行时如何与内核或库交换信息的规则集	6
+application programming interface	应用编程接口	API，如 SUSv3 一类只保证源码级可移植性的标准化接口	6
+text segment	文本段	存放程序机器语言指令、只读且可共享的内存段	6
+initialized data segment	已初始化数据段	存放显式初始化的全局与静态变量，值从可执行文件读入	6
+uninitialized data segment	未初始化数据段	存放未显式初始化的全局与静态变量，程序启动前由系统清零	6
+bss segment	bss 段	未初始化数据段的别称，源自旧汇编助记符 block started by symbol	6
+stack	栈	随函数调用与返回动态增减、由栈帧组成的段	6
+stack frame	栈帧	每次函数调用分配，保存局部变量、实参、返回值与调用链接信息	6
+automatic variable	自动变量	C 中函数内的局部变量，随函数调用自动创建、随返回自动消失	6
+heap	堆	运行时可动态分配变量内存的区域	6
+program break	程序中断点	堆的顶端边界	6
+statically allocated memory	静态分配内存	位于已初始化或未初始化数据段，其存在独立于函数调用	6
+reentrant	可重入的	函数不依赖静态分配内存等共享状态、可被重入的性质	6
+virtual memory management	虚拟内存管理	利用引用局部性高效使用 CPU 与 RAM 的技术	6
+locality of reference	引用局部性	程序倾向于集中访问相近或最近访问过的内存地址	6
+spatial locality	空间局部性	倾向于访问与最近访问地址邻近的内存	6
+temporal locality	时间局部性	倾向于在不久后再次访问刚访问过的地址	6
+page	页	虚拟内存被划分成的小而固定大小的单位	6
+page frame	页框	RAM 中与页等大的物理内存单元	6
+resident set	驻留集	某时刻驻留于物理内存页框中的页的集合	6
+page fault	缺页异常	进程引用未驻留页时内核挂起进程、从磁盘装入该页	6
+page table	页表	每进程一张，描述各虚拟页在 RAM 或磁盘上的位置	6
+paged memory management unit	分页内存管理单元	PMMU，把虚拟地址翻译为物理地址并通告缺页的硬件	6
+memory protection	内存保护	通过页表项标记页的可读、可写、可执行属性	6
+kernel stack	内核栈	内核内存中每进程一块，供系统调用内部函数执行时用作栈	6
+user stack	用户栈	进程用户空间中的栈，与内核栈相区别	6
+call linkage information	调用链接信息	栈帧中保存的程序计数器等 CPU 寄存器副本	6
+program counter	程序计数器	指向下一条待执行机器语言指令的寄存器	6
+stack pointer	栈指针	跟踪栈顶当前位置的专用寄存器	6
+environment variable	环境变量	环境列表中 name=value 字符串的 name 部分	6
+name-value pair	名-值对	环境列表中 name=value 形式的信息单元	6
+nonlocal goto	非局部跳转	从当前函数跳转到另一函数中某位置的跳转	6
+unwinding the stack	栈展开	longjmp() 丢弃中间各函数栈帧、重置栈指针的过程	6
+dynamic data structure	动态数据结构	大小仅在运行时才能确定的数据结构，如链表、二叉树	7
+malloc package	malloc 包	C 库中 malloc/calloc/realloc/free 等堆内存分配函数的集合	7
+malloc family of functions	malloc 函数族	malloc 包中用于分配和释放堆内存的一组函数	7
+free list	空闲列表	由 free() 释放、可供后续 malloc() 复用的内存块链表	7
+free block	空闲块	位于空闲列表中、尚未分配出去的内存块	7
+allocated block	已分配块	已由 malloc() 等返回给调用者、正在使用的内存块	7
+coalesce	合并	把相邻的空闲块合并为一个更大的空闲块	7
+first-fit	首次适应	扫描空闲列表时取第一个足够大的块的策略	7
+best-fit	最佳适应	扫描空闲列表时取大小最接近需求的块的策略	7
+page boundary	页边界	虚拟内存页的起始地址，程序中断点按页向上取整	7
+high-water mark	高水位标记	程序运行期间程序中断点曾达到的最高位置	7
+memory leak	内存泄漏	长期运行的程序持续分配却不释放，导致堆不断增长	7
+segmentation fault	段错误	访问无效内存地址时触发的 SIGSEGV 对应的错误	7
+off-by-one error	差一错误	循环或指针运算中多访问或少访问一个字节的错误	7
+malloc debugging library	malloc 调试库	提供与 malloc 包相同的 API、额外检查内存分配错误的库	7
+tracing	跟踪	把内存分配函数的调用记录到文件以供事后分析	7
+stack overflow	栈溢出	栈空间耗尽，调用 alloca() 时行为不可预测	7
+alignment	对齐	内存起始地址为某个指定倍数的性质	7
+aligned memory	对齐内存	起始地址按指定 2 的幂边界对齐而分配的内存	7
+inline code	内联代码	由编译器直接展开、无需函数调用开销的代码	7
+login name	登录名	用户登录时输入的唯一名称；username 为同义俗称	8
+username	用户名	登录名的俗称，正文中与 login name 区分使用	8
+user account	用户账户	口令文件中的一条用户记录	8
+password	口令	全章统一译「口令」，不译「密码」	8
+encrypted password	加密口令	经 crypt() 单向变换后存放的口令串	8
+password file	口令文件	/etc/passwd，每个用户账户一行	8
+shadow password file	影子口令文件	/etc/shadow，仅特权程序可读	8
+shadow password	影子口令	存放在影子口令文件中的加密口令	8
+password shadowing	口令遮蔽	把加密口令移入 /etc/shadow 的机制；启用后 /etc/passwd 口令字段惯例为 x	8
+shadow group file	影子组文件	/etc/gshadow，存放组口令	8
+group file	组文件	/etc/group，每行四个冒号分隔字段	8
+group password	组口令	组的可选口令，现极少使用	8
+user list	用户列表	组文件第四字段，逗号分隔的用户名	8
+group membership	组成员身份	用户属于某个组的关系	8
+home directory	主目录	登录后用户的初始目录，成为 HOME 环境变量的值	8
+comment	注释	/etc/passwd 第五字段，passwd 结构的 pw_gecos，源自 GECOS	8
+symbolic identifier	符号标识符	人类可读的名称，与数字 ID 相对	8
+one-way encryption	单向加密	无法由密文反推明文的变换	8
+salt	盐值	crypt() 的 2 字符参数，扰动算法以抵御预计算攻击	8
+message digest	消息摘要	MD5 对输入产生的 128 位散列值	8
+hashing function	散列函数	如 MD5 一类的复杂哈希函数	8
+user authentication	用户认证	依据用户名与口令验证身份	8
+authenticate	认证	验证用户所声称的身份	8
+password aging	口令时效	强制用户定期更换口令的可选特性	8
+statically allocated	静态分配	返回的指针指向静态缓冲区，后续调用会覆盖	8
+swap file	交换文件	换出页可能泄露明文口令	8
+Network Information System	网络信息系统	原文作 Network Information System (NIS)，在网络中分发口令等信息；标准名亦作 Network Information Service	8
+LDAP	轻量目录访问协议	Lightweight Directory Access Protocol，网络目录服务	8
+DES	数据加密标准	Data Encryption Standard，历史 UNIX 口令加密算法	8
+MD5	MD5	可替代 DES 的算法，产生 34 字符、以 $ 开头的串	8
+process credentials	进程凭证	进程关联的一组用户 ID 与组 ID 的统称	9
+saved set-user-ID	保存的设置用户 ID	执行程序时从有效用户 ID 复制而来，供 set-user-ID 程序暂存特权	9
+saved set-group-ID	保存的设置组 ID	执行程序时从有效组 ID 复制而来，供 set-group-ID 程序暂存特权	9
+saved user ID	保存的用户 ID	saved set-user-ID 的同义简称	9
+saved group ID	保存的组 ID	saved set-group-ID 的同义简称	9
+saved set IDs	保存的设置 ID	saved set-user-ID 与 saved set-group-ID 的合称	9
+file-system user ID	文件系统用户 ID	Linux 特有，与附加组 ID 一起决定文件系统操作权限	9
+file-system group ID	文件系统组 ID	Linux 特有，文件系统操作中与文件系统用户 ID 配对使用	9
+file-system IDs	文件系统 ID	文件系统用户 ID 与文件系统组 ID 的合称	9
+set-user-ID program	set-user-ID 程序	执行时把进程有效用户 ID 置为可执行文件属主 ID 的程序；沿用 c2 保留原文	9
+set-group-ID program	set-group-ID 程序	执行时把进程有效组 ID 置为可执行文件属组 ID 的程序	9
+set-user-ID permission bit	set-user-ID 权限位	可执行文件上的特殊权限位，由 chmod u+s 设置	9
+set-group-ID permission bit	set-group-ID 权限位	可执行文件上的特殊权限位，由 chmod g+s 设置	9
+set-user-ID-root	set-user-ID-root 程序	由 root 拥有的 set-user-ID 程序，运行时取得超级用户特权	9
+unprivileged process	非特权进程	有效用户 ID 非零、须遵守内核权限检查的进程	9
+credentials	凭证	进程用户 ID 与组 ID 的简称，同 process credentials	9
+execed file	被执行的文件	作为 exec() 参数装入进程内存的可执行文件	9
+all-or-nothing	要么全改要么不改	setresuid() 等调用对多个 ID 的修改具备的原子语义	9
+NGROUPS_MAX	NGROUPS_MAX	进程可隶属的附加组数量上限，2.6.4 起为 65536	9
+CAP_SETUID	CAP_SETUID	允许进程任意修改其用户 ID 的能力	9
+CAP_SETGID	CAP_SETGID	允许进程任意修改其组 ID 的能力	9
+CAP_FOWNER	CAP_FOWNER	允许进程为任意文件设置 set-user-ID/set-group-ID 位的能力	9
