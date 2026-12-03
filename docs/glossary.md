@@ -45,6 +45,7 @@ hide:
 | background job | 后台作业 | 在后台进程组中运行、不能读控制终端的作业 | 34 |
 | background process group | 后台进程组 | 不能从控制终端读写的进程组 | 2 |
 | barrier | 屏障 | 使一组线程相互等待、全部到达后才继续的同步原语 | 33 |
+| batch execution | 批处理执行 | SCHED_BATCH 策略的用途 | 35 |
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
 | binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
 | bind mount | 绑定挂载 | 把目录或文件挂载到层级中另一位置的机制 | 14 |
@@ -107,6 +108,7 @@ hide:
 | core dump file | 核心转储文件 | 进程终止时生成的内存映像文件；总表已有 core dump（核心转储），本章侧重文件实体 | 22 |
 | core pattern | 核心转储文件名模板 | /proc/sys/kernel/core_pattern 中控制核心转储文件命名与位置的模板 | 22 |
 | CPU affinity | CPU 亲和性 | 限制线程只能在特定 CPU 上运行的 Linux 特有属性，见 35.4 节 | 29 |
+| CPU affinity mask | CPU 亲和性掩码 | 用 cpu_set_t 表示的 CPU 集合 | 35 |
 | CPU-time clock | CPU 时间时钟 | 度量进程或线程所消耗 CPU 时间的时钟 | 23 |
 | credentials | 凭证 | 进程用户 ID 与组 ID 的简称，同 process credentials | 9 |
 | critical section | 临界区 | 访问共享资源、其执行应具原子性的代码段 | 30 |
@@ -165,6 +167,7 @@ hide:
 | ext2 extended file attributes | ext2 扩展文件属性 | i-node 标志的别称 | 15 |
 | extended ACL | 扩展 ACL | 额外含 ACL_USER、ACL_GROUP、ACL_MASK 条目的 ACL | 17 |
 | extended attribute (EA) | 扩展属性 | 以名–值对形式关联到文件 i-node 的元数据，Linux 2.6 起支持 | 16 |
+| facility | 设施 | syslog 消息中标识产生程序类别的属性 | 37 |
 | feature test macro | 特性测试宏 | 控制头文件暴露哪些定义的宏 | 3 |
 | field separator | 字段分隔符 | IFS 变量定义、用于把命令切分为词的分隔字符 | 27 |
 | file access mode | 文件访问模式 | O_RDONLY/O_WRONLY/O_RDWR | 4 |
@@ -172,6 +175,7 @@ hide:
 | file creation flags | 文件创建标志 | 影响 open() 行为、不可读取或修改 | 4 |
 | file descriptor | 文件描述符 | 引用打开文件的（通常较小的）非负整数 | 2 |
 | file descriptor flag | 文件描述符标志 | 每个描述符私有，如 close-on-exec | 5 |
+| file descriptor leak | 文件描述符泄漏 | 程序未关闭已打开的文件描述符 | 37 |
 | file descriptor table | 文件描述符表 | 每个进程一张 | 5 |
 | file event | 文件事件 | 受监控文件或目录上发生的事件 | 19 |
 | file hole | 文件空洞 | 文件末尾之外写入数据时留下的未分配区域 | 4 |
@@ -192,8 +196,10 @@ hide:
 | flush | 冲刷 | 将缓冲数据写入下一层（内核缓冲或磁盘） | 13 |
 | foreground job | 前台作业 | 在前台进程组中运行、可读写控制终端的作业 | 34 |
 | foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
+| fork bomb | fork 炸弹 | 通过不断 fork 耗尽系统资源的程序 | 35 |
 | fork handler | fork 处理函数 | pthread_atfork() 注册的 prepare/parent/child 三阶段函数 | 33 |
 | format specifier | 格式说明符 | core_pattern 中以 % 开头、运行时被替换为具体值的片段 | 22 |
+| format-string attack | 格式化字符串攻击 | 把用户输入直接当作格式串所导致的攻击 | 37 |
 | fragmentation | 碎片 | 空闲磁盘空间被切成大量过小而无法利用的碎片 | 14 |
 | free block | 空闲块 | 位于空闲列表中、尚未分配出去的内存块 | 7 |
 | free list | 空闲列表 | 由 free() 释放、可供后续 malloc() 复用的内存块链表 | 7 |
@@ -215,6 +221,8 @@ hide:
 | hangup | 挂断 | 终端连接中断的事件，通常伴随 SIGHUP | 34 |
 | hard limit | 硬限制 | 软限制最多可调整到的上限 | 2 |
 | hard link | 硬链接 | 目录中「文件名 + 指针」形式的链接 | 2 |
+| hard page fault | 硬缺页 | 需要从磁盘读入页面才能解决的缺页 | 36 |
+| hard realtime | 硬实时 | 要求保证最大响应时间，需内核额外支持 | 35 |
 | hardware clock | 硬件时钟 | 计算机体系结构内置、供内核度量时间的时钟 | 10 |
 | hardware exception | 硬件异常 | 硬件检测到错误并通知内核，内核据此向相关进程发送信号 | 20 |
 | hardware-generated signal | 硬件生成信号 | 由硬件异常（如除以零、非法内存访问）同步产生的信号 | 22 |
@@ -244,11 +252,13 @@ hide:
 | input event | 输入事件 | 可经 inotify_add_watch() 的 mask 指定的事件位 | 19 |
 | install a signal handler | 安装信号处理函数 | 即建立（establish）信号处理函数，通知内核在信号递送时调用之 | 20 |
 | internationalization | 国际化 | 使程序可适配多种语言与区域的过程，常缩写为 I18N | 10 |
+| Internet superserver daemon | 因特网超级服务器守护进程 | inetd，按端口启动相应服务器程序 | 37 |
 | interpreter | 解释器 | 读入文本形式的命令并执行它们的程序，与编译器相对 | 27 |
 | interpreter script | 解释器脚本 | 以 #! 行指明解释器的可执行文本文件 | 27 |
 | interprocess communication | 进程间通信 | IPC，进程之间交换数据与同步动作的机制 | 2 |
 | interruptible process sleep | 可中断进程睡眠 | TASK_INTERRUPTIBLE 状态，进程等待事件时可被信号唤醒 | 22 |
 | interval timer | 间隔定时器 | 在未来某一时点到期、此后可选地按固定间隔重复到期的定时器 | 23 |
+| involuntary context switch | 非自愿上下文切换 | 因更高优先级进程就绪或时间片耗尽而切换 | 36 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
 | jiffy | 节拍 | 软件时钟的计时单位，长度由内核常量 HZ 决定 | 10 |
 | job | 作业 | 命令或管道，作业控制中的调度单位，常与进程组同义 | 34 |
@@ -261,10 +271,12 @@ hide:
 | journal | 日志 | 日志文件系统中记录元数据更新的磁盘文件 | 14 |
 | journaling file system | 日志文件系统 | 记录变更日志的文件系统 | 1 |
 | kernel | 内核 | 操作系统的核心 | 1 |
+| kernel log daemon | 内核日志守护进程 | klogd，收集 printk() 产生的内核消息 | 37 |
 | kernel mode | 内核态 | CPU 可访问用户空间与内核空间的运行模式 | 2 |
 | kernel scheduling entity | 内核调度实体 | KSE，内核对之分配 CPU 与其他资源的单位 | 33 |
 | kernel scheduling entity (KSE) | 内核调度实体 | 内核调度器所处理的对象，线程与进程均为 KSE | 28 |
 | kernel stack | 内核栈 | 内核内存中每进程一块，供系统调用内部函数执行时用作栈 | 6 |
+| kernel thread | 内核线程 | 内核代码的一部分，在 ps 中名字带方括号 | 37 |
 | kernel-level thread | 内核级线程 | 1:1 模型中每个线程映射一个 KSE 的线程 | 33 |
 | large file | 大文件 | 超出 32 位可表示范围的文件 | 5 |
 | Large File Summit | 大文件峰会 | LFS，扩展 SUSv2 以支持大文件 | 5 |
@@ -272,6 +284,7 @@ hide:
 | LD_ASSUME_KERNEL | LD_ASSUME_KERNEL | 动态链接器环境变量，用于指定假定的内核版本 | 33 |
 | LDAP | 轻量目录访问协议 | Lightweight Directory Access Protocol，网络目录服务 | 8 |
 | leap second | 闰秒 | 为使人历与回归年一致而偶尔插入的 1 秒 | 10 |
+| level | 级别 | syslog 消息的严重程度（priority） | 37 |
 | LFS | LFS | Large File Summit 的缩写 | 5 |
 | library function | 库函数 | 标准 C 库中的函数 | 3 |
 | lightweight virtualization | 轻量级虚拟化 | 与容器相关、各隔离环境共享同一内核的虚拟化 | 28 |
@@ -286,6 +299,7 @@ hide:
 | localization | 本地化 | 使程序在特定区域按当地习惯工作的过程 | 10 |
 | lock contention | 锁竞争 | 多个线程争用同一把锁、需要内核介入的情形 | 30 |
 | lock count | 锁计数 | 递归互斥量中记录同一线程已加锁次数的计数器 | 30 |
+| log rotation | 日志轮转 | 移走旧日志并让守护进程重开新文件 | 37 |
 | logical block | 逻辑块 | 文件系统分配空间的基本单位，由若干连续物理块组成 | 14 |
 | login name | 登录名 | 用户登录时输入的唯一名称；username 为同义俗称 | 8 |
 | login shell | 登录 shell | 用户登录时创建以运行 shell 的进程 | 2 |
@@ -333,6 +347,7 @@ hide:
 | Network Time Protocol | 网络时间协议 | NTP，用于同步系统时钟的协议 | 10 |
 | NGPT | 下一代 POSIX 线程 | Next Generation POSIX Threads，IBM 的 M:N 实现，已停止开发 | 33 |
 | NGROUPS_MAX | NGROUPS_MAX | 进程可隶属的附加组数量上限，2.6.4 起为 65536 | 9 |
+| nice value | nice 值 | 即谦让值；nice 一词源于对其他进程「友善」，降低优先级 | 35 |
 | NIS domain name | NIS 域名 | 由 setdomainname() 设置的主机 NIS 域名，不同于 DNS 域名 | 12 |
 | node name | 节点名 | utsname.nodename 字段，通常为 DNS 域名中的主机名前缀 | 12 |
 | non-job-control shell | 非作业控制 shell | 不支持作业控制的 shell，如传统 Bourne shell | 34 |
@@ -415,6 +430,7 @@ hide:
 | process accounting | 进程记账 | 内核在每个进程终止时写入记账记录的特性 | 28 |
 | process accounting file | 进程记账文件 | 保存记账记录的系统级文件，如 /var/log/pacct | 28 |
 | process attribute | 进程属性 | 进程的地址空间、凭证、信号、定时器等诸项状态 | 28 |
+| process count limit | 进程数限制 | 按真实用户 ID 统计的进程（线程）数量上限 | 36 |
 | process credentials | 进程凭证 | 进程关联的一组用户 ID 与组 ID 的统称 | 9 |
 | process group | 进程组 | 一组相关进程，共享进程组标识 | 2 |
 | process group ID (PGID) | 进程组 ID | 类型为 pid_t，等于进程组组长的进程 ID | 34 |
@@ -422,6 +438,7 @@ hide:
 | process group lifetime | 进程组生存期 | 从组长创建进程组到最后一个成员离开的期间 | 34 |
 | process ID | 进程 ID | PID，进程的唯一整数标识 | 2 |
 | process image | 进程映像 | exec 时由可执行文件各段构造出的进程内存布局 | 27 |
+| process resource usage | 进程资源使用 | getrusage() 统计的进程资源消耗 | 36 |
 | process time | 进程时间 | 进程自创建以来消耗的 CPU 时间 | 10 |
 | process-directed signal | 进程定向信号 | 指向整个进程的信号 | 33 |
 | process-shared mutex | 进程共享互斥量 | 置于进程间共享内存、可供多个进程使用的互斥量 | 33 |
@@ -434,6 +451,7 @@ hide:
 | pthread_atfork() | pthread_atfork() | 注册 fork 处理函数的调用，保留原文 | 33 |
 | PTHREAD_CANCELED | PTHREAD_CANCELED | 保留原文；被取消线程经 pthread_join() 返回的特殊线程返回值 | 32 |
 | Pthreads | Pthreads | POSIX 线程的常用称谓，保留原文 | 29 |
+| quantum | 时间配额 | 时间片的同义词 | 35 |
 | queue limit | 队列限制 | 内核对 inotify 事件队列等资源设置的限制 | 19 |
 | queued signal | 排队信号 | 已生成并存入队列、等待多次递送的实时信号实例 | 22 |
 | race condition | 竞争条件 | 结果异常地取决于进程获得 CPU 的相对顺序 | 5 |
@@ -447,6 +465,9 @@ hide:
 | real-time clock | 实时时钟 | 度量墙上时钟时间、可设置的时钟（CLOCK_REALTIME）；区别于 real-time timer（实时定时器） | 23 |
 | real-time timer | 实时定时器 | 按墙上时钟时间计时的定时器，由 alarm()/setitimer() 设置；区别于 realtime signal | 20 |
 | realtime | 实时（系统/应用） | 保证在截止期限内响应的系统或应用 | 2 |
+| realtime scheduling | 实时调度 | POSIX 实时进程调度扩展 | 35 |
+| realtime scheduling group | 实时调度组 | 内核 2.6.25 引入、由 CONFIG_RT_GROUP_SCHED 配置 | 35 |
+| realtime scheduling priority | 实时调度优先级 | 实时调度策略下进程可设置的优先级 | 36 |
 | realtime signal | 实时信号 | SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限 | 11 |
 | realtime signal queue | 实时信号队列 | 内核中为实时信号维护、可容纳同一信号多个实例的队列 | 22 |
 | reap | 回收 | 父进程取回已终止子进程的状态并清除其进程表条目 | 26 |
@@ -455,9 +476,11 @@ hide:
 | reentrancy | 可重入性 | 函数不依赖全局/静态共享状态、可被重入的性质；形容词见总表 reentrant | 31 |
 | reentrant | 可重入的 | 函数不依赖静态分配内存等共享状态、可被重入的性质 | 6 |
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
+| reinitialize | 重新初始化 | 如收到 SIGHUP 后重读配置、重开日志 | 37 |
 | release | 释放 | 与 unlock 同义的术语：交出互斥量的锁 | 30 |
 | reserved block | 保留块 | 为超级用户预留的文件系统块 | 14 |
 | resident set | 驻留集 | 某时刻驻留于物理内存页框中的页的集合 | 6 |
+| resident set size | 驻留集大小 | 进程当前驻留物理内存的页集合大小 | 36 |
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | restart of interrupted system call | 被中断系统调用的重启 | 信号处理函数返回后内核自动重启慢系统调用的机制，由 SA_RESTART 控制 | 22 |
 | restricted deletion flag | 受限删除标志 | 目录 sticky 位的现代用途：仅属主或目录属主可删除/更名文件 | 15 |
@@ -465,8 +488,10 @@ hide:
 | root directory | 根目录 | 决定绝对路径名解释起点的进程属性；亦指文件系统的 / | 18 |
 | rotational latency | 旋转延迟 | 等待目标扇区转到磁头下方所需时间 | 14 |
 | round-robin time-sharing | 轮转分时调度 | 按时间片轮流分配 CPU 的调度算法 | 10 |
+| run queue | 运行队列 | 每个 CPU 各自的就绪进程队列 | 35 |
 | runtime increasable value | 运行时可增值 | 有固定最小值、但特定系统可在运行时提高的限制 | 11 |
 | runtime invariant value | 运行时不变值 | 对实现固定、但可能不确定而省略于 limits.h 的限制 | 11 |
+| rusage | rusage 结构 | 保存 getrusage() 结果的结构体，保留原文 | 36 |
 | SA_NODEFER | SA_NODEFER | sigaction 标志，执行处理器期间不阻塞该信号，保留原文 | 21 |
 | SA_ONSTACK | SA_ONSTACK | sigaction 标志，在备用栈上创建处理器栈帧，保留原文 | 21 |
 | SA_RESTART | SA_RESTART | sigaction 标志，自动重启被打断的系统调用，保留原文 | 21 |
@@ -480,6 +505,8 @@ hide:
 | scalar type | 标量类型 | 整数、指针等只表示单个值的类型 | 25 |
 | scatter input | 分散输入 | readv() 把读到的数据分散到多个缓冲区 | 5 |
 | scatter-gather I/O | 分散-聚集 I/O | 一次系统调用在多个缓冲区间传输数据 | 5 |
+| scheduling policy | 调度策略 | 如 SCHED_OTHER、SCHED_RR、SCHED_FIFO | 35 |
+| scheduling priority | 调度优先级 | 实时策略下的 1–99 级优先级 | 35 |
 | screen-handling program | 屏幕处理程序 | 自行控制终端布局与输入模式的程序，如 vi、less | 34 |
 | script | 脚本 | 存放供解释器读入执行的命令的文本文件 | 27 |
 | sector | 扇区 | 磁道划分出的区段，由若干物理块组成 | 14 |
@@ -487,6 +514,7 @@ hide:
 | seek time | 寻道时间 | 磁头移动到目标磁道所需时间 | 14 |
 | segment | 段 | 进程的逻辑分区：文本、数据、堆、栈 | 2 |
 | segmentation fault | 段错误 | 访问无效内存地址时触发的 SIGSEGV 对应的错误 | 7 |
+| selector | 选择器 | syslog.conf 规则中由 facility.level 构成的部分 | 37 |
 | self-pipe trick | 自管道技巧 | 用管道把信号到达转换为文件描述符可读事件的技术（第 63 章） | 22 |
 | semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
 | semaphore undo value | 信号量撤销值 | System V 信号量的 semadj 撤销量，随 fork()/exec() 处理不同 | 28 |
@@ -532,6 +560,8 @@ hide:
 | SMP | 对称多处理 | Symmetric Multiprocessing | 1 |
 | soft limit | 软限制 | 限制进程实际可消耗资源量的限值 | 2 |
 | soft link | 软链接 | 符号链接（symbolic link）的别称 | 18 |
+| soft page fault | 软缺页 | 无需 I/O 即可解决的缺页 | 36 |
+| soft realtime | 软实时 | 只能控制哪些进程获得 CPU，不能保证响应时限 | 35 |
 | software clock | 软件时钟 | 内核以节拍为单位维护的时钟 | 10 |
 | software interrupt | 软件中断 | 信号常被描述为软件中断，类比硬件中断打断程序正常执行流 | 20 |
 | sparsely populated file | 稀疏文件 | 含大量空洞、占用磁盘块少于名义大小的文件 | 4 |
@@ -577,13 +607,17 @@ hide:
 | synchronous signal generation | 同步信号生成 | 进程执行指令直接产生信号，递送时机精确可预测 | 22 |
 | synchronously wait for a signal | 同步等待信号 | 进程主动阻塞并等待信号到达，而非异步另行处理，如 sigwaitinfo()、signalfd() | 22 |
 | sysfs | sysfs | 经 /sys 挂载的伪文件系统，向用户空间导出设备等信息 | 14 |
+| syslog facility | syslog 设施 | 集中式系统日志机制，含 syslogd 与 syslog(3) | 37 |
+| system break-in | 系统入侵 | 未经授权进入系统的行为 | 37 |
 | system call | 系统调用 | 进程请求内核服务的受控入口 | 3 |
 | system call service routine | 系统调用服务例程 | 内核中实现某系统调用的函数，如 sys_execve() | 3 |
 | system clock | 系统时钟 | 由内核维护的日历时间 | 10 |
+| system console | 系统控制台 | /dev/console | 37 |
 | system CPU time | 内核态 CPU 时间 | 进程在内核态执行系统调用等所耗时间 | 10 |
 | system data type | 系统数据类型 | SUSv3 规定的标准 typedef 类型 | 3 |
 | system EA | system 扩展属性 | 内核用于关联系统对象（如访问控制列表）的扩展属性 | 16 |
 | system limit | 系统限制 | 实现可能对系统特性与资源施加的上限 | 11 |
+| system log daemon | 系统日志守护进程 | syslogd，接收并分发日志消息 | 37 |
 | system option | 系统选项 | 实现可选择支持或不支持的标准特性 | 11 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
 | tag qualifier | 标签限定符 | ACL_USER 与 ACL_GROUP 条目中标识具体用户或组的 UID/GID | 17 |
@@ -619,6 +653,7 @@ hide:
 | thread-specific data (TSD) | 线程特定数据 | 为每个调用线程维护独立变量副本、且不改变函数接口的技术 | 31 |
 | thread-specific data block | 线程特定数据块 | 为单个线程的某个键分配的存储块 | 31 |
 | thread-specific data key | 线程特定数据键 | 标识某项 TSD 的 pthread_key_t 值 | 31 |
+| time slice | 时间片 | 进程一次获得的 CPU 时间，又称 quantum | 35 |
 | timer expiration | 定时器到期 | 定时器计数到达零、产生通知的时刻 | 23 |
 | timer ID | 定时器 ID | timer_t 类型的定时器标识句柄，由 timer_create() 返回 | 23 |
 | timer overrun | 定时器溢出 | 定时器在通知被处理前多次到期、而信号只递送一次的情形；总表已有 overrun count（溢出计数） | 23 |
@@ -646,6 +681,7 @@ hide:
 | universal I/O model | 通用 I/O 模型 | open/read/write/close 一组系统调用 | 4 |
 | UNIX | UNIX | 操作系统家族与商标名，保留原文 | 1 |
 | unprivileged process | 非特权进程 | 有效用户 ID 非零、须遵守内核权限检查的进程 | 9 |
+| unrepresentable limit value | 不可表示的限值 | rlim_t 无法容纳的资源限值，用 RLIM_SAVED_CUR、RLIM_SAVED_MAX 表示 | 36 |
 | unwinding the stack | 栈展开 | longjmp() 丢弃中间各函数栈帧、重置栈指针的过程 | 6 |
 | user account | 用户账户 | 口令文件中的一条用户记录 | 8 |
 | user authentication | 用户认证 | 依据用户名与口令验证身份 | 8 |
@@ -660,6 +696,8 @@ hide:
 | username | 用户名 | 登录名的俗称，正文中与 login name 区分使用 | 8 |
 | vanilla kernel | 原版内核 | 未经修改补丁的内核主线版本，区别于发行版内核 | 13 |
 | vfork() | vfork() | 不复制地址空间的 fork 变体，保留原文 | 33 |
+| virtual console | 虚拟控制台 | 同一物理终端上的多个逻辑控制台 | 37 |
+| virtual device | 虚拟设备 | 如 /dev/null，写入的数据被丢弃 | 37 |
 | virtual file switch | 虚拟文件开关 | virtual file system (VFS) 的别称 | 14 |
 | virtual file system | 虚拟文件系统 | 以文件接口暴露内核对象的文件系统 | 2 |
 | virtual memory | 虚拟内存 | 进程独占的虚拟地址空间抽象 | 2 |
@@ -667,6 +705,7 @@ hide:
 | virtual memory management | 虚拟内存管理 | 利用引用局部性高效使用 CPU 与 RAM 的技术 | 6 |
 | virtual time | 虚拟时间 | 进程在用户态执行所花的 CPU 时间，即 user CPU time | 10 |
 | virtual timer | 虚拟定时器 | 只统计进程用户态 CPU 时间的定时器 | 20 |
+| voluntary context switch | 自愿上下文切换 | 进程在时间片用完前主动让出 CPU | 36 |
 | wait morphing | wait morphing | 把被唤醒线程直接从条件变量等待队列移入互斥量等待队列、避免多余上下文切换的技术 | 30 |
 | wait status | 等待状态 | wait()/waitpid() 返回的状态值，涵盖终止、停止与继续四类事件 | 26 |
 | waitable state | 可等待状态 | waitid() 指定 WNOWAIT 时子进程状态未被消费、仍可再次等待的状态 | 26 |
@@ -674,6 +713,7 @@ hide:
 | watch descriptor | 监控描述符 | inotify_add_watch() 返回、用于引用监控项的非负整数 | 19 |
 | watch item | 监控项 | 由路径名与事件掩码组成的监控条目 | 19 |
 | watch list | 监控列表 | inotify 实例中全部监控项的集合 | 19 |
+| watchdog process | 看门狗进程 | 以高实时优先级运行、监视其他进程的进程 | 35 |
 | wrapper function | 包装函数 | C 库中封装系统调用的函数 | 3 |
 | X/Open | X/Open | X/Open Company，后与 OSF 合并为 The Open Group | 1 |
 | Year 2038 problem | 2038 年问题 | 32 位有符号 time_t 在 2038-01-19 溢出的问题 | 10 |

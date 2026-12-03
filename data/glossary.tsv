@@ -666,3 +666,43 @@ non-job-control shell	非作业控制 shell	不支持作业控制的 shell，如
 bit-mapped monitor	位图显示器	以像素而非字符单元显示图形的显示器	34
 dumb terminal	哑终端	只能显示 ASCII 字符的物理终端设备	34
 process group lifetime	进程组生存期	从组长创建进程组到最后一个成员离开的期间	34
+nice value	nice 值	即谦让值；nice 一词源于对其他进程「友善」，降低优先级	35
+time slice	时间片	进程一次获得的 CPU 时间，又称 quantum	35
+quantum	时间配额	时间片的同义词	35
+scheduling policy	调度策略	如 SCHED_OTHER、SCHED_RR、SCHED_FIFO	35
+scheduling priority	调度优先级	实时策略下的 1–99 级优先级	35
+realtime scheduling	实时调度	POSIX 实时进程调度扩展	35
+soft realtime	软实时	只能控制哪些进程获得 CPU，不能保证响应时限	35
+hard realtime	硬实时	要求保证最大响应时间，需内核额外支持	35
+CPU affinity mask	CPU 亲和性掩码	用 cpu_set_t 表示的 CPU 集合	35
+run queue	运行队列	每个 CPU 各自的就绪进程队列	35
+watchdog process	看门狗进程	以高实时优先级运行、监视其他进程的进程	35
+fork bomb	fork 炸弹	通过不断 fork 耗尽系统资源的程序	35
+batch execution	批处理执行	SCHED_BATCH 策略的用途	35
+realtime scheduling group	实时调度组	内核 2.6.25 引入、由 CONFIG_RT_GROUP_SCHED 配置	35
+process resource usage	进程资源使用	getrusage() 统计的进程资源消耗	36
+rusage	rusage 结构	保存 getrusage() 结果的结构体，保留原文	36
+resident set size	驻留集大小	进程当前驻留物理内存的页集合大小	36
+soft page fault	软缺页	无需 I/O 即可解决的缺页	36
+hard page fault	硬缺页	需要从磁盘读入页面才能解决的缺页	36
+voluntary context switch	自愿上下文切换	进程在时间片用完前主动让出 CPU	36
+involuntary context switch	非自愿上下文切换	因更高优先级进程就绪或时间片耗尽而切换	36
+unrepresentable limit value	不可表示的限值	rlim_t 无法容纳的资源限值，用 RLIM_SAVED_CUR、RLIM_SAVED_MAX 表示	36
+realtime scheduling priority	实时调度优先级	实时调度策略下进程可设置的优先级	36
+process count limit	进程数限制	按真实用户 ID 统计的进程（线程）数量上限	36
+kernel thread	内核线程	内核代码的一部分，在 ps 中名字带方括号	37
+Internet superserver daemon	因特网超级服务器守护进程	inetd，按端口启动相应服务器程序	37
+virtual device	虚拟设备	如 /dev/null，写入的数据被丢弃	37
+file descriptor leak	文件描述符泄漏	程序未关闭已打开的文件描述符	37
+log rotation	日志轮转	移走旧日志并让守护进程重开新文件	37
+reinitialize	重新初始化	如收到 SIGHUP 后重读配置、重开日志	37
+syslog facility	syslog 设施	集中式系统日志机制，含 syslogd 与 syslog(3)	37
+system log daemon	系统日志守护进程	syslogd，接收并分发日志消息	37
+kernel log daemon	内核日志守护进程	klogd，收集 printk() 产生的内核消息	37
+system console	系统控制台	/dev/console	37
+virtual console	虚拟控制台	同一物理终端上的多个逻辑控制台	37
+facility	设施	syslog 消息中标识产生程序类别的属性	37
+level	级别	syslog 消息的严重程度（priority）	37
+selector	选择器	syslog.conf 规则中由 facility.level 构成的部分	37
+format-string attack	格式化字符串攻击	把用户输入直接当作格式串所导致的攻击	37
+system break-in	系统入侵	未经授权进入系统的行为	37

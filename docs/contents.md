@@ -373,4 +373,28 @@
 <a href="../chapters/ch34/#347-作业控制">34.7 作业控制</a>
 <a href="../chapters/ch34/#348-总结">34.8 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch35/"><span class="toc-ch-no">第 35 章</span><span class="toc-ch-title">进程优先级与调度</span><span class="toc-ch-en">Process Priorities and Scheduling</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch35/#351-进程优先级nice-值">35.1 进程优先级（Nice 值）</a>
+<a href="../chapters/ch35/#352-实时进程调度概述">35.2 实时进程调度概述</a>
+<a href="../chapters/ch35/#353-实时进程调度-api">35.3 实时进程调度 API</a>
+<a href="../chapters/ch35/#354-cpu-亲和性">35.4 CPU 亲和性</a>
+<a href="../chapters/ch35/#355-小结">35.5 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch36/"><span class="toc-ch-no">第 36 章</span><span class="toc-ch-title">进程资源</span><span class="toc-ch-en">Process Resources</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch36/#361-进程资源使用">36.1 进程资源使用</a>
+<a href="../chapters/ch36/#362-进程资源限制">36.2 进程资源限制</a>
+<a href="../chapters/ch36/#363-各种资源限制的细节">36.3 各种资源限制的细节</a>
+<a href="../chapters/ch36/#364-总结">36.4 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch37/"><span class="toc-ch-no">第 37 章</span><span class="toc-ch-title">守护进程</span><span class="toc-ch-en">Daemons</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch37/#371-概述">37.1 概述</a>
+<a href="../chapters/ch37/#372-创建守护进程">37.2 创建守护进程</a>
+<a href="../chapters/ch37/#373-编写守护进程的准则">37.3 编写守护进程的准则</a>
+<a href="../chapters/ch37/#374-用-sighup-重新初始化守护进程">37.4 用 SIGHUP 重新初始化守护进程</a>
+<a href="../chapters/ch37/#375-用-syslog-记录消息和错误">37.5 用 syslog 记录消息和错误</a>
+<a href="../chapters/ch37/#376-总结">37.6 总结</a>
+</div>
 </div>

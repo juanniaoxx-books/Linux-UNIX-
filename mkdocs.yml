@@ -106,6 +106,9 @@ nav:
       - 第 32 章　线程：线程取消: chapters/ch32.md
       - 第 33 章　线程：进阶: chapters/ch33.md
       - 第 34 章　进程组、会话与作业控制: chapters/ch34.md
+      - 第 35 章　进程优先级与调度: chapters/ch35.md
+      - 第 36 章　进程资源: chapters/ch36.md
+      - 第 37 章　守护进程: chapters/ch37.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
