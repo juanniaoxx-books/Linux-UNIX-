@@ -97,6 +97,9 @@ nav:
       - 第 23 章　定时器与休眠: chapters/ch23.md
       - 第 24 章　进程的创建: chapters/ch24.md
       - 第 25 章　进程的终止: chapters/ch25.md
+      - 第 26 章　监控子进程: chapters/ch26.md
+      - 第 27 章　程序的执行: chapters/ch27.md
+      - 第 28 章　深入解析进程创建与程序执行: chapters/ch28.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

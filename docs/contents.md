@@ -289,4 +289,30 @@
 <a href="../chapters/ch25/#254-forkstdio-缓冲区与-_exit-之间的交互">25.4 `fork()`、stdio 缓冲区与 `_exit()` 之间的交互</a>
 <a href="../chapters/ch25/#255-总结">25.5 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch26/"><span class="toc-ch-no">第 26 章</span><span class="toc-ch-title">监控子进程</span><span class="toc-ch-en">Monitoring Child Processes</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch26/#261-等待子进程">26.1 等待子进程</a>
+<a href="../chapters/ch26/#262-孤儿与僵尸">26.2 孤儿与僵尸</a>
+<a href="../chapters/ch26/#263-sigchld-信号">26.3 `SIGCHLD` 信号</a>
+<a href="../chapters/ch26/#264-总结">26.4 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch27/"><span class="toc-ch-no">第 27 章</span><span class="toc-ch-title">程序的执行</span><span class="toc-ch-en">Program Execution</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch27/#271-执行新程序execve">27.1 执行新程序：`execve()`</a>
+<a href="../chapters/ch27/#272-exec-库函数">27.2 `exec()` 库函数</a>
+<a href="../chapters/ch27/#273-解释器脚本">27.3 解释器脚本</a>
+<a href="../chapters/ch27/#274-文件描述符与-exec">27.4 文件描述符与 `exec()`</a>
+<a href="../chapters/ch27/#275-信号与-exec">27.5 信号与 `exec()`</a>
+<a href="../chapters/ch27/#276-执行-shell-命令system">27.6 执行 shell 命令：`system()`</a>
+<a href="../chapters/ch27/#277-实现-system">27.7 实现 `system()`</a>
+<a href="../chapters/ch27/#278-总结">27.8 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch28/"><span class="toc-ch-no">第 28 章</span><span class="toc-ch-title">深入解析进程创建与程序执行</span><span class="toc-ch-en">Process Creation and Program Execution in More Detail</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch28/#281-进程记账">28.1 进程记账</a>
+<a href="../chapters/ch28/#282-clone-系统调用">28.2 `clone()` 系统调用</a>
+<a href="../chapters/ch28/#283-进程创建的速度">28.3 进程创建的速度</a>
+<a href="../chapters/ch28/#284-exec-与-fork-对进程属性的影响">28.4 `exec()` 与 `fork()` 对进程属性的影响</a>
+<a href="../chapters/ch28/#285-总结">28.5 总结</a>
+</div>
 </div>

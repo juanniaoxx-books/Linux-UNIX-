@@ -526,3 +526,36 @@ block-buffered	块缓冲	stdio 全缓冲的别称，标准输出重定向到文�
 orphaned process group	孤儿进程组	因父进程终止而失去上级进程组依托的进程组	25
 scalar type	标量类型	整数、指针等只表示单个值的类型	25
 deregister	注销	取消先前注册的退出处理函数	25
+wait status	等待状态	wait()/waitpid() 返回的状态值，涵盖终止、停止与继续四类事件	26
+zombie	僵尸进程	已终止但父进程尚未 wait() 回收的进程，仅剩进程表条目	26
+orphan	孤儿进程	父进程先终止、由 init 收养的进程	26
+reap	回收	父进程取回已终止子进程的状态并清除其进程表条目	26
+adopt	收养	init 接管孤儿进程成为其父进程	26
+waitable state	可等待状态	waitid() 指定 WNOWAIT 时子进程状态未被消费、仍可再次等待的状态	26
+status event	状态事件	waitid() 每次等待所消费的一次子进程状态变化	26
+poll	轮询	以非阻塞方式反复检查事件是否发生	26
+interpreter	解释器	读入文本形式的命令并执行它们的程序，与编译器相对	27
+interpreter script	解释器脚本	以 #! 行指明解释器的可执行文本文件	27
+script	脚本	存放供解释器读入执行的命令的文本文件	27
+exec operation	exec 操作	用任一 exec 系列调用装入新程序的通称	27
+process image	进程映像	exec 时由可执行文件各段构造出的进程内存布局	27
+path prefix	路径前缀	PATH 中以冒号分隔的每个目录名	27
+built-in command	内建命令	由 shell 自身直接执行、不 fork 也不 exec 的命令	27
+shell expansion	外壳展开	shell 在命令执行前对词所做的各种替换与展开	27
+field separator	字段分隔符	IFS 变量定义、用于把命令切分为词的分隔字符	27
+checksum	校验和	由文件内容算出的数值，用于验证内容未被替换	27
+ELF interpreter	ELF 解释器	可执行文件通过 PT_INTERP 指定的、负责装入并运行该文件的程序	27
+process accounting	进程记账	内核在每个进程终止时写入记账记录的特性	28
+accounting record	记账记录	进程终止时写入记账文件的记录，含资源使用统计	28
+process accounting file	进程记账文件	保存记账记录的系统级文件，如 /var/log/pacct	28
+compressed clock ticks	压缩时钟滴答	comp_t 类型所表示的浮点式时钟滴答计数（3 位指数 + 13 位尾数）	28
+kernel scheduling entity (KSE)	内核调度实体	内核调度器所处理的对象，线程与进程均为 KSE	28
+thread group identifier (TGID)	线程组标识符	同一线程组内所有 KSE 共享的标识，即 getpid() 返回的进程 ID	28
+thread group leader	线程组首线程	新线程组中 TID 与 TGID 相同的首个线程	28
+thread-local storage (TLS)	线程局部存储	每个线程各自独立的一份存储，见 31.4 节	28
+futex	快速用户空间互斥量	futex，内核把 ctid 所指位置当作的高效同步原语	28
+container	容器	一种轻量级虚拟化形式，同内核上的进程组彼此隔离	28
+lightweight virtualization	轻量级虚拟化	与容器相关、各隔离环境共享同一内核的虚拟化	28
+checkpoint	检查点	转储应用程序状态以便日后恢复继续计算的机制	28
+process attribute	进程属性	进程的地址空间、凭证、信号、定时器等诸项状态	28
+semaphore undo value	信号量撤销值	System V 信号量的 semadj 撤销量，随 fork()/exec() 处理不同	28
