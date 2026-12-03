@@ -14,6 +14,7 @@ hide:
 |---|---|---|---|
 | /proc file system | /proc 文件系统 | 以文件形式暴露内核数据结构的虚拟文件系统 | 2 |
 | abnormal process termination | 异常进程终止 | 由信号导致的进程终止，区别于调用 exit() 的正常终止 | 20 |
+| abnormal termination | 异常终止 | 由默认动作为终止进程的信号所导致的终止 | 25 |
 | access ACL | 访问 ACL | 决定进程访问文件时的权限 | 17 |
 | access control list (ACL) | 访问控制列表 | 逐用户或逐组指定文件权限的扩展权限机制，Linux 2.6 起支持 | 17 |
 | ACL entry | ACL 条目 | 由标签类型、可选标签限定符与权限集组成 | 17 |
@@ -27,6 +28,7 @@ hide:
 | append-only file | 只追加文件 | 设置 FS_APPEND_FL 后仅能以 O_APPEND 方式写入的文件 | 15 |
 | application binary interface | 应用二进制接口 | ABI，规定二进制程序运行时如何与内核或库交换信息的规则集 | 6 |
 | application programming interface | 应用编程接口 | API，如 SUSv3 一类只保证源码级可移植性的标准化接口 | 6 |
+| arm a timer | 装填定时器 | 用 timer_settime() 启动定时器 | 23 |
 | async-signal-safe | 异步信号安全的 | 可在信号处理函数中安全调用的函数所具备的性质 | 20 |
 | async-signal-safe function | 异步信号安全函数 | 实现保证可从信号处理函数中安全调用的函数 | 21 |
 | asynchronous signal generation | 异步信号生成 | 由内核或其他进程发送信号，接收方无法精确预知递送时刻 | 22 |
@@ -44,6 +46,7 @@ hide:
 | block device | 块设备 | 按块处理数据的设备，如磁盘、磁带机 | 14 |
 | block group | 块组 | ext2 把文件系统划分为的等大小分组 | 14 |
 | block size | 块大小 | 设备物理块或文件系统逻辑块的分配/传输单位（常见 512、1024、4096 字节） | 13 |
+| block-buffered | 块缓冲 | stdio 全缓冲的别称，标准输出重定向到文件时的默认模式 | 25 |
 | boot block | 引导块 | 文件系统中的第一个块，存放引导信息 | 14 |
 | broadcast signal | 广播信号 | 以 kill(-1) 向有权限发送的所有进程发送的信号 | 20 |
 | broken-down time | 分解时间 | 把日历时间拆成年、月、日、时、分、秒等字段的 struct tm | 10 |
@@ -58,6 +61,7 @@ hide:
 | CAP_SYS_TIME | CAP_SYS_TIME | 允许进程修改系统时钟的能力 | 10 |
 | capability | 能力 | Linux 2.2 起将超级用户特权细分成的单元 | 2 |
 | character device | 字符设备 | 按逐字符处理数据的设备，如终端、键盘 | 14 |
+| child process | 子进程 | 由 fork() 创建的新进程，是父进程的（近乎）精确副本 | 24 |
 | chroot jail | chroot 监牢 | 通过 chroot() 把进程限制在文件系统某一子树中的隔离环境 | 18 |
 | client-server | 客户-服务器 | 由客户端与服务器两个进程组成的应用架构 | 2 |
 | clock tick | 时钟滴答 | clock_t 的计时单位；每秒滴答数由 sysconf(_SC_CLK_TCK) 取得 | 10 |
@@ -79,9 +83,11 @@ hide:
 | conversion specification | 转换说明 | printf/strftime 等格式串中以 % 开头的片段 | 10 |
 | cookie | cookie | 关联重命名相关事件的 32 位标识值 | 19 |
 | Coordinated Universal Time | 协调世界时 | UTC，旧称格林尼治标准时间 | 10 |
+| copy-on-write | 写时复制 | 内核让父子进程共享只读页面、修改时才复制的技术 | 24 |
 | core dump | 核心转储 | 进程异常终止时生成的内存转储文件 | 3 |
 | core dump file | 核心转储文件 | 进程终止时生成的内存映像文件；总表已有 core dump（核心转储），本章侧重文件实体 | 22 |
 | core pattern | 核心转储文件名模板 | /proc/sys/kernel/core_pattern 中控制核心转储文件命名与位置的模板 | 22 |
+| CPU-time clock | CPU 时间时钟 | 度量进程或线程所消耗 CPU 时间的时钟 | 23 |
 | credentials | 凭证 | 进程用户 ID 与组 ID 的简称，同 process credentials | 9 |
 | current working directory | 当前工作目录 | 解释相对路径名的基准目录 | 2 |
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
@@ -92,6 +98,7 @@ hide:
 | default ACL | 默认 ACL | 目录上的 ACL，决定其中新建文件与子目录的 ACL（总表已有「默认访问控制列表」译法） | 17 |
 | default disposition | 默认处置 | 未设置处理函数时内核对信号执行的预设动作 | 22 |
 | dereference | 解引用 | 对符号链接名追溯其指向的文件 | 15 |
+| deregister | 注销 | 取消先前注册的退出处理函数 | 25 |
 | DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
 | device driver | 设备驱动程序 | 内核中处理某类设备全部 I/O 请求的代码单元 | 14 |
 | device file | 设备文件 | device special file 的简称 | 14 |
@@ -104,6 +111,7 @@ hide:
 | directory permissions | 目录权限 | 影响能否访问或创建目录中的文件 | 4 |
 | directory stream | 目录流 | opendir() 返回的 DIR 类型句柄，用于后续 readdir() 等调用 | 18 |
 | directory subtree | 目录子树 | 目录及其所有下级目录构成的整体 | 19 |
+| disarm a timer | 解除定时器 | 用 timer_settime() 把 it_value 置零以停止定时器 | 23 |
 | disk partition | 磁盘分区 | 磁盘上划分出的互不重叠的区域，内核视作独立设备 | 14 |
 | distribution | 发行版 | Linux 内核与用户态软件的组合与分发 | 1 |
 | dnotify | dnotify | inotify 之前的旧文件事件监控机制，基于信号通知 | 19 |
@@ -123,6 +131,7 @@ hide:
 | event queue | 事件队列 | inotify 实例中有序排列的待读事件 | 19 |
 | execed file | 被执行的文件 | 作为 exec() 参数装入进程内存的可执行文件 | 9 |
 | Executable and Linking Format | 可执行与可链接格式 | ELF，现代 UNIX 实现（含 Linux）采用的可执行文件格式 | 6 |
+| exit handler | 退出处理函数 | 进程正常终止时由 exit() 自动调用的、程序员注册的函数 | 25 |
 | ext2 extended file attributes | ext2 扩展文件属性 | i-node 标志的别称 | 15 |
 | extended ACL | 扩展 ACL | 额外含 ACL_USER、ACL_GROUP、ACL_MASK 条目的 ACL | 17 |
 | extended attribute (EA) | 扩展属性 | 以名–值对形式关联到文件 i-node 的元数据，Linux 2.6 起支持 | 16 |
@@ -177,6 +186,7 @@ hide:
 | hashing function | 散列函数 | 如 MD5 一类的复杂哈希函数 | 8 |
 | header file | 头文件 | 声明函数原型与常量的文件 | 3 |
 | heap | 堆 | 运行时可动态分配变量内存的区域 | 6 |
+| high-resolution timer | 高精度定时器 | 自内核 2.6.21 起可选支持（CONFIG_HIGH_RES_TIMERS），精度不再受软件时钟节拍限制 | 23 |
 | high-water mark | 高水位标记 | 程序运行期间程序中断点曾达到的最高位置 | 7 |
 | home directory | 主目录 | 登录后用户的初始目录，成为 HOME 环境变量的值 | 8 |
 | i-node | i-node | 索引节点，保留原文 | 5 |
@@ -199,6 +209,7 @@ hide:
 | internationalization | 国际化 | 使程序可适配多种语言与区域的过程，常缩写为 I18N | 10 |
 | interprocess communication | 进程间通信 | IPC，进程之间交换数据与同步动作的机制 | 2 |
 | interruptible process sleep | 可中断进程睡眠 | TASK_INTERRUPTIBLE 状态，进程等待事件时可被信号唤醒 | 22 |
+| interval timer | 间隔定时器 | 在未来某一时点到期、此后可选地按固定间隔重复到期的定时器 | 23 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
 | jiffy | 节拍 | 软件时钟的计时单位，长度由内核常量 HZ 决定 | 10 |
 | job control | 作业控制 | shell 中同时执行和操作多个命令的交互功能 | 2 |
@@ -236,6 +247,7 @@ hide:
 | malloc package | malloc 包 | C 库中 malloc/calloc/realloc/free 等堆内存分配函数的集合 | 7 |
 | mandatory file locking | 强制文件锁定 | 由内核强制执行的文件锁 | 5 |
 | MD5 | MD5 | 可替代 DES 的算法，产生 34 字符、以 $ 开头的串 | 8 |
+| memory footprint | 内存足迹 | 进程使用的虚拟内存页范围 | 24 |
 | memory leak | 内存泄漏 | 长期运行的程序持续分配却不释放，导致堆不断增长 | 7 |
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
 | memory protection | 内存保护 | 通过页表项标记页的可读、可写、可执行属性 | 6 |
@@ -245,6 +257,7 @@ hide:
 | minimal ACL | 最小 ACL | 仅含 ACL_USER_OBJ、ACL_GROUP_OBJ、ACL_OTHER 三个条目，语义等价于传统权限 | 17 |
 | minor ID | 次设备号 | 在同一大类内唯一标识某具体设备的编号 | 14 |
 | modifier | 修饰符 | 区域设置命名中的附加修饰部分 | 10 |
+| monotonic clock | 单调时钟 | 自过去某个固定时点起单调递增、不可设置的时钟（CLOCK_MONOTONIC） | 23 |
 | mount namespace | 挂载命名空间 | 每进程各自可见的一组挂载点 | 14 |
 | mount point | 挂载点 | 文件系统挂载到目录层级中的位置 | 14 |
 | mount stacking | 挂载堆叠 | 在同一挂载点上叠加多个挂载 | 14 |
@@ -260,10 +273,13 @@ hide:
 | nonblocking mode | 非阻塞模式 | O_NONBLOCK，I/O 不阻塞 | 4 |
 | nonlocal goto | 非局部跳转 | 从当前函数跳转到另一函数中某位置的跳转 | 6 |
 | nonreentrant function | 非可重入函数 | 使用静态分配状态、不可被信号处理器重入的函数 | 21 |
+| normal termination | 正常终止 | 调用 _exit()/exit() 或从 main() 返回所导致的终止 | 25 |
 | normalized codeset | 规范化编码集 | 去掉非字母数字字符、转小写并加 iso 前缀的编码集名 | 10 |
+| notification method | 通知方式 | 定时器到期时通知进程的方法，由 sigevent.sigev_notify 指定 | 23 |
 | null signal | 空信号 | 信号编号 0，不发送信号，仅用于检查进程存在性或权限 | 20 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
 | off-by-one error | 差一错误 | 循环或指针运算中多访问或少访问一个字节的错误 | 7 |
+| one-shot timer | 一次性定时器 | 仅到期一次、不再重复的定时器；setitimer()/timer_settime() 的 it_interval 为 0 时即为此类 | 23 |
 | one-way encryption | 单向加密 | 无法由密文反推明文的变换 | 8 |
 | open file description | 打开的文件描述 | 内核中记录打开文件全部信息的结构 | 5 |
 | open file handle | 打开文件句柄 | 打开文件表表项的别称 | 5 |
@@ -271,6 +287,7 @@ hide:
 | open file table | 打开文件表 | 系统级的打开的文件描述表 | 5 |
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
 | option constant | 选项常量 | unistd.h 中以 _POSIX_ 或 _XOPEN_ 为前缀、用于声明选项支持情况的常量 | 11 |
+| orphaned process group | 孤儿进程组 | 因父进程终止而失去上级进程组依托的进程组 | 25 |
 | os2 namespace | os2 命名空间 | JFS 独有，兼容传统 OS/2 文件系统扩展属性 | 16 |
 | out-of-band data | 带外数据 | 亦称紧急数据，socket 上需优先处理的数据 | 20 |
 | output event | 输出事件 | read() 返回的 inotify_event.mask 中可能出现的事件位 | 19 |
@@ -283,6 +300,7 @@ hide:
 | page frame | 页框 | RAM 中与页等大的物理内存单元 | 6 |
 | page table | 页表 | 每进程一张，描述各虚拟页在 RAM 或磁盘上的位置 | 6 |
 | paged memory management unit | 分页内存管理单元 | PMMU，把虚拟地址翻译为物理地址并通告缺页的硬件 | 6 |
+| parent process | 父进程 | 调用 fork() 创建子进程的进程 | 24 |
 | parent process ID | 父进程 ID | PPID，创建该进程的进程标识 | 2 |
 | partial write | 部分写 | write() 未能写完请求的全部字节 | 5 |
 | password | 口令 | 全章统一译「口令」，不译「密码」 | 8 |
@@ -294,12 +312,14 @@ hide:
 | pdflush | pdflush 内核线程 | Linux 2.6 中负责将脏缓冲冲刷到磁盘的常驻内核线程 | 13 |
 | PDP-7 | PDP-7 | DEC 小型机，第一个 UNIX 的运行平台 | 1 |
 | pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
+| periodic timer | 周期性定时器 | 按固定间隔重复到期的定时器 | 23 |
 | permission bit | 权限位 | st_mode 低 12 位中控制访问权限的位 | 15 |
 | permission set | 权限集 | 条目授予的读、写、执行权限 | 17 |
 | physical block | 物理块 | 驱动器可读写的最小信息单位，通常 512 字节 | 14 |
 | platter | 盘片 | 硬盘中高速旋转的磁性圆盘 | 14 |
 | portability | 可移植性 | 软件在不同实现间迁移的能力 | 1 |
 | POSIX | POSIX | Portable Operating System Interface | 1 |
+| POSIX clock | POSIX 时钟 | 以纳秒精度计时的时钟接口，最初定义于 POSIX.1b | 23 |
 | POSIX.1 | POSIX.1 | 基于 UNIX 的接口标准 | 1 |
 | postorder traversal | 后序遍历 | 先处理目录内容、最后处理目录本身的树遍历方式（FTW_DEPTH） | 18 |
 | preemptive multitasking | 抢占式多任务 | 由内核决定进程何时获得 CPU 及使用时长的多任务方式 | 2 |
@@ -315,6 +335,7 @@ hide:
 | program | 程序 | 描述如何在运行时构造进程的信息集合，与进程相区别 | 6 |
 | program break | 程序中断点 | 堆的顶端边界 | 6 |
 | program counter | 程序计数器 | 指向下一条待执行机器语言指令的寄存器 | 6 |
+| program termination routine | 程序终止例程 | System V 旧手册对退出处理函数的称呼 | 25 |
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
 | queue limit | 队列限制 | 内核对 inotify 事件队列等资源设置的限制 | 19 |
 | queued signal | 排队信号 | 已生成并存入队列、等待多次递送的实时信号实例 | 22 |
@@ -325,6 +346,7 @@ hide:
 | read-write offset | 读写偏移量 | 文件偏移量的别称 | 4 |
 | real time | 实时（日历/经过时间） | 指日历时间或经过时间 | 2 |
 | real user ID | 实际用户 ID | 标识进程所属用户的用户 ID | 2 |
+| real-time clock | 实时时钟 | 度量墙上时钟时间、可设置的时钟（CLOCK_REALTIME）；区别于 real-time timer（实时定时器） | 23 |
 | real-time timer | 实时定时器 | 按墙上时钟时间计时的定时器，由 alarm()/setitimer() 设置；区别于 realtime signal | 20 |
 | realtime | 实时（系统/应用） | 保证在截止期限内响应的系统或应用 | 2 |
 | realtime signal | 实时信号 | SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限 | 11 |
@@ -353,6 +375,7 @@ hide:
 | saved set-group-ID | 保存的设置组 ID | 执行程序时从有效组 ID 复制而来，供 set-group-ID 程序暂存特权 | 9 |
 | saved set-user-ID | 保存的设置用户 ID | 执行程序时从有效用户 ID 复制而来，供 set-user-ID 程序暂存特权 | 9 |
 | saved user ID | 保存的用户 ID | saved set-user-ID 的同义简称 | 9 |
+| scalar type | 标量类型 | 整数、指针等只表示单个值的类型 | 25 |
 | scatter input | 分散输入 | readv() 把读到的数据分散到多个缓冲区 | 5 |
 | scatter-gather I/O | 分散-聚集 I/O | 一次系统调用在多个缓冲区间传输数据 | 5 |
 | sector | 扇区 | 磁道划分出的区段，由若干物理块组成 | 14 |
@@ -404,6 +427,7 @@ hide:
 | software interrupt | 软件中断 | 信号常被描述为软件中断，类比硬件中断打断程序正常执行流 | 20 |
 | sparsely populated file | 稀疏文件 | 含大量空洞、占用磁盘块少于名义大小的文件 | 4 |
 | spatial locality | 空间局部性 | 倾向于访问与最近访问地址邻近的内存 | 6 |
+| spawn | spawn（派生） | 其他操作系统中合并 fork 与 exec 的单一操作；posix_spawn() 亦基于此概念 | 24 |
 | stable branch | 稳定分支 | 内核开发中的稳定版本线 | 1 |
 | stack | 栈 | 随函数调用与返回动态增减、由栈帧组成的段 | 6 |
 | stack frame | 栈帧 | 每次函数调用分配，保存局部变量、实参、返回值与调用链接信息 | 6 |
@@ -464,6 +488,10 @@ hide:
 | thread | 线程 | 共享同一虚拟内存与数据的执行流 | 2 |
 | thread group | 线程组 | Linux 2.4 为支持 POSIX 线程模型引入的概念，组内线程共享同一进程 ID | 12 |
 | thread ID | 线程 ID | TID，gettid() 返回的线程唯一标识 | 12 |
+| timer expiration | 定时器到期 | 定时器计数到达零、产生通知的时刻 | 23 |
+| timer ID | 定时器 ID | timer_t 类型的定时器标识句柄，由 timer_create() 返回 | 23 |
+| timer overrun | 定时器溢出 | 定时器在通知被处理前多次到期、而信号只递送一次的情形；总表已有 overrun count（溢出计数） | 23 |
+| timerfd | timerfd 设施 | Linux 特有，令定时器到期事件可从文件描述符读取的 API | 23 |
 | timezone | 时区 | 按地理位置划分的时间制度 | 10 |
 | timezone file | 时区文件 | /usr/share/zoneinfo 下描述某地区时间制度的文件 | 10 |
 | tmpfs | tmpfs | Linux 的虚拟内存文件系统 | 14 |

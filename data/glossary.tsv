@@ -498,3 +498,31 @@ restart of interrupted system call	被中断系统调用的重启	信号处理�
 self-pipe trick	自管道技巧	用管道把信号到达转换为文件描述符可读事件的技术（第 63 章）	22
 synchronously wait for a signal	同步等待信号	进程主动阻塞并等待信号到达，而非异步另行处理，如 sigwaitinfo()、signalfd()	22
 signal mask and wait	掩码后等待	原子地设置信号掩码并挂起等待信号的模式，由 sigsuspend() 提供	22
+interval timer	间隔定时器	在未来某一时点到期、此后可选地按固定间隔重复到期的定时器	23
+one-shot timer	一次性定时器	仅到期一次、不再重复的定时器；setitimer()/timer_settime() 的 it_interval 为 0 时即为此类	23
+periodic timer	周期性定时器	按固定间隔重复到期的定时器	23
+high-resolution timer	高精度定时器	自内核 2.6.21 起可选支持（CONFIG_HIGH_RES_TIMERS），精度不再受软件时钟节拍限制	23
+timer overrun	定时器溢出	定时器在通知被处理前多次到期、而信号只递送一次的情形；总表已有 overrun count（溢出计数）	23
+timer expiration	定时器到期	定时器计数到达零、产生通知的时刻	23
+timer ID	定时器 ID	timer_t 类型的定时器标识句柄，由 timer_create() 返回	23
+arm a timer	装填定时器	用 timer_settime() 启动定时器	23
+disarm a timer	解除定时器	用 timer_settime() 把 it_value 置零以停止定时器	23
+notification method	通知方式	定时器到期时通知进程的方法，由 sigevent.sigev_notify 指定	23
+POSIX clock	POSIX 时钟	以纳秒精度计时的时钟接口，最初定义于 POSIX.1b	23
+monotonic clock	单调时钟	自过去某个固定时点起单调递增、不可设置的时钟（CLOCK_MONOTONIC）	23
+CPU-time clock	CPU 时间时钟	度量进程或线程所消耗 CPU 时间的时钟	23
+real-time clock	实时时钟	度量墙上时钟时间、可设置的时钟（CLOCK_REALTIME）；区别于 real-time timer（实时定时器）	23
+timerfd	timerfd 设施	Linux 特有，令定时器到期事件可从文件描述符读取的 API	23
+child process	子进程	由 fork() 创建的新进程，是父进程的（近乎）精确副本	24
+parent process	父进程	调用 fork() 创建子进程的进程	24
+copy-on-write	写时复制	内核让父子进程共享只读页面、修改时才复制的技术	24
+memory footprint	内存足迹	进程使用的虚拟内存页范围	24
+spawn	spawn（派生）	其他操作系统中合并 fork 与 exec 的单一操作；posix_spawn() 亦基于此概念	24
+exit handler	退出处理函数	进程正常终止时由 exit() 自动调用的、程序员注册的函数	25
+normal termination	正常终止	调用 _exit()/exit() 或从 main() 返回所导致的终止	25
+abnormal termination	异常终止	由默认动作为终止进程的信号所导致的终止	25
+program termination routine	程序终止例程	System V 旧手册对退出处理函数的称呼	25
+block-buffered	块缓冲	stdio 全缓冲的别称，标准输出重定向到文件时的默认模式	25
+orphaned process group	孤儿进程组	因父进程终止而失去上级进程组依托的进程组	25
+scalar type	标量类型	整数、指针等只表示单个值的类型	25
+deregister	注销	取消先前注册的退出处理函数	25

@@ -261,4 +261,32 @@
 <a href="../chapters/ch22/#2213-早期的信号-apisystem-v-与-bsd">22.13 早期的信号 API（System V 与 BSD）</a>
 <a href="../chapters/ch22/#2214-小结">22.14 小结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch23/"><span class="toc-ch-no">第 23 章</span><span class="toc-ch-title">定时器与休眠</span><span class="toc-ch-en">Timers and Sleeping</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch23/#231-间隔定时器">23.1 间隔定时器</a>
+<a href="../chapters/ch23/#232-定时器的调度与精度">23.2 定时器的调度与精度</a>
+<a href="../chapters/ch23/#233-为阻塞操作设置超时">23.3 为阻塞操作设置超时</a>
+<a href="../chapters/ch23/#234-暂停执行一段固定间隔休眠">23.4 暂停执行一段固定间隔（休眠）</a>
+<a href="../chapters/ch23/#235-posix-时钟">23.5 POSIX 时钟</a>
+<a href="../chapters/ch23/#236-posix-间隔定时器">23.6 POSIX 间隔定时器</a>
+<a href="../chapters/ch23/#237-通过文件描述符通知的定时器timerfd-api">23.7 通过文件描述符通知的定时器：timerfd API</a>
+<a href="../chapters/ch23/#238-小结">23.8 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch24/"><span class="toc-ch-no">第 24 章</span><span class="toc-ch-title">进程的创建</span><span class="toc-ch-en">Process Creation</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch24/#241-forkexitwait-与-execve-概述">24.1 `fork()`、`exit()`、`wait()` 与 `execve()` 概述</a>
+<a href="../chapters/ch24/#242-创建新进程fork">24.2 创建新进程：`fork()`</a>
+<a href="../chapters/ch24/#243-vfork-系统调用">24.3 `vfork()` 系统调用</a>
+<a href="../chapters/ch24/#244-fork-之后的竞争条件">24.4 `fork()` 之后的竞争条件</a>
+<a href="../chapters/ch24/#245-通过信号同步来避免竞争条件">24.5 通过信号同步来避免竞争条件</a>
+<a href="../chapters/ch24/#246-总结">24.6 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch25/"><span class="toc-ch-no">第 25 章</span><span class="toc-ch-title">进程的终止</span><span class="toc-ch-en">Process Termination</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch25/#251-终止进程_exit-与-exit">25.1 终止进程：`_exit()` 与 `exit()`</a>
+<a href="../chapters/ch25/#252-进程终止的细节">25.2 进程终止的细节</a>
+<a href="../chapters/ch25/#253-退出处理函数">25.3 退出处理函数</a>
+<a href="../chapters/ch25/#254-forkstdio-缓冲区与-_exit-之间的交互">25.4 `fork()`、stdio 缓冲区与 `_exit()` 之间的交互</a>
+<a href="../chapters/ch25/#255-总结">25.5 总结</a>
+</div>
 </div>
