@@ -30,6 +30,7 @@ hide:
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
 | binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
 | block | 块 | 文件系统分配磁盘空间的基本单位 | 4 |
+| block size | 块大小 | 设备物理块或文件系统逻辑块的分配/传输单位（常见 512、1024、4096 字节） | 13 |
 | broken-down time | 分解时间 | 把日历时间拆成年、月、日、时、分、秒等字段的 struct tm | 10 |
 | BSD | BSD | Berkeley Software Distribution | 1 |
 | bss segment | bss 段 | 未初始化数据段的别称，源自旧汇编助记符 block started by symbol | 6 |
@@ -67,6 +68,7 @@ hide:
 | daylight saving time | 夏令时 | DST，夏季把时钟拨快的制度 | 10 |
 | default access control list | 默认访问控制列表 | 父目录上的可选 ACL，影响新文件权限 | 4 |
 | DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
+| direct I/O | 直接 I/O | 以 O_DIRECT 绕过缓冲区高速缓存、直接在用户空间与文件/设备间传输数据，也称 raw I/O | 13 |
 | directory | 目录 | 内容为文件名及对应引用表的特殊文件 | 2 |
 | directory part | 目录部分 | 路径名中最后一个斜杠之前的部分 | 2 |
 | directory permissions | 目录权限 | 影响能否访问或创建目录中的文件 | 4 |
@@ -99,10 +101,12 @@ hide:
 | filter | 过滤器 | 从标准输入读取、变换后写到标准输出的程序 | 2 |
 | FIPS | 联邦信息处理标准 | Federal Information Processing Standard | 1 |
 | first-fit | 首次适应 | 扫描空闲列表时取第一个足够大的块的策略 | 7 |
+| flush | 冲刷 | 将缓冲数据写入下一层（内核缓冲或磁盘） | 13 |
 | foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
 | free block | 空闲块 | 位于空闲列表中、尚未分配出去的内存块 | 7 |
 | free list | 空闲列表 | 由 free() 释放、可供后续 malloc() 复用的内存块链表 | 7 |
 | free software | 自由软件 | 与「免费」不同，强调使用/修改/再分发自由 | 1 |
+| fully buffered | 全缓冲 | stdio 缓冲模式 _IOFBF，按缓冲区大小为单位读写 | 13 |
 | gather output | 聚集输出 | writev() 把多个缓冲区的数据聚集写出 | 5 |
 | GNU C Library | GNU C 库 | glibc，Linux 上最常用的 C 库实现 | 3 |
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
@@ -122,8 +126,10 @@ hide:
 | home directory | 主目录 | 登录后用户的初始目录，成为 HOME 环境变量的值 | 8 |
 | i-node | i-node | 索引节点，保留原文 | 5 |
 | i-node table | i-node 表 | 记录文件系统内所有文件的 i-node | 5 |
+| implementation limit | 实现限制 | 某一具体实现实际强制实施的限制值 | 11 |
 | implementation standard | 实现标准 | 由具体 UNIX 实现（BSD/SVR4）事实形成的标准 | 1 |
 | independent software vendor | 独立软件供应商 | ISV，独立开发和销售软件的公司 | 1 |
+| indeterminate limit | 不确定限制 | 既无法由常量确定、调用相应函数也得不到确定值的限制 | 11 |
 | init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
 | initialized data segment | 已初始化数据段 | 存放显式初始化的全局与静态变量，值从可执行文件读入 | 6 |
 | inline code | 内联代码 | 由编译器直接展开、无需函数调用开销的代码 | 7 |
@@ -143,6 +149,7 @@ hide:
 | leap second | 闰秒 | 为使人历与回归年一致而偶尔插入的 1 秒 | 10 |
 | LFS | LFS | Large File Summit 的缩写 | 5 |
 | library function | 库函数 | 标准 C 库中的函数 | 3 |
+| line-buffered | 行缓冲 | stdio 缓冲模式 _IOLBF，终端设备流的默认模式 | 13 |
 | link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
 | locale | 区域设置 | 依赖语言与文化习惯的用户环境子集 | 10 |
@@ -165,12 +172,15 @@ hide:
 | memory protection | 内存保护 | 通过页表项标记页的可读、可写、可执行属性 | 6 |
 | message catalog | 消息目录 | 存放本地化消息的目录 | 10 |
 | message digest | 消息摘要 | MD5 对输入产生的 128 位散列值 | 8 |
+| metadata | 元数据 | 描述文件属性的数据（属主、权限、大小、时间戳等） | 13 |
 | modifier | 修饰符 | 区域设置命名中的附加修饰部分 | 10 |
 | mutex | 互斥量 | 线程间同步原语 | 2 |
 | name-value pair | 名-值对 | 环境列表中 name=value 形式的信息单元 | 6 |
 | Network Information System | 网络信息系统 | 原文作 Network Information System (NIS)，在网络中分发口令等信息；标准名亦作 Network Information Service | 8 |
 | Network Time Protocol | 网络时间协议 | NTP，用于同步系统时钟的协议 | 10 |
 | NGROUPS_MAX | NGROUPS_MAX | 进程可隶属的附加组数量上限，2.6.4 起为 65536 | 9 |
+| NIS domain name | NIS 域名 | 由 setdomainname() 设置的主机 NIS 域名，不同于 DNS 域名 | 12 |
+| node name | 节点名 | utsname.nodename 字段，通常为 DNS 域名中的主机名前缀 | 12 |
 | nonblocking | 非阻塞 | 不因等待而挂起的调用方式 | 3 |
 | nonblocking I/O | 非阻塞 I/O | 由 O_NONBLOCK 标志启用 | 5 |
 | nonblocking mode | 非阻塞模式 | O_NONBLOCK，I/O 不阻塞 | 4 |
@@ -184,8 +194,10 @@ hide:
 | open file status flags | 打开文件状态标志 | 可用 fcntl() F_GETFL/F_SETFL 读写 | 4 |
 | open file table | 打开文件表 | 系统级的打开的文件描述表 | 5 |
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
+| option constant | 选项常量 | unistd.h 中以 _POSIX_ 或 _XOPEN_ 为前缀、用于声明选项支持情况的常量 | 11 |
 | page | 页 | 虚拟内存被划分成的小而固定大小的单位 | 6 |
 | page boundary | 页边界 | 虚拟内存页的起始地址，程序中断点按页向上取整 | 7 |
+| page cache | 页高速缓存 | 内核缓存页面的统一机制，自内核 2.4 起包含文件 I/O 缓冲与内存映射文件页 | 13 |
 | page fault | 缺页异常 | 进程引用未驻留页时内核挂起进程、从磁盘装入该页 | 6 |
 | page frame | 页框 | RAM 中与页等大的物理内存单元 | 6 |
 | page table | 页表 | 每进程一张，描述各虚拟页在 RAM 或磁盘上的位置 | 6 |
@@ -197,6 +209,8 @@ hide:
 | password file | 口令文件 | /etc/passwd，每个用户账户一行 | 8 |
 | password shadowing | 口令遮蔽 | 把加密口令移入 /etc/shadow 的机制；启用后 /etc/passwd 口令字段惯例为 x | 8 |
 | pathname | 路径名 | 由斜杠分隔的文件名序列 | 2 |
+| pathname variable value | 路径名可变值 | 与路径名相关、可能随文件系统而异的限制 | 11 |
+| pdflush | pdflush 内核线程 | Linux 2.6 中负责将脏缓冲冲刷到磁盘的常驻内核线程 | 13 |
 | PDP-7 | PDP-7 | DEC 小型机，第一个 UNIX 的运行平台 | 1 |
 | pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
 | portability | 可移植性 | 软件在不同实现间迁移的能力 | 1 |
@@ -216,16 +230,21 @@ hide:
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
 | race condition | 竞争条件 | 结果异常地取决于进程获得 CPU 的相对顺序 | 5 |
 | race hazard | 竞争风险 | 竞争条件的别称 | 5 |
+| raw I/O | 裸 I/O | 直接 I/O 的别称，绕过缓冲区高速缓存直接在用户空间与设备间传输数据 | 13 |
+| read-ahead | 预读 | 内核在进程需要之前提前将文件后续块读入缓冲区高速缓存的优化 | 13 |
 | read-write offset | 读写偏移量 | 文件偏移量的别称 | 4 |
 | real time | 实时（日历/经过时间） | 指日历时间或经过时间 | 2 |
 | real user ID | 实际用户 ID | 标识进程所属用户的用户 ID | 2 |
 | realtime | 实时（系统/应用） | 保证在截止期限内响应的系统或应用 | 2 |
+| realtime signal | 实时信号 | SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限 | 11 |
 | reentrant | 可重入的 | 函数不依赖静态分配内存等共享状态、可被重入的性质 | 6 |
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
 | resident set | 驻留集 | 某时刻驻留于物理内存页框中的页的集合 | 6 |
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
 | round-robin time-sharing | 轮转分时调度 | 按时间片轮流分配 CPU 的调度算法 | 10 |
+| runtime increasable value | 运行时可增值 | 有固定最小值、但特定系统可在运行时提高的限制 | 11 |
+| runtime invariant value | 运行时不变值 | 对实现固定、但可能不确定而省略于 limits.h 的限制 | 11 |
 | salt | 盐值 | crypt() 的 2 字符参数，扰动算法以抵御预计算攻击 | 8 |
 | saved group ID | 保存的组 ID | saved set-group-ID 的同义简称 | 9 |
 | saved set IDs | 保存的设置 ID | saved set-user-ID 与 saved set-group-ID 的合称 | 9 |
@@ -272,7 +291,9 @@ hide:
 | static library | 静态库 | 编译目标模块的结构化集合 | 2 |
 | statically allocated | 静态分配 | 返回的指针指向静态缓冲区，后续调用会覆盖 | 8 |
 | statically allocated memory | 静态分配内存 | 位于已初始化或未初始化数据段，其存在独立于函数调用 | 6 |
+| stdio buffer | stdio 缓冲区 | 用户空间内由 stdio 库维护的缓冲区 | 13 |
 | stdio library | stdio 库 | C 标准 I/O 函数库 | 2 |
+| STREAMS | STREAMS 机制 | System V 的流式 I/O 框架，与 stdio 流无关，主线 Linux 内核未实现 | 13 |
 | superuser | 超级用户 | 用户 ID 为 0、通常登录名为 root 的用户 | 2 |
 | supplementary group ID | 附加组 ID | 进程所属的额外组的 ID | 2 |
 | SUSv3 | SUSv3 | 单一 UNIX 规范第 3 版，等同 POSIX.1-2001 | 1 |
@@ -281,13 +302,17 @@ hide:
 | swap file | 交换文件 | 换出页可能泄露明文口令 | 8 |
 | symbolic identifier | 符号标识符 | 人类可读的名称，与数字 ID 相对 | 8 |
 | symbolic link | 符号链接 | 含有另一文件名的特殊标记文件 | 2 |
+| synchronized I/O completion | 同步 I/O 完成 | SUSv3 术语，指已成功传输到磁盘或被诊断为失败的 I/O 操作 | 13 |
 | synchronized I/O data integrity completion | 同步 I/O 数据完整性完成 | O_DSYNC 的语义 | 4 |
+| synchronized I/O file integrity completion | 同步 I/O 文件完整性完成 | SUSv3 同步 I/O 完成的一种，要求传输全部更新的文件元数据 | 13 |
 | synchronized write | 同步写 | O_SYNC，数据落盘后 write() 才返回 | 5 |
 | system call | 系统调用 | 进程请求内核服务的受控入口 | 3 |
 | system call service routine | 系统调用服务例程 | 内核中实现某系统调用的函数，如 sys_execve() | 3 |
 | system clock | 系统时钟 | 由内核维护的日历时间 | 10 |
 | system CPU time | 内核态 CPU 时间 | 进程在内核态执行系统调用等所耗时间 | 10 |
 | system data type | 系统数据类型 | SUSv3 规定的标准 typedef 类型 | 3 |
+| system limit | 系统限制 | 实现可能对系统特性与资源施加的上限 | 11 |
+| system option | 系统选项 | 实现可选择支持或不支持的标准特性 | 11 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
 | temporal locality | 时间局部性 | 倾向于在不久后再次访问刚访问过的地址 | 6 |
@@ -297,6 +322,8 @@ hide:
 | text segment | 文本段 | 存放程序机器语言指令、只读且可共享的内存段 | 6 |
 | The Open Group | The Open Group | UNIX 商标持有者 | 1 |
 | thread | 线程 | 共享同一虚拟内存与数据的执行流 | 2 |
+| thread group | 线程组 | Linux 2.4 为支持 POSIX 线程模型引入的概念，组内线程共享同一进程 ID | 12 |
+| thread ID | 线程 ID | TID，gettid() 返回的线程唯一标识 | 12 |
 | timezone | 时区 | 按地理位置划分的时间制度 | 10 |
 | timezone file | 时区文件 | /usr/share/zoneinfo 下描述某地区时间制度的文件 | 10 |
 | tracing | 跟踪 | 把内存分配函数的调用记录到文件以供事后分析 | 7 |
@@ -305,6 +332,7 @@ hide:
 | trap handler | 陷阱处理程序 | 内核处理陷阱的例程 | 3 |
 | tropical year | 回归年 | 天文意义上的精确年，约 365.24219 天 | 10 |
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
+| unbuffered | 不缓冲 | stdio 缓冲模式 _IONBF，stderr 的默认模式 | 13 |
 | uninitialized data segment | 未初始化数据段 | 存放未显式初始化的全局与静态变量，程序启动前由系统清零 | 6 |
 | universal I/O model | 通用 I/O 模型 | open/read/write/close 一组系统调用 | 4 |
 | UNIX | UNIX | 操作系统家族与商标名，保留原文 | 1 |
@@ -318,6 +346,7 @@ hide:
 | user mode | 用户态 | CPU 只能访问用户空间的运行模式 | 2 |
 | user stack | 用户栈 | 进程用户空间中的栈，与内核栈相区别 | 6 |
 | username | 用户名 | 登录名的俗称，正文中与 login name 区分使用 | 8 |
+| vanilla kernel | 原版内核 | 未经修改补丁的内核主线版本，区别于发行版内核 | 13 |
 | virtual file system | 虚拟文件系统 | 以文件接口暴露内核对象的文件系统 | 2 |
 | virtual memory | 虚拟内存 | 进程独占的虚拟地址空间抽象 | 2 |
 | virtual memory management | 虚拟内存管理 | 利用引用局部性高效使用 CPU 与 RAM 的技术 | 6 |

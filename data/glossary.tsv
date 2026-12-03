@@ -313,3 +313,32 @@ message catalog	消息目录	存放本地化消息的目录	10
 system clock	系统时钟	由内核维护的日历时间	10
 virtual time	虚拟时间	进程在用户态执行所花的 CPU 时间，即 user CPU time	10
 round-robin time-sharing	轮转分时调度	按时间片轮流分配 CPU 的调度算法	10
+system limit	系统限制	实现可能对系统特性与资源施加的上限	11
+system option	系统选项	实现可选择支持或不支持的标准特性	11
+implementation limit	实现限制	某一具体实现实际强制实施的限制值	11
+runtime invariant value	运行时不变值	对实现固定、但可能不确定而省略于 limits.h 的限制	11
+pathname variable value	路径名可变值	与路径名相关、可能随文件系统而异的限制	11
+runtime increasable value	运行时可增值	有固定最小值、但特定系统可在运行时提高的限制	11
+indeterminate limit	不确定限制	既无法由常量确定、调用相应函数也得不到确定值的限制	11
+realtime signal	实时信号	SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限	11
+option constant	选项常量	unistd.h 中以 _POSIX_ 或 _XOPEN_ 为前缀、用于声明选项支持情况的常量	11
+thread group	线程组	Linux 2.4 为支持 POSIX 线程模型引入的概念，组内线程共享同一进程 ID	12
+thread ID	线程 ID	TID，gettid() 返回的线程唯一标识	12
+NIS domain name	NIS 域名	由 setdomainname() 设置的主机 NIS 域名，不同于 DNS 域名	12
+node name	节点名	utsname.nodename 字段，通常为 DNS 域名中的主机名前缀	12
+stdio buffer	stdio 缓冲区	用户空间内由 stdio 库维护的缓冲区	13
+fully buffered	全缓冲	stdio 缓冲模式 _IOFBF，按缓冲区大小为单位读写	13
+line-buffered	行缓冲	stdio 缓冲模式 _IOLBF，终端设备流的默认模式	13
+unbuffered	不缓冲	stdio 缓冲模式 _IONBF，stderr 的默认模式	13
+synchronized I/O completion	同步 I/O 完成	SUSv3 术语，指已成功传输到磁盘或被诊断为失败的 I/O 操作	13
+synchronized I/O file integrity completion	同步 I/O 文件完整性完成	SUSv3 同步 I/O 完成的一种，要求传输全部更新的文件元数据	13
+flush	冲刷	将缓冲数据写入下一层（内核缓冲或磁盘）	13
+direct I/O	直接 I/O	以 O_DIRECT 绕过缓冲区高速缓存、直接在用户空间与文件/设备间传输数据，也称 raw I/O	13
+metadata	元数据	描述文件属性的数据（属主、权限、大小、时间戳等）	13
+read-ahead	预读	内核在进程需要之前提前将文件后续块读入缓冲区高速缓存的优化	13
+vanilla kernel	原版内核	未经修改补丁的内核主线版本，区别于发行版内核	13
+pdflush	pdflush 内核线程	Linux 2.6 中负责将脏缓冲冲刷到磁盘的常驻内核线程	13
+page cache	页高速缓存	内核缓存页面的统一机制，自内核 2.4 起包含文件 I/O 缓冲与内存映射文件页	13
+raw I/O	裸 I/O	直接 I/O 的别称，绕过缓冲区高速缓存直接在用户空间与设备间传输数据	13
+block size	块大小	设备物理块或文件系统逻辑块的分配/传输单位（常见 512、1024、4096 字节）	13
+STREAMS	STREAMS 机制	System V 的流式 I/O 框架，与 stdio 流无关，主线 Linux 内核未实现	13

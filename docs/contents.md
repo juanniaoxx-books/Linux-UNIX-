@@ -118,4 +118,30 @@
 <a href="../chapters/ch10/#107-进程时间">10.7 进程时间</a>
 <a href="../chapters/ch10/#108-小结">10.8 小结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch11/"><span class="toc-ch-no">第 11 章</span><span class="toc-ch-title">系统限制与选项</span><span class="toc-ch-en">System Limits and Options</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch11/#111-系统限制">11.1 系统限制</a>
+<a href="../chapters/ch11/#112-在运行时获取系统限制和选项">11.2 在运行时获取系统限制（和选项）</a>
+<a href="../chapters/ch11/#113-在运行时获取文件相关限制和选项">11.3 在运行时获取文件相关限制（和选项）</a>
+<a href="../chapters/ch11/#114-不确定的限制">11.4 不确定的限制</a>
+<a href="../chapters/ch11/#115-系统选项">11.5 系统选项</a>
+<a href="../chapters/ch11/#116-总结">11.6 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch12/"><span class="toc-ch-no">第 12 章</span><span class="toc-ch-title">系统与进程信息</span><span class="toc-ch-en">System and Process Information</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch12/#121-proc-文件系统">12.1 /proc 文件系统</a>
+<a href="../chapters/ch12/#122-系统标识uname">12.2 系统标识：uname()</a>
+<a href="../chapters/ch12/#123-总结">12.3 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch13/"><span class="toc-ch-no">第 13 章</span><span class="toc-ch-title">文件 I/O 缓冲</span><span class="toc-ch-en">File I/O Buffering</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch13/#131-文件-io-的内核缓冲缓冲区高速缓存">13.1 文件 I/O 的内核缓冲：缓冲区高速缓存</a>
+<a href="../chapters/ch13/#132-stdio-库的缓冲">13.2 stdio 库的缓冲</a>
+<a href="../chapters/ch13/#133-控制文件-io-的内核缓冲">13.3 控制文件 I/O 的内核缓冲</a>
+<a href="../chapters/ch13/#134-io-缓冲小结">13.4 I/O 缓冲小结</a>
+<a href="../chapters/ch13/#135-就-io-模式向内核提供建议">13.5 就 I/O 模式向内核提供建议</a>
+<a href="../chapters/ch13/#136-绕过缓冲区高速缓存直接-io">13.6 绕过缓冲区高速缓存：直接 I/O</a>
+<a href="../chapters/ch13/#137-在文件-io-中混用库函数与系统调用">13.7 在文件 I/O 中混用库函数与系统调用</a>
+<a href="../chapters/ch13/#138-总结">13.8 总结</a>
+</div>
 </div>
