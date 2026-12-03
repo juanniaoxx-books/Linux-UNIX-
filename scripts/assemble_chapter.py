@@ -58,7 +58,10 @@ def join_pieces(pieces):
     for nxt in pieces[1:]:
         nxt = nxt.lstrip()
         last = text.splitlines()[-1].strip() if text.strip() else ""
-        if last and last[-1] not in SENT_END and not nxt.startswith(BLOCK_START):
+        # 上一片以代码块闭合 ``` 结尾时，必须用换行分隔，否则会把下一片首行吞进代码块
+        if last == "```":
+            text = text + "\n\n" + nxt
+        elif last and last[-1] not in SENT_END and not nxt.startswith(BLOCK_START):
             sep = " " if re.match(r"[A-Za-z0-9\)\]\x60]", last[-1]) else ""
             text = text + sep + nxt
         else:
