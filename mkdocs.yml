@@ -112,6 +112,9 @@ nav:
       - 第 38 章　编写安全的特权程序: chapters/ch38.md
       - 第 39 章　能力（capabilities）: chapters/ch39.md
       - 第 40 章　登录记账: chapters/ch40.md
+      - 第 41 章　共享库基础: chapters/ch41.md
+      - 第 42 章　共享库高级特性: chapters/ch42.md
+      - 第 43 章　进程间通信概述: chapters/ch43.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

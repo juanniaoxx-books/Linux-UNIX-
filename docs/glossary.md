@@ -31,10 +31,12 @@ hide:
 | allowed capability | 允许能力 | 文件可继承能力的旧称，已废弃 | 39 |
 | alternate signal stack | 备用信号栈 | 调用信号处理函数时替代标准进程栈使用的内存区域 | 21 |
 | anonymous mapping | 匿名映射 | 无对应文件、页面初始化为 0 的映射 | 2 |
+| anonymous version tag | 匿名版本标签 | 省略版本标签名时版本节点所具有的标签 | 42 |
 | ANSI C | ANSI C | 1989 年 ANSI 的 C 语言标准（C89） | 1 |
 | append-only file | 只追加文件 | 设置 FS_APPEND_FL 后仅能以 O_APPEND 方式写入的文件 | 15 |
 | application binary interface | 应用二进制接口 | ABI，规定二进制程序运行时如何与内核或库交换信息的规则集 | 6 |
 | application programming interface | 应用编程接口 | API，如 SUSv3 一类只保证源码级可移植性的标准化接口 | 6 |
+| archive | 归档文件 | 静态库的别称，由 ar(1) 创建维护 | 41 |
 | arm a timer | 装填定时器 | 用 timer_settime() 启动定时器 | 23 |
 | async-signal-safe | 异步信号安全的 | 可在信号处理函数中安全调用的函数所具备的性质 | 20 |
 | async-signal-safe function | 异步信号安全函数 | 实现保证可从信号处理函数中安全调用的函数 | 21 |
@@ -52,6 +54,7 @@ hide:
 | batch execution | 批处理执行 | SCHED_BATCH 策略的用途 | 35 |
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
 | binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
+| binary semaphore | 二值信号量 | 取值仅限 0 或 1 的信号量 | 43 |
 | bind mount | 绑定挂载 | 把目录或文件挂载到层级中另一位置的机制 | 14 |
 | bit mask | 位掩码 | 以位或方式组合指定所监控事件的掩码 | 19 |
 | bit-mapped monitor | 位图显示器 | 以像素而非字符单元显示图形的显示器 | 34 |
@@ -68,6 +71,7 @@ hide:
 | buffer cache | 缓冲区高速缓存 | 内核用于缓存磁盘 I/O 的内存区域 | 4 |
 | buffer overrun | 缓冲区溢出 | 输入值或复制的字符串超出已分配的缓冲区空间 | 38 |
 | built-in command | 内建命令 | 由 shell 自身直接执行、不 fork 也不 exec 的命令 | 27 |
+| byte stream | 字节流 | 无定界、以连续字节序列传递的数据模型 | 43 |
 | calendar time | 日历时间 | 自某个标准时点（UNIX 纪元）起度量的时间 | 2 |
 | call linkage information | 调用链接信息 | 栈帧中保存的程序计数器等 CPU 寄存器副本 | 6 |
 | cancelability state | 可取消状态 | PTHREAD_CANCEL_ENABLE/DISABLE，决定线程是否响应取消请求 | 32 |
@@ -110,6 +114,7 @@ hide:
 | conditional-compilation facility | 条件编译设施 | 按条件选择编译代码的机制 | 1 |
 | conformance test | 一致性测试 | 判定实现是否符合规范的测试 | 1 |
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
+| constructor attribute | constructor 属性 | gcc 属性，标记库加载时自动执行的函数 | 42 |
 | container | 容器 | 一种轻量级虚拟化形式，同内核上的进程组彼此隔离 | 28 |
 | controlling process | 控制进程 | 终端断开时接收 SIGHUP 的进程 | 20 |
 | controlling terminal | 控制终端 | 与会话关联、至多一个会话可占用的终端 | 2 |
@@ -130,6 +135,7 @@ hide:
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
 | dangling link | 悬空链接 | 指向不存在文件的符号链接 | 2 |
 | data block | 数据块 | 存放构成文件与目录的数据的块 | 14 |
+| data-transfer facility | 数据传输设施 | 通过写入与读取在进程间传递数据的 IPC 设施 | 43 |
 | daylight saving time | 夏令时 | DST，夏季把时钟拨快的制度 | 10 |
 | deadlock | 死锁 | 两个或多个线程各持一把锁并相互等待对方持有的锁 | 30 |
 | default access control list | 默认访问控制列表 | 父目录上的可选 ACL，影响新文件权限 | 4 |
@@ -137,10 +143,13 @@ hide:
 | default disposition | 默认处置 | 未设置处理函数时内核对信号执行的预设动作 | 22 |
 | deferred cancelability | 延迟可取消性 | 取消请求保留到到达取消点才生效的可取消类型 | 32 |
 | denial-of-service attack | 拒绝服务攻击 | 使合法客户端无法使用某项服务 | 38 |
+| dependency tree | 依赖树 | 某共享库及其递归加载的全部依赖库的集合 | 42 |
 | dereference | 解引用 | 对符号链接名追溯其指向的文件 | 15 |
 | deregister | 注销 | 取消先前注册的退出处理函数 | 25 |
 | DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
+| destructive read | 破坏性读取 | 读取即消耗数据，其他进程无法再读到 | 43 |
 | destructor | 析构函数 | 线程终止时由 Pthreads API 自动调用、用于释放其 TSD 块的函数 | 31 |
+| destructor attribute | destructor 属性 | gcc 属性，标记库卸载时自动执行的函数 | 42 |
 | detach | 分离 | 用 pthread_detach() 把线程标记为 detached | 29 |
 | detached | 分离的 | 线程终止后由系统自动清理，不可再连接 | 29 |
 | device driver | 设备驱动程序 | 内核中处理某类设备全部 I/O 请求的代码单元 | 14 |
@@ -159,12 +168,17 @@ hide:
 | disk quota | 磁盘配额 | 限制用户或组可用的磁盘空间 | 38 |
 | distributed attack | 分布式攻击 | 借助多台不知情的中间主机向目标发起攻击 | 38 |
 | distribution | 发行版 | Linux 内核与用户态软件的组合与分发 | 1 |
+| dlopen API | dlopen API | 动态链接器的运行时加载接口，保留原文 | 42 |
 | dnotify | dnotify | inotify 之前的旧文件事件监控机制，基于信号通知 | 19 |
 | double indirect pointer | 双重间接指针 | 指向指针块的指针块的指针 | 14 |
 | DST regime | 夏令时制度 | 某一时区施行夏令时的规则集合 | 10 |
 | dumb terminal | 哑终端 | 只能显示 ASCII 字符的物理终端设备 | 34 |
 | dynamic data structure | 动态数据结构 | 大小仅在运行时才能确定的数据结构，如链表、二叉树 | 7 |
+| dynamic dependency list | 动态依赖列表 | 程序全部共享库依赖的清单 | 41 |
 | dynamic linker | 动态链接器 | 运行时加载共享库并完成符号解析的程序 | 2 |
+| dynamic linking | 动态链接 | 运行时由动态链接器加载并链接共享库的过程 | 41 |
+| dynamic linking loader | 动态链接加载器 | 动态链接器的别称 | 41 |
+| dynamically loaded library | 动态加载库 | 运行时经 dlopen() 装入的共享库 | 42 |
 | EA namespace | 扩展属性命名空间 | user/trusted/system/security 等功能分类前缀 | 16 |
 | effective capability set | 有效能力集 | 内核执行权限检查时实际使用的能力集 | 39 |
 | effective user ID | 有效用户 ID | 决定进程访问受保护资源权限的用户 ID | 2 |
@@ -177,6 +191,7 @@ hide:
 | errno | errno | 全局整数变量，保留原文 | 3 |
 | error-diagnostic function | 错误诊断函数 | 本书示例中统一处理错误的函数 | 3 |
 | event queue | 事件队列 | inotify 实例中有序排列的待读事件 | 19 |
+| eventfd object | eventfd 对象 | 由 eventfd() 创建、内核维护 8 字节无符号整数的对象 | 43 |
 | exec operation | exec 操作 | 用任一 exec 系列调用装入新程序的通称 | 27 |
 | execed file | 被执行的文件 | 作为 exec() 参数装入进程内存的可执行文件 | 9 |
 | Executable and Linking Format | 可执行与可链接格式 | ELF，现代 UNIX 实现（含 Linux）采用的可执行文件格式 | 6 |
@@ -197,6 +212,7 @@ hide:
 | file descriptor table | 文件描述符表 | 每个进程一张 | 5 |
 | file event | 文件事件 | 受监控文件或目录上发生的事件 | 19 |
 | file hole | 文件空洞 | 文件末尾之外写入数据时留下的未分配区域 | 4 |
+| file lock | 文件锁 | 协调多进程对同一文件（或区域）访问的锁 | 43 |
 | file mapping | 文件映射 | 把文件某区域映射到进程虚拟内存 | 2 |
 | file metadata | 文件元数据 | 描述文件属性的数据；总表中已有 metadata（元数据），本章统一作「文件元数据」 | 15 |
 | file offset | 文件偏移量 | 下一次 read/write 的起始位置 | 4 |
@@ -207,10 +223,12 @@ hide:
 | file type | 文件类型 | st_mode 高位段标识的文件类别（普通文件、目录、设备等） | 15 |
 | file-system group ID | 文件系统组 ID | Linux 特有，文件系统操作中与文件系统用户 ID 配对使用 | 9 |
 | file-system IDs | 文件系统 ID | 文件系统用户 ID 与文件系统组 ID 的合称 | 9 |
+| file-system persistence | 文件系统持久性 | IPC 对象信息在系统重启后仍然保留 | 43 |
 | file-system user ID | 文件系统用户 ID | Linux 特有，与附加组 ID 一起决定文件系统操作权限 | 9 |
 | filter | 过滤器 | 从标准输入读取、变换后写到标准输出的程序 | 2 |
 | FIPS | 联邦信息处理标准 | Federal Information Processing Standard | 1 |
 | first-fit | 首次适应 | 扫描空闲列表时取第一个足够大的块的策略 | 7 |
+| flow control | 流量控制 | 写快读慢时内核自动阻塞写者的机制 | 43 |
 | flush | 冲刷 | 将缓冲数据写入下一层（内核缓冲或磁盘） | 13 |
 | forced capability | 强制能力 | 文件许可能力的旧称，已废弃 | 39 |
 | foreground job | 前台作业 | 在前台进程组中运行、可读写控制终端的作业 | 34 |
@@ -226,6 +244,7 @@ hide:
 | fully buffered | 全缓冲 | stdio 缓冲模式 _IOFBF，按缓冲区大小为单位读写 | 13 |
 | futex | 快速用户空间互斥量 | futex，内核把 ctid 所指位置当作的高效同步原语 | 28 |
 | gather output | 聚集输出 | writev() 把多个缓冲区的数据聚集写出 | 5 |
+| global symbol | 全局符号 | 库或程序中定义的函数或变量 | 41 |
 | GNU C Library | GNU C 库 | glibc，Linux 上最常用的 C 库实现 | 3 |
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
 | GPL | GNU 通用公共许可证 | GNU General Public License | 1 |
@@ -273,13 +292,19 @@ hide:
 | install a signal handler | 安装信号处理函数 | 即建立（establish）信号处理函数，通知内核在信号递送时调用之 | 20 |
 | internationalization | 国际化 | 使程序可适配多种语言与区域的过程，常缩写为 I18N | 10 |
 | Internet superserver daemon | 因特网超级服务器守护进程 | inetd，按端口启动相应服务器程序 | 37 |
+| interpose | 拦截（interpose） | 程序中的定义优先于库中定义而被绑定 | 41 |
+| interposition | 介入 | 运行时符号解析中一个定义取代另一同名定义的现象 | 42 |
 | interpreter | 解释器 | 读入文本形式的命令并执行它们的程序，与编译器相对 | 27 |
 | interpreter script | 解释器脚本 | 以 #! 行指明解释器的可执行文本文件 | 27 |
 | interprocess communication | 进程间通信 | IPC，进程之间交换数据与同步动作的机制 | 2 |
 | interruptible process sleep | 可中断进程睡眠 | TASK_INTERRUPTIBLE 状态，进程等待事件时可被信号唤醒 | 22 |
 | interval timer | 间隔定时器 | 在未来某一时点到期、此后可选地按固定间隔重复到期的定时器 | 23 |
 | involuntary context switch | 非自愿上下文切换 | 因更高优先级进程就绪或时间片耗尽而切换 | 36 |
+| IPC facility | IPC 设施 | 实现进程间通信功能的具体机制 | 43 |
+| IPC identifier | IPC 标识符 | 程序中引用 System V IPC 对象的句柄 | 43 |
+| IPC key | IPC 键 | 标识 System V IPC 对象的整数键值 | 43 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
+| Java Native Interface | Java 本地接口 | JNI，Java 代码调用共享库中 C 函数的接口 | 41 |
 | jiffy | 节拍 | 软件时钟的计时单位，长度由内核常量 HZ 决定 | 10 |
 | job | 作业 | 命令或管道，作业控制中的调度单位，常与进程组同义 | 34 |
 | job control | 作业控制 | shell 中同时执行和操作多个命令的交互功能 | 2 |
@@ -293,6 +318,7 @@ hide:
 | kernel | 内核 | 操作系统的核心 | 1 |
 | kernel log daemon | 内核日志守护进程 | klogd，收集 printk() 产生的内核消息 | 37 |
 | kernel mode | 内核态 | CPU 可访问用户空间与内核空间的运行模式 | 2 |
+| kernel persistence | 内核持久性 | IPC 对象存在至被显式删除或系统关闭 | 43 |
 | kernel scheduling entity | 内核调度实体 | KSE，内核对之分配 CPU 与其他资源的单位 | 33 |
 | kernel scheduling entity (KSE) | 内核调度实体 | 内核调度器所处理的对象，线程与进程均为 KSE | 28 |
 | kernel stack | 内核栈 | 内核内存中每进程一块，供系统调用内部函数执行时用作栈 | 6 |
@@ -313,6 +339,7 @@ hide:
 | line-buffered | 行缓冲 | stdio 缓冲模式 _IOLBF，终端设备流的默认模式 | 13 |
 | link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
 | link count | 链接计数 | st_nlink 字段，指向文件的（硬）链接数 | 15 |
+| linker name | 链接器名称 | 形如 libname.so 的符号链接，用于构建与版本无关的链接命令 | 41 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
 | LinuxThreads | LinuxThreads | 最初的 Linux 线程实现，Xavier Leroy 开发，已过时 | 33 |
 | load throttling | 负载抑制 | 负载超过预定限制时丢弃请求 | 38 |
@@ -337,6 +364,7 @@ hide:
 | main thread | 主线程 | 初始线程的另一种称呼 | 29 |
 | mainline kernel | 主线内核 | Torvalds 维护的官方 Linux 内核 | 1 |
 | major ID | 主设备号 | 标识设备大类、供内核查找驱动程序的编号 | 14 |
+| major version | 主版本 | 共享库不兼容版本递增的版本号 | 41 |
 | malloc debugging library | malloc 调试库 | 提供与 malloc 包相同的 API、额外检查内存分配错误的库 | 7 |
 | malloc family of functions | malloc 函数族 | malloc 包中用于分配和释放堆内存的一组函数 | 7 |
 | malloc package | malloc 包 | C 库中 malloc/calloc/realloc/free 等堆内存分配函数的集合 | 7 |
@@ -354,6 +382,7 @@ hide:
 | metadata | 元数据 | 描述文件属性的数据（属主、权限、大小、时间戳等） | 13 |
 | minimal ACL | 最小 ACL | 仅含 ACL_USER_OBJ、ACL_GROUP_OBJ、ACL_OTHER 三个条目，语义等价于传统权限 | 17 |
 | minor ID | 次设备号 | 在同一大类内唯一标识某具体设备的编号 | 14 |
+| minor version | 次版本 | 同一主版本下兼容版本递增的版本号 | 41 |
 | modifiable lvalue | 可修改左值 | 可出现在赋值号左侧的表达式，如每线程 errno 的展开结果 | 29 |
 | modifier | 修饰符 | 区域设置命名中的附加修饰部分 | 10 |
 | monotonic clock | 单调时钟 | 自过去某个固定时点起单调递增、不可设置的时钟（CLOCK_MONOTONIC） | 23 |
@@ -441,19 +470,23 @@ hide:
 | permanently drop privileges | 永久放弃特权 | 重置全部用户/组 ID，使保存的设置 ID 也一并失效 | 38 |
 | permission bit | 权限位 | st_mode 低 12 位中控制访问权限的位 | 15 |
 | permission set | 权限集 | 条目授予的读、写、执行权限 | 17 |
+| permissions mask | 权限掩码 | 规定属主/组/其他用户权限的位掩码 | 43 |
 | permitted capability set | 许可能力集 | 能力集之一，为有效集的上界 | 39 |
 | physical block | 物理块 | 驱动器可读写的最小信息单位，通常 512 字节 | 14 |
 | pipeline | 管道 | 用 | 连接的一组命令，shell 将其放入同一进程组 | 34 |
 | platter | 盘片 | 硬盘中高速旋转的磁性圆盘 | 14 |
 | poll | 轮询 | 以非阻塞方式反复检查事件是否发生 | 26 |
 | portability | 可移植性 | 软件在不同实现间迁移的能力 | 1 |
+| position-independent code | 位置无关代码 | PIC，可加载到任意虚拟地址运行的代码 | 41 |
 | POSIX | POSIX | Portable Operating System Interface | 1 |
 | POSIX clock | POSIX 时钟 | 以纳秒精度计时的时钟接口，最初定义于 POSIX.1b | 23 |
+| POSIX IPC pathname | POSIX IPC 路径名 | 标识 POSIX IPC 对象的路径名 | 43 |
 | POSIX threads | POSIX 线程 | 由 POSIX.1c 标准化的线程接口 | 29 |
 | POSIX.1 | POSIX.1 | 基于 UNIX 的接口标准 | 1 |
 | postorder traversal | 后序遍历 | 先处理目录内容、最后处理目录本身的树遍历方式（FTW_DEPTH） | 18 |
 | predicate | 谓词 | 与条件变量相关联、涉及一个或多个共享变量的判定条件 | 30 |
 | preemptive multitasking | 抢占式多任务 | 由内核决定进程何时获得 CPU 及使用时长的多任务方式 | 2 |
+| preloading | 预加载 | 通过 LD_PRELOAD 或 /etc/ld.so.preload 让库先于其他库加载 | 42 |
 | preorder traversal | 先序遍历 | 先处理目录本身、再处理其中文件与子目录的树遍历方式 | 18 |
 | privilege check | 权限检查 | 内核判断进程是否具备执行某操作的权限 | 39 |
 | privileged process | 特权进程 | 有效用户 ID 为 0、绕过权限检查的进程 | 2 |
@@ -470,6 +503,7 @@ hide:
 | process group lifetime | 进程组生存期 | 从组长创建进程组到最后一个成员离开的期间 | 34 |
 | process ID | 进程 ID | PID，进程的唯一整数标识 | 2 |
 | process image | 进程映像 | exec 时由可执行文件各段构造出的进程内存布局 | 27 |
+| process persistence | 进程持久性 | IPC 对象在至少一个进程持有其打开时才存在 | 43 |
 | process resource usage | 进程资源使用 | getrusage() 统计的进程资源消耗 | 36 |
 | process termination status | 进程终止状态 | 记录进程因何终止的状态值 | 40 |
 | process time | 进程时间 | 进程自创建以来消耗的 CPU 时间 | 10 |
@@ -480,6 +514,7 @@ hide:
 | program break | 程序中断点 | 堆的顶端边界 | 6 |
 | program counter | 程序计数器 | 指向下一条待执行机器语言指令的寄存器 | 6 |
 | program termination routine | 程序终止例程 | System V 旧手册对退出处理函数的称呼 | 25 |
+| pseudohandle | 伪句柄 | RTLD_DEFAULT 与 RTLD_NEXT，供 dlsym() 使用的特殊 handle 值 | 42 |
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
 | pthread_atfork() | pthread_atfork() | 注册 fork 处理函数的调用，保留原文 | 33 |
 | PTHREAD_CANCELED | PTHREAD_CANCELED | 保留原文；被取消线程经 pthread_join() 返回的特殊线程返回值 | 32 |
@@ -492,9 +527,11 @@ hide:
 | race hazard | 竞争风险 | 竞争条件的别称 | 5 |
 | raw I/O | 裸 I/O | 直接 I/O 的别称，绕过缓冲区高速缓存直接在用户空间与设备间传输数据 | 13 |
 | reacquire privileges | 重新获得特权 | 借助保存的设置用户 ID 恢复有效用户 ID | 38 |
+| read (shared) lock | 读（共享）锁 | 可被任意多个进程同时持有的文件锁 | 43 |
 | read-ahead | 预读 | 内核在进程需要之前提前将文件后续块读入缓冲区高速缓存的优化 | 13 |
 | read-write lock | 读写锁 | 区分读锁与写锁的同步原语 | 33 |
 | read-write offset | 读写偏移量 | 文件偏移量的别称 | 4 |
+| real name | 真实名称 | 共享库实体文件的名称，形如 libname.so.major-id.minor-id | 41 |
 | real time | 实时（日历/经过时间） | 指日历时间或经过时间 | 2 |
 | real user ID | 实际用户 ID | 标识进程所属用户的用户 ID | 2 |
 | real-time clock | 实时时钟 | 度量墙上时钟时间、可设置的时钟（CLOCK_REALTIME）；区别于 real-time timer（实时定时器） | 23 |
@@ -506,10 +543,12 @@ hide:
 | realtime signal | 实时信号 | SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限 | 11 |
 | realtime signal queue | 实时信号队列 | 内核中为实时信号维护、可容纳同一信号多个实例的队列 | 22 |
 | reap | 回收 | 父进程取回已终止子进程的状态并清除其进程表条目 | 26 |
+| record locking | 记录锁定 | fcntl() 对文件区域（记录）加锁的机制 | 43 |
 | recursive bind mount | 递归绑定挂载 | 连同子挂载一并复制的绑定挂载 | 14 |
 | recursive mutex | 递归互斥量 | 以锁计数记录同一线程重入次数，计数归零才真正释放 | 30 |
 | reentrancy | 可重入性 | 函数不依赖全局/静态共享状态、可被重入的性质；形容词见总表 reentrant | 31 |
 | reentrant | 可重入的 | 函数不依赖静态分配内存等共享状态、可被重入的性质 | 6 |
+| reference count | 引用计数 | 内核记录某对象正被多少个进程打开使用的计数 | 43 |
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
 | reinitialize | 重新初始化 | 如收到 SIGHUP 后重读配置、重开日志 | 37 |
 | release | 释放 | 与 unlock 同义的术语：交出互斥量的锁 | 30 |
@@ -524,8 +563,10 @@ hide:
 | root semantics | root 语义 | root 拥有全部特权、exec 时忽略文件能力的传统行为 | 39 |
 | rotational latency | 旋转延迟 | 等待目标扇区转到磁头下方所需时间 | 14 |
 | round-robin time-sharing | 轮转分时调度 | 按时间片轮流分配 CPU 的调度算法 | 10 |
+| rpath | 运行时库路径（rpath） | 嵌入可执行文件的运行时库搜索目录列表，保留原文 | 41 |
 | run queue | 运行队列 | 每个 CPU 各自的就绪进程队列 | 35 |
 | run-level | 运行级 | init 控制的系统运行状态 | 40 |
+| run-time linker | 运行时链接器 | 动态链接器的别称 | 41 |
 | runtime increasable value | 运行时可增值 | 有固定最小值、但特定系统可在运行时提高的限制 | 11 |
 | runtime invariant value | 运行时不变值 | 对实现固定、但可能不确定而省略于 limits.h 的限制 | 11 |
 | rusage | rusage 结构 | 保存 getrusage() 结果的结构体，保留原文 | 36 |
@@ -572,6 +613,7 @@ hide:
 | shadow password | 影子口令 | 存放在影子口令文件中的加密口令 | 8 |
 | shadow password file | 影子口令文件 | /etc/shadow，仅特权程序可读 | 8 |
 | shared library | 共享库 | 运行时加载、可被多个程序共享的库 | 2 |
+| shared memory | 共享内存 | 多个进程映射同一 RAM 页面从而共享数据的通信方式 | 43 |
 | shared subtree | 共享子树 | 可在挂载命名空间之间受控传播挂载的机制 | 14 |
 | shell | 外壳 | 读取并执行用户命令的命令解释程序 | 2 |
 | shell expansion | 外壳展开 | shell 在命令执行前对词所做的各种替换与展开 | 27 |
@@ -605,6 +647,7 @@ hide:
 | soft realtime | 软实时 | 只能控制哪些进程获得 CPU，不能保证响应时限 | 35 |
 | software clock | 软件时钟 | 内核以节拍为单位维护的时钟 | 10 |
 | software interrupt | 软件中断 | 信号常被描述为软件中断，类比硬件中断打断程序正常执行流 | 20 |
+| soname | soname | 共享库的别名（ELF 中的 DT_SONAME 标签），保留原文不译 | 41 |
 | sparsely populated file | 稀疏文件 | 含大量空洞、占用磁盘块少于名义大小的文件 | 4 |
 | spatial locality | 空间局部性 | 倾向于访问与最近访问地址邻近的内存 | 6 |
 | spawn | spawn（派生） | 其他操作系统中合并 fork 与 exec 的单一操作；posix_spawn() 亦基于此概念 | 24 |
@@ -626,6 +669,7 @@ hide:
 | starvation | 饥饿 | 线程长期得不到所需资源（如始终抢不到锁） | 30 |
 | stat structure | stat 结构 | stat()/lstat()/fstat() 填充的文件信息结构，字段以 st_ 开头 | 15 |
 | static library | 静态库 | 编译目标模块的结构化集合 | 2 |
+| static linking | 静态链接 | 链接器 ld 在编译期将目标文件组合为可执行文件的过程 | 41 |
 | statically allocated | 静态分配 | 返回的指针指向静态缓冲区，后续调用会覆盖 | 8 |
 | statically allocated memory | 静态分配内存 | 位于已初始化或未初始化数据段，其存在独立于函数调用 | 6 |
 | status event | 状态事件 | waitid() 每次等待所消费的一次子进程状态变化 | 26 |
@@ -643,6 +687,9 @@ hide:
 | SUSv4 | SUSv4 | 单一 UNIX 规范第 4 版，等同 POSIX.1-2008 | 1 |
 | swap area | 交换区 | 用于补充 RAM 的预留磁盘空间 | 2 |
 | swap file | 交换文件 | 换出页可能泄露明文口令 | 8 |
+| symbol relocation | 符号重定位 | 运行时把符号引用修改为其实际虚拟内存位置的过程 | 41 |
+| symbol versioning | 符号版本化 | 让单个共享库提供同一符号多个版本的机制 | 42 |
+| symbol visibility | 符号可见性 | 符号能否被库外绑定或解析的属性 | 42 |
 | symbolic identifier | 符号标识符 | 人类可读的名称，与数字 ID 相对 | 8 |
 | symbolic link | 符号链接 | 含有另一文件名的特殊标记文件 | 2 |
 | synchronized I/O completion | 同步 I/O 完成 | SUSv3 术语，指已成功传输到磁盘或被诊断为失败的 I/O 操作 | 13 |
@@ -721,6 +768,7 @@ hide:
 | tropical year | 回归年 | 天文意义上的精确年，约 365.24219 天 | 10 |
 | trusted EA | trusted 扩展属性 | 须 CAP_SYS_ADMIN 特权才能操作的扩展属性 | 16 |
 | try-and-back-off | 尝试并退避 | 先用 trylock 依次加锁，任一失败即全部释放后重试 | 30 |
+| turn-key application | 开箱即用应用程序 | 可解包到任意目录直接运行的应用程序包 | 41 |
 | two-level model | 两级模型 | M:N 线程实现模型的别称 | 33 |
 | udev | udev | Linux 2.6 中动态维护 /dev 下设备项的程序 | 14 |
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
@@ -746,6 +794,9 @@ hide:
 | utmp file | utmp 文件 | 记录当前已登录用户 | 40 |
 | utmpx structure | utmpx 结构 | utmp/wtmp 记录的结构体，定义于 <utmpx.h> | 40 |
 | vanilla kernel | 原版内核 | 未经修改补丁的内核主线版本，区别于发行版内核 | 13 |
+| version node | 版本节点 | 版本脚本中由版本标签与花括号分组的符号列表 | 42 |
+| version script | 版本脚本 | 传给链接器、控制符号可见性与版本的文本指令文件 | 42 |
+| version tag | 版本标签 | 版本脚本中标识版本节点的名称，如 VER_1 | 42 |
 | vfork() | vfork() | 不复制地址空间的 fork 变体，保留原文 | 33 |
 | virtual console | 虚拟控制台 | 同一物理终端上的多个逻辑控制台 | 37 |
 | virtual device | 虚拟设备 | 如 /dev/null，写入的数据被丢弃 | 37 |
@@ -768,6 +819,7 @@ hide:
 | watch list | 监控列表 | inotify 实例中全部监控项的集合 | 19 |
 | watchdog process | 看门狗进程 | 以高实时优先级运行、监视其他进程的进程 | 35 |
 | wrapper function | 包装函数 | C 库中封装系统调用的函数 | 3 |
+| write (exclusive) lock | 写（独占）锁 | 排他性的文件锁，与任何其他锁互斥 | 43 |
 | wtmp file | wtmp 文件 | 全部登录与注销的审计线索 | 40 |
 | X/Open | X/Open | X/Open Company，后与 OSF 合并为 The Open Group | 1 |
 | Year 2038 problem | 2038 年问题 | 32 位有符号 time_t 在 2038-01-19 溢出的问题 | 10 |

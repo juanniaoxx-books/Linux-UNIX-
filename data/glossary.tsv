@@ -760,3 +760,55 @@ terminal line	终端线路	连接到系统的终端设备通道	40
 login process	登录进程	代表一次用户登录的会话首进程，如 login(1)	40
 lastlog file	lastlog 文件	按用户 ID 索引记录最后登录时间	40
 process termination status	进程终止状态	记录进程因何终止的状态值	40
+static linking	静态链接	链接器 ld 在编译期将目标文件组合为可执行文件的过程	41
+dynamic linking	动态链接	运行时由动态链接器加载并链接共享库的过程	41
+real name	真实名称	共享库实体文件的名称，形如 libname.so.major-id.minor-id	41
+soname	soname	共享库的别名（ELF 中的 DT_SONAME 标签），保留原文不译	41
+linker name	链接器名称	形如 libname.so 的符号链接，用于构建与版本无关的链接命令	41
+position-independent code	位置无关代码	PIC，可加载到任意虚拟地址运行的代码	41
+dynamic dependency list	动态依赖列表	程序全部共享库依赖的清单	41
+dynamic linking loader	动态链接加载器	动态链接器的别称	41
+run-time linker	运行时链接器	动态链接器的别称	41
+symbol relocation	符号重定位	运行时把符号引用修改为其实际虚拟内存位置的过程	41
+major version	主版本	共享库不兼容版本递增的版本号	41
+minor version	次版本	同一主版本下兼容版本递增的版本号	41
+archive	归档文件	静态库的别称，由 ar(1) 创建维护	41
+rpath	运行时库路径（rpath）	嵌入可执行文件的运行时库搜索目录列表，保留原文	41
+global symbol	全局符号	库或程序中定义的函数或变量	41
+interpose	拦截（interpose）	程序中的定义优先于库中定义而被绑定	41
+turn-key application	开箱即用应用程序	可解包到任意目录直接运行的应用程序包	41
+Java Native Interface	Java 本地接口	JNI，Java 代码调用共享库中 C 函数的接口	41
+dlopen API	dlopen API	动态链接器的运行时加载接口，保留原文	42
+dynamically loaded library	动态加载库	运行时经 dlopen() 装入的共享库	42
+dependency tree	依赖树	某共享库及其递归加载的全部依赖库的集合	42
+pseudohandle	伪句柄	RTLD_DEFAULT 与 RTLD_NEXT，供 dlsym() 使用的特殊 handle 值	42
+symbol visibility	符号可见性	符号能否被库外绑定或解析的属性	42
+version script	版本脚本	传给链接器、控制符号可见性与版本的文本指令文件	42
+version tag	版本标签	版本脚本中标识版本节点的名称，如 VER_1	42
+version node	版本节点	版本脚本中由版本标签与花括号分组的符号列表	42
+symbol versioning	符号版本化	让单个共享库提供同一符号多个版本的机制	42
+anonymous version tag	匿名版本标签	省略版本标签名时版本节点所具有的标签	42
+interposition	介入	运行时符号解析中一个定义取代另一同名定义的现象	42
+constructor attribute	constructor 属性	gcc 属性，标记库加载时自动执行的函数	42
+destructor attribute	destructor 属性	gcc 属性，标记库卸载时自动执行的函数	42
+preloading	预加载	通过 LD_PRELOAD 或 /etc/ld.so.preload 让库先于其他库加载	42
+IPC facility	IPC 设施	实现进程间通信功能的具体机制	43
+data-transfer facility	数据传输设施	通过写入与读取在进程间传递数据的 IPC 设施	43
+shared memory	共享内存	多个进程映射同一 RAM 页面从而共享数据的通信方式	43
+byte stream	字节流	无定界、以连续字节序列传递的数据模型	43
+destructive read	破坏性读取	读取即消耗数据，其他进程无法再读到	43
+flow control	流量控制	写快读慢时内核自动阻塞写者的机制	43
+file lock	文件锁	协调多进程对同一文件（或区域）访问的锁	43
+read (shared) lock	读（共享）锁	可被任意多个进程同时持有的文件锁	43
+write (exclusive) lock	写（独占）锁	排他性的文件锁，与任何其他锁互斥	43
+record locking	记录锁定	fcntl() 对文件区域（记录）加锁的机制	43
+binary semaphore	二值信号量	取值仅限 0 或 1 的信号量	43
+IPC key	IPC 键	标识 System V IPC 对象的整数键值	43
+IPC identifier	IPC 标识符	程序中引用 System V IPC 对象的句柄	43
+POSIX IPC pathname	POSIX IPC 路径名	标识 POSIX IPC 对象的路径名	43
+process persistence	进程持久性	IPC 对象在至少一个进程持有其打开时才存在	43
+kernel persistence	内核持久性	IPC 对象存在至被显式删除或系统关闭	43
+file-system persistence	文件系统持久性	IPC 对象信息在系统重启后仍然保留	43
+permissions mask	权限掩码	规定属主/组/其他用户权限的位掩码	43
+eventfd object	eventfd 对象	由 eventfd() 创建、内核维护 8 字节无符号整数的对象	43
+reference count	引用计数	内核记录某对象正被多少个进程打开使用的计数	43

@@ -437,4 +437,39 @@
 <a href="../chapters/ch40/#407-lastlog-文件">40.7 lastlog 文件</a>
 <a href="../chapters/ch40/#408-总结">40.8 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch41/"><span class="toc-ch-no">第 41 章</span><span class="toc-ch-title">共享库基础</span><span class="toc-ch-en">Fundamentals of Shared Libraries</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch41/#411-目标库">41.1 目标库</a>
+<a href="../chapters/ch41/#412-静态库">41.2 静态库</a>
+<a href="../chapters/ch41/#413-共享库概述">41.3 共享库概述</a>
+<a href="../chapters/ch41/#414-创建和使用共享库初窥">41.4 创建和使用共享库——初窥</a>
+<a href="../chapters/ch41/#415-处理共享库的实用工具">41.5 处理共享库的实用工具</a>
+<a href="../chapters/ch41/#416-共享库的版本与命名约定">41.6 共享库的版本与命名约定</a>
+<a href="../chapters/ch41/#417-安装共享库">41.7 安装共享库</a>
+<a href="../chapters/ch41/#418-兼容库与不兼容库">41.8 兼容库与不兼容库</a>
+<a href="../chapters/ch41/#419-升级共享库">41.9 升级共享库</a>
+<a href="../chapters/ch41/#4110-在目标文件中指定库搜索目录">41.10 在目标文件中指定库搜索目录</a>
+<a href="../chapters/ch41/#4111-运行时查找共享库">41.11 运行时查找共享库</a>
+<a href="../chapters/ch41/#4112-运行时符号解析">41.12 运行时符号解析</a>
+<a href="../chapters/ch41/#4113-使用静态库而非共享库">41.13 使用静态库而非共享库</a>
+<a href="../chapters/ch41/#4114-总结">41.14 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch42/"><span class="toc-ch-no">第 42 章</span><span class="toc-ch-title">共享库高级特性</span><span class="toc-ch-en">Advanced Features of Shared Libraries</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch42/#421-动态加载库">42.1 动态加载库</a>
+<a href="../chapters/ch42/#422-控制符号可见性">42.2 控制符号可见性</a>
+<a href="../chapters/ch42/#423-链接器版本脚本">42.3 链接器版本脚本</a>
+<a href="../chapters/ch42/#424-初始化与终结函数">42.4 初始化与终结函数</a>
+<a href="../chapters/ch42/#425-预加载共享库">42.5 预加载共享库</a>
+<a href="../chapters/ch42/#426-监控动态链接器ld_debug">42.6 监控动态链接器：LD_DEBUG</a>
+<a href="../chapters/ch42/#427-总结">42.7 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch43/"><span class="toc-ch-no">第 43 章</span><span class="toc-ch-title">进程间通信概述</span><span class="toc-ch-en">Interprocess Communication Overview</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch43/#431-ipc-设施分类">43.1 IPC 设施分类</a>
+<a href="../chapters/ch43/#432-通信设施">43.2 通信设施</a>
+<a href="../chapters/ch43/#433-同步设施">43.3 同步设施</a>
+<a href="../chapters/ch43/#434-各项-ipc-设施的比较">43.4 各项 IPC 设施的比较</a>
+<a href="../chapters/ch43/#435-总结">43.5 总结</a>
+</div>
 </div>
