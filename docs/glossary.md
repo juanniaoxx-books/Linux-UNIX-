@@ -15,6 +15,7 @@ hide:
 | /proc file system | /proc 文件系统 | 以文件形式暴露内核数据结构的虚拟文件系统 | 2 |
 | abnormal process termination | 异常进程终止 | 由信号导致的进程终止，区别于调用 exit() 的正常终止 | 20 |
 | abnormal termination | 异常终止 | 由默认动作为终止进程的信号所导致的终止 | 25 |
+| absolute timeout | 绝对超时 | timespec 形式、自纪元起算的截止时间，用于 mq_timedsend()/mq_timedreceive() | 52 |
 | access ACL | 访问 ACL | 决定进程访问文件时的权限 | 17 |
 | access control list (ACL) | 访问控制列表 | 逐用户或逐组指定文件权限的扩展权限机制，Linux 2.6 起支持 | 17 |
 | accounting record | 记账记录 | 进程终止时写入记账文件的记录，含资源使用统计 | 28 |
@@ -158,6 +159,7 @@ hide:
 | deregister | 注销 | 取消先前注册的退出处理函数 | 25 |
 | DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
 | destructive read | 破坏性读取 | 读取即消耗数据，其他进程无法再读到 | 43 |
+| destructive semantics | 破坏性语义 | Linux 上 `MADV_DONTNEED` 丢弃页修改的语义 | 50 |
 | destructor | 析构函数 | 线程终止时由 Pthreads API 自动调用、用于释放其 TSD 块的函数 | 31 |
 | destructor attribute | destructor 属性 | gcc 属性，标记库卸载时自动执行的函数 | 42 |
 | detach | 分离 | 用 pthread_detach() 把线程标记为 detached | 29 |
@@ -190,6 +192,7 @@ hide:
 | dynamic linking loader | 动态链接加载器 | 动态链接器的别称 | 41 |
 | dynamically loaded library | 动态加载库 | 运行时经 dlopen() 装入的共享库 | 42 |
 | EA namespace | 扩展属性命名空间 | user/trusted/system/security 等功能分类前缀 | 16 |
+| edge-triggered I/O notification | 边沿触发 I/O 通知 | 仅在状态发生变化时通知的 I/O 通知方式（第 63 章） | 52 |
 | effective capability set | 有效能力集 | 内核执行权限检查时实际使用的能力集 | 39 |
 | effective user ID | 有效用户 ID | 决定进程访问受保护资源权限的用户 ID | 2 |
 | elapsed time | 经过时间 | 自进程起点等固定时点起度量的时间 | 2 |
@@ -317,9 +320,13 @@ hide:
 | interruptible process sleep | 可中断进程睡眠 | TASK_INTERRUPTIBLE 状态，进程等待事件时可被信号唤醒 | 22 |
 | interval timer | 间隔定时器 | 在未来某一时点到期、此后可选地按固定间隔重复到期的定时器 | 23 |
 | involuntary context switch | 非自愿上下文切换 | 因更高优先级进程就绪或时间片耗尽而切换 | 36 |
+| IPC close call | IPC 关闭调用 | mq_close()/sem_close() 的统称，共享内存用 munmap() | 51 |
 | IPC facility | IPC 设施 | 实现进程间通信功能的具体机制 | 43 |
 | IPC identifier | IPC 标识符 | 程序中引用 System V IPC 对象的句柄 | 43 |
 | IPC key | IPC 键 | 标识 System V IPC 对象的整数键值 | 43 |
+| IPC object name | IPC 对象名 | 以斜杠开头、后跟若干非斜杠字符的 IPC 对象标识，如 /myobject | 51 |
+| IPC open call | IPC 打开调用 | mq_open()/sem_open()/shm_open() 的统称，类似传统 open() | 51 |
+| IPC unlink call | IPC 解除链接调用 | mq_unlink()/sem_unlink()/shm_unlink() 的统称 | 51 |
 | ipc_perm structure | ipc_perm 结构 | 关联数据结构中记录键、属主与权限的子结构 | 45 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
 | iterative server | 迭代服务器 | 同一时刻只处理一个客户端请求、处理完再接受下一个的服务器 | 44 |
@@ -396,15 +403,24 @@ hide:
 | MD5 | MD5 | 可替代 DES 的算法，产生 34 字符、以 $ 开头的串 | 8 |
 | memory footprint | 内存足迹 | 进程使用的虚拟内存页范围 | 24 |
 | memory leak | 内存泄漏 | 长期运行的程序持续分配却不释放，导致堆不断增长 | 7 |
+| memory lock | 内存锁 | 对一组页建立的锁定状态，不可嵌套 | 50 |
+| memory locking | 内存锁定 | 把虚拟内存页固定在物理内存中以防止换出 | 50 |
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
 | memory protection | 内存保护 | 通过页表项标记页的可读、可写、可执行属性 | 6 |
+| memory residency | 内存驻留性 | 页当前是否位于物理内存中的状态 | 50 |
 | memory-mapped file | 内存映射文件 | 被映射到进程虚拟地址空间的文件 | 49 |
 | memory-mapped I/O | 内存映射 I/O | 通过对映射内存的读写代替 read()/write() 完成文件 I/O | 49 |
 | memory-resident | 驻留内存 | 页面当前位于物理内存中 | 48 |
 | message boundary | 消息边界 | 字节流中区分独立消息的定界概念，管道与 FIFO 均不提供 | 44 |
 | message catalog | 消息目录 | 存放本地化消息的目录 | 10 |
 | message digest | 消息摘要 | MD5 对输入产生的 128 位散列值 | 8 |
+| message notification | 消息通知 | 队列由空变非空时向已注册进程发出的异步通知 | 52 |
+| message priority | 消息优先级 | 消息携带的非负整数，决定其在队列中的次序；0 为最低 | 52 |
 | message queue | 消息队列 | 进程间传递带类型字段消息的 IPC 机制 | 45 |
+| message queue description | 消息队列描述 | 内核中记录一个已打开消息队列状态（如 O_NONBLOCK 标志）的结构 | 52 |
+| message queue descriptor | 消息队列描述符 | mqd_t 类型的值，IPC 打开调用为消息队列返回的句柄 | 51 |
+| message queue file system | 消息队列文件系统 | mqueue 类型的虚拟文件系统，通常挂载于 /dev/mqueue | 52 |
+| message queue limits | 消息队列限制 | 限制 mq_maxmsg、mq_msgsize 取值及队列总数的内核参数 | 52 |
 | message type | 消息类型 | 消息队列中每条消息携带的整数类型字段 mtype | 46 |
 | metadata | 元数据 | 描述文件属性的数据（属主、权限、大小、时间戳等） | 13 |
 | minimal ACL | 最小 ACL | 仅含 ACL_USER_OBJ、ACL_GROUP_OBJ、ACL_OTHER 三个条目，语义等价于传统权限 | 17 |
@@ -416,6 +432,7 @@ hide:
 | mount namespace | 挂载命名空间 | 每进程各自可见的一组挂载点 | 14 |
 | mount point | 挂载点 | 文件系统挂载到目录层级中的位置 | 14 |
 | mount stacking | 挂载堆叠 | 在同一挂载点上叠加多个挂载 | 14 |
+| mq_attr structure | mq_attr 结构 | 描述消息队列标志、消息数上限、消息大小上限与当前消息数的结构 | 52 |
 | msgbuf structure | msgbuf 结构 | 消息队列消息的模板结构，含 mtype 与 mtext 成员 | 46 |
 | msginfo structure | msginfo 结构 | IPC_INFO 操作返回的、含消息队列各项限制值的结构 | 46 |
 | msqid_ds structure | msqid_ds 结构 | 消息队列的关联数据结构，记录权限、大小与时间等信息 | 46 |
@@ -429,6 +446,7 @@ hide:
 | mutex type | 互斥量类型 | PTHREAD_MUTEX_NORMAL/ERRORCHECK/RECURSIVE/DEFAULT | 30 |
 | mutual exclusion | 互斥 | 同一时刻只允许一个线程进入临界区的性质 | 30 |
 | name-value pair | 名-值对 | 环境列表中 name=value 形式的信息单元 | 6 |
+| named semaphore | 命名信号量 | 以名称标识、可由具备权限的任意进程访问的 POSIX 信号量 | 51 |
 | Network Information System | 网络信息系统 | 原文作 Network Information System (NIS)，在网络中分发口令等信息；标准名亦作 Network Information Service | 8 |
 | Network Time Protocol | 网络时间协议 | NTP，用于同步系统时钟的协议 | 10 |
 | NGPT | 下一代 POSIX 线程 | Next Generation POSIX Threads，IBM 的 M:N 实现，已停止开发 | 33 |
@@ -447,6 +465,7 @@ hide:
 | normal termination | 正常终止 | 调用 _exit()/exit() 或从 main() 返回所导致的终止 | 25 |
 | normalized codeset | 规范化编码集 | 去掉非字母数字字符、转小写并加 iso 前缀的编码集名 | 10 |
 | notification method | 通知方式 | 定时器到期时通知进程的方法，由 sigevent.sigev_notify 指定 | 23 |
+| notification registration | 通知注册 | 进程经 mq_notify() 登记接收某队列的消息通知 | 52 |
 | NPTL | 本地 POSIX 线程库 | Native POSIX Threads Library，现代 Linux 线程实现 | 33 |
 | null signal | 空信号 | 信号编号 0，不发送信号，仅用于检查进程存在性或权限 | 20 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
@@ -463,6 +482,7 @@ hide:
 | open file handle | 打开文件句柄 | 打开文件表表项的别称 | 5 |
 | open file status flags | 打开文件状态标志 | 可用 fcntl() F_GETFL/F_SETFL 读写 | 4 |
 | open file table | 打开文件表 | 系统级的打开的文件描述表 | 5 |
+| open message queue description | 打开的消息队列描述 | 消息队列描述符所指的内核结构，类似打开文件描述 | 52 |
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
 | option constant | 选项常量 | unistd.h 中以 _POSIX_ 或 _XOPEN_ 为前缀、用于声明选项支持情况的常量 | 11 |
 | orphan | 孤儿进程 | 父进程先终止、由 init 收养的进程 | 26 |
@@ -485,6 +505,7 @@ hide:
 | parent process | 父进程 | 调用 fork() 创建子进程的进程 | 24 |
 | parent process ID | 父进程 ID | PPID，创建该进程的进程标识 | 2 |
 | partial write | 部分写 | write() 未能写完请求的全部字节 | 5 |
+| pass phrase | 口令短语 | gpg 等程序放入锁定内存以免写入交换空间的敏感数据 | 50 |
 | password | 口令 | 全章统一译「口令」，不译「密码」 | 8 |
 | password aging | 口令时效 | 强制用户定期更换口令的可选特性 | 8 |
 | password file | 口令文件 | /etc/passwd，每个用户账户一行 | 8 |
@@ -497,10 +518,12 @@ hide:
 | peer thread | 对等线程 | 同一进程中彼此没有父子层次关系的线程 | 29 |
 | pending cancellation | 未决取消 | 已发出但尚未生效的取消请求 | 32 |
 | pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
+| per-process limit | 每进程限制 | `mlock()`/`mlockall()`/`mmap()` 的锁定记账粒度 | 50 |
 | per-thread attribute | 每线程属性 | 能力与能力边界集实际按线程维护 | 39 |
 | per-thread stack | 每线程栈 | 每个线程私有的栈，用于局部变量与函数调用链接信息 | 29 |
 | per-thread stack size | 每线程栈大小 | 默认 2 MB（Linux/x86-32） | 33 |
 | per-thread storage | 线程私有存储 | 每个线程各自独立的一份存储 | 31 |
+| per-user limit | 每用户限制 | `shmctl()` `SHM_LOCK` 按实际用户 ID 记账的粒度 | 50 |
 | periodic timer | 周期性定时器 | 按固定间隔重复到期的定时器 | 23 |
 | permanently drop privileges | 永久放弃特权 | 重置全部用户/组 ID，使保存的设置 ID 也一并失效 | 38 |
 | permission bit | 权限位 | st_mode 低 12 位中控制访问权限的位 | 15 |
@@ -516,9 +539,12 @@ hide:
 | position-independent code | 位置无关代码 | PIC，可加载到任意虚拟地址运行的代码 | 41 |
 | POSIX | POSIX | Portable Operating System Interface | 1 |
 | POSIX clock | POSIX 时钟 | 以纳秒精度计时的时钟接口，最初定义于 POSIX.1b | 23 |
+| POSIX IPC | POSIX IPC | POSIX.1b 定义的消息队列、信号量与共享内存三类 IPC 机制的总称 | 51 |
 | POSIX IPC pathname | POSIX IPC 路径名 | 标识 POSIX IPC 对象的路径名 | 43 |
+| POSIX message queue | POSIX 消息队列 | POSIX IPC 之一，以完整消息为单位交换数据，消息带优先级；支持异步通知 | 52 |
 | POSIX threads | POSIX 线程 | 由 POSIX.1c 标准化的线程接口 | 29 |
 | POSIX.1 | POSIX.1 | 基于 UNIX 的接口标准 | 1 |
+| POSIX.1b realtime extensions | POSIX.1b 实时扩展 | 定义 POSIX IPC 机制的标准扩展 | 51 |
 | postorder traversal | 后序遍历 | 先处理目录内容、最后处理目录本身的树遍历方式（FTW_DEPTH） | 18 |
 | predicate | 谓词 | 与条件变量相关联、涉及一个或多个共享变量的判定条件 | 30 |
 | preemptive multitasking | 抢占式多任务 | 由内核决定进程何时获得 CPU 及使用时长的多任务方式 | 2 |
@@ -569,6 +595,7 @@ hide:
 | read (shared) lock | 读（共享）锁 | 可被任意多个进程同时持有的文件锁 | 43 |
 | read end of pipe | 管道读端 | pipe() 返回的 fd[0]，读取数据的描述符 | 44 |
 | read-ahead | 预读 | 内核在进程需要之前提前将文件后续块读入缓冲区高速缓存的优化 | 13 |
+| read-behind | 后读 | 与预读相对，提前读入当前位置之前的页 | 50 |
 | read-write lock | 读写锁 | 区分读锁与写锁的同步原语 | 33 |
 | read-write offset | 读写偏移量 | 文件偏移量的别称 | 4 |
 | real name | 真实名称 | 共享库实体文件的名称，形如 libname.so.major-id.minor-id | 41 |
@@ -577,6 +604,7 @@ hide:
 | real-time clock | 实时时钟 | 度量墙上时钟时间、可设置的时钟（CLOCK_REALTIME）；区别于 real-time timer（实时定时器） | 23 |
 | real-time timer | 实时定时器 | 按墙上时钟时间计时的定时器，由 alarm()/setitimer() 设置；区别于 realtime signal | 20 |
 | realtime | 实时（系统/应用） | 保证在截止期限内响应的系统或应用 | 2 |
+| realtime library | 实时库 | librt，Linux 上使用 POSIX IPC 时需要链接的库 | 51 |
 | realtime scheduling | 实时调度 | POSIX 实时进程调度扩展 | 35 |
 | realtime scheduling group | 实时调度组 | 内核 2.6.25 引入、由 CONFIG_RT_GROUP_SCHED 配置 | 35 |
 | realtime scheduling priority | 实时调度优先级 | 实时调度策略下进程可设置的优先级 | 36 |
@@ -589,6 +617,7 @@ hide:
 | reentrancy | 可重入性 | 函数不依赖全局/静态共享状态、可被重入的性质；形容词见总表 reentrant | 31 |
 | reentrant | 可重入的 | 函数不依赖静态分配内存等共享状态、可被重入的性质 | 6 |
 | reference count | 引用计数 | 内核记录某对象正被多少个进程打开使用的计数 | 43 |
+| registered process | 注册进程 | 已登记接收某队列消息通知的唯一进程；一次通知后注册即被移除 | 52 |
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
 | reinitialize | 重新初始化 | 如收到 SIGHUP 后重读配置、重开日志 | 37 |
 | release | 释放 | 与 unlock 同义的术语：交出互斥量的锁 | 30 |
@@ -598,6 +627,7 @@ hide:
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | restart of interrupted system call | 被中断系统调用的重启 | 信号处理函数返回后内核自动重启慢系统调用的机制，由 SA_RESTART 控制 | 22 |
 | restricted deletion flag | 受限删除标志 | 目录 sticky 位的现代用途：仅属主或目录属主可删除/更名文件 | 15 |
+| RLIMIT_MEMLOCK | RLIMIT_MEMLOCK | 限制进程可锁定内存字节数的资源限制，保留原文 | 50 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
 | root directory | 根目录 | 决定绝对路径名解释起点的进程属性；亦指文件系统的 / | 18 |
 | root semantics | root 语义 | root 拥有全部特权、exec 时忽略文件能力的传统行为 | 39 |
@@ -696,6 +726,7 @@ hide:
 | signal is pending | 信号待决 | 信号已生成但尚未递送的状态 | 20 |
 | signal mask | 信号掩码 | 进程当前阻塞的信号集合 | 2 |
 | signal mask and wait | 掩码后等待 | 原子地设置信号掩码并挂起等待信号的模式，由 sigsuspend() 提供 | 22 |
+| signal notification | 信号通知 | 以信号递送实现的消息通知方式，对应 SIGEV_SIGNAL | 52 |
 | signal number | 信号编号 | 标识信号的整数，从 1 开始顺序编号 | 20 |
 | signal queue limit | 信号队列限制 | 可排队实时信号数量的上限，达到上限时 sigqueue() 失败并置 errno 为 EAGAIN | 22 |
 | signal set | 信号集 | 用 sigset_t 表示的多个信号的集合 | 20 |
@@ -748,6 +779,7 @@ hide:
 | supplementary group ID | 附加组 ID | 进程所属的额外组的 ID | 2 |
 | sure kill signal | 必杀信号 | SIGKILL 的别称，不可阻塞、忽略或捕获 | 20 |
 | sure stop signal | 必停信号 | SIGSTOP 的别称，不可阻塞、忽略或捕获 | 20 |
+| suspend mode | 挂起模式 | 把系统 RAM 的内容保存到磁盘的节电状态，不受内存锁影响 | 50 |
 | SUSv3 | SUSv3 | 单一 UNIX 规范第 3 版，等同 POSIX.1-2001 | 1 |
 | SUSv4 | SUSv4 | 单一 UNIX 规范第 4 版，等同 POSIX.1-2008 | 1 |
 | swap area | 交换区 | 用于补充 RAM 的预留磁盘空间 | 2 |
@@ -805,6 +837,7 @@ hide:
 | thread group identifier (TGID) | 线程组标识符 | 同一线程组内所有 KSE 共享的标识，即 getpid() 返回的进程 ID | 28 |
 | thread group leader | 线程组首线程 | 新线程组中 TID 与 TGID 相同的首个线程 | 28 |
 | thread ID | 线程 ID | TID，gettid() 返回的线程唯一标识 | 12 |
+| thread notification function | 线程通知函数 | SIGEV_THREAD 方式下在新线程中调用的通知函数 | 52 |
 | thread safety | 线程安全性 | 多线程并发调用同一函数时的正确性保证 | 29 |
 | thread signal mask | 线程信号掩码 | 由 pthread_sigmask() 操纵，每线程独立 | 33 |
 | thread stack | 线程栈 | 每线程私有、创建时固定大小的栈 | 33 |
@@ -847,6 +880,7 @@ hide:
 | uninterruptible process sleep | 不可中断进程睡眠 | TASK_UNINTERRUPTIBLE 状态，如等待磁盘 I/O 完成，信号递送被推迟 | 22 |
 | universal I/O model | 通用 I/O 模型 | open/read/write/close 一组系统调用 | 4 |
 | UNIX | UNIX | 操作系统家族与商标名，保留原文 | 1 |
+| unnamed semaphore | 匿名信号量 | 无关联标识符、置于共享内存区供进程或线程共享的 POSIX 信号量 | 51 |
 | unprivileged process | 非特权进程 | 有效用户 ID 非零、须遵守内核权限检查的进程 | 9 |
 | unrepresentable limit value | 不可表示的限值 | rlim_t 无法容纳的资源限值，用 RLIM_SAVED_CUR、RLIM_SAVED_MAX 表示 | 36 |
 | unwinding the stack | 栈展开 | longjmp() 丢弃中间各函数栈帧、重置栈指针的过程 | 6 |

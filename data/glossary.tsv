@@ -887,3 +887,37 @@ sparse array	稀疏数组	只使用少量分散元素的大数组	49
 nonlinear mapping	非线性映射	文件页在连续内存中以不同顺序出现	49
 linear mapping	线性映射	文件页与内存页一一顺序对应	49
 virtual memory area	虚拟内存区域	VMA，内核对一段连续映射的描述结构	49
+memory locking	内存锁定	把虚拟内存页固定在物理内存中以防止换出	50
+memory lock	内存锁	对一组页建立的锁定状态，不可嵌套	50
+RLIMIT_MEMLOCK	RLIMIT_MEMLOCK	限制进程可锁定内存字节数的资源限制，保留原文	50
+memory residency	内存驻留性	页当前是否位于物理内存中的状态	50
+read-behind	后读	与预读相对，提前读入当前位置之前的页	50
+suspend mode	挂起模式	把系统 RAM 的内容保存到磁盘的节电状态，不受内存锁影响	50
+per-process limit	每进程限制	`mlock()`/`mlockall()`/`mmap()` 的锁定记账粒度	50
+per-user limit	每用户限制	`shmctl()` `SHM_LOCK` 按实际用户 ID 记账的粒度	50
+destructive semantics	破坏性语义	Linux 上 `MADV_DONTNEED` 丢弃页修改的语义	50
+pass phrase	口令短语	gpg 等程序放入锁定内存以免写入交换空间的敏感数据	50
+POSIX IPC	POSIX IPC	POSIX.1b 定义的消息队列、信号量与共享内存三类 IPC 机制的总称	51
+POSIX.1b realtime extensions	POSIX.1b 实时扩展	定义 POSIX IPC 机制的标准扩展	51
+named semaphore	命名信号量	以名称标识、可由具备权限的任意进程访问的 POSIX 信号量	51
+unnamed semaphore	匿名信号量	无关联标识符、置于共享内存区供进程或线程共享的 POSIX 信号量	51
+IPC object name	IPC 对象名	以斜杠开头、后跟若干非斜杠字符的 IPC 对象标识，如 /myobject	51
+IPC open call	IPC 打开调用	mq_open()/sem_open()/shm_open() 的统称，类似传统 open()	51
+IPC close call	IPC 关闭调用	mq_close()/sem_close() 的统称，共享内存用 munmap()	51
+IPC unlink call	IPC 解除链接调用	mq_unlink()/sem_unlink()/shm_unlink() 的统称	51
+message queue descriptor	消息队列描述符	mqd_t 类型的值，IPC 打开调用为消息队列返回的句柄	51
+realtime library	实时库	librt，Linux 上使用 POSIX IPC 时需要链接的库	51
+POSIX message queue	POSIX 消息队列	POSIX IPC 之一，以完整消息为单位交换数据，消息带优先级；支持异步通知	52
+message queue description	消息队列描述	内核中记录一个已打开消息队列状态（如 O_NONBLOCK 标志）的结构	52
+open message queue description	打开的消息队列描述	消息队列描述符所指的内核结构，类似打开文件描述	52
+message notification	消息通知	队列由空变非空时向已注册进程发出的异步通知	52
+notification registration	通知注册	进程经 mq_notify() 登记接收某队列的消息通知	52
+registered process	注册进程	已登记接收某队列消息通知的唯一进程；一次通知后注册即被移除	52
+message priority	消息优先级	消息携带的非负整数，决定其在队列中的次序；0 为最低	52
+mq_attr structure	mq_attr 结构	描述消息队列标志、消息数上限、消息大小上限与当前消息数的结构	52
+absolute timeout	绝对超时	timespec 形式、自纪元起算的截止时间，用于 mq_timedsend()/mq_timedreceive()	52
+thread notification function	线程通知函数	SIGEV_THREAD 方式下在新线程中调用的通知函数	52
+message queue file system	消息队列文件系统	mqueue 类型的虚拟文件系统，通常挂载于 /dev/mqueue	52
+message queue limits	消息队列限制	限制 mq_maxmsg、mq_msgsize 取值及队列总数的内核参数	52
+edge-triggered I/O notification	边沿触发 I/O 通知	仅在状态发生变化时通知的 I/O 通知方式（第 63 章）	52
+signal notification	信号通知	以信号递送实现的消息通知方式，对应 SIGEV_SIGNAL	52

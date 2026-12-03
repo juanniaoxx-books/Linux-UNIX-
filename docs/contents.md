@@ -554,4 +554,31 @@
 <a href="../chapters/ch49/#4911-非线性映射remap_file_pages">49.11 非线性映射：`remap_file_pages()`</a>
 <a href="../chapters/ch49/#4912-小结">49.12 小结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch50/"><span class="toc-ch-no">第 50 章</span><span class="toc-ch-title">虚拟内存操作</span><span class="toc-ch-en">Virtual Memory Operations</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch50/#501-改变内存保护mprotect">50.1 改变内存保护：`mprotect()`</a>
+<a href="../chapters/ch50/#502-内存锁定mlock-与-mlockall">50.2 内存锁定：`mlock()` 与 `mlockall()`</a>
+<a href="../chapters/ch50/#503-确定内存驻留情况mincore">50.3 确定内存驻留情况：`mincore()`</a>
+<a href="../chapters/ch50/#504-就未来的内存使用模式给出建议madvise">50.4 就未来的内存使用模式给出建议：`madvise()`</a>
+<a href="../chapters/ch50/#505-小结">50.5 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch51/"><span class="toc-ch-no">第 51 章</span><span class="toc-ch-title">POSIX IPC 简介</span><span class="toc-ch-en">Introduction to POSIX IPC</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch51/#511-api-概述">51.1 API 概述</a>
+<a href="../chapters/ch51/#512-system-v-ipc-与-posix-ipc-的比较">51.2 System V IPC 与 POSIX IPC 的比较</a>
+<a href="../chapters/ch51/#513-总结">51.3 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch52/"><span class="toc-ch-no">第 52 章</span><span class="toc-ch-title">POSIX 消息队列</span><span class="toc-ch-en">POSIX Message Queues</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch52/#521-概览">52.1 概览</a>
+<a href="../chapters/ch52/#522-打开关闭与解除链接消息队列">52.2 打开、关闭与解除链接消息队列</a>
+<a href="../chapters/ch52/#523-描述符与消息队列之间的关系">52.3 描述符与消息队列之间的关系</a>
+<a href="../chapters/ch52/#524-消息队列属性">52.4 消息队列属性</a>
+<a href="../chapters/ch52/#525-消息的交换">52.5 消息的交换</a>
+<a href="../chapters/ch52/#526-消息通知">52.6 消息通知</a>
+<a href="../chapters/ch52/#527-linux-特有特性">52.7 Linux 特有特性</a>
+<a href="../chapters/ch52/#528-消息队列限制">52.8 消息队列限制</a>
+<a href="../chapters/ch52/#529-posix-与-system-v-消息队列的比较">52.9 POSIX 与 System V 消息队列的比较</a>
+<a href="../chapters/ch52/#5210-总结">52.10 总结</a>
+</div>
 </div>
