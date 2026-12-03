@@ -342,3 +342,66 @@ page cache	页高速缓存	内核缓存页面的统一机制，自内核 2.4 起
 raw I/O	裸 I/O	直接 I/O 的别称，绕过缓冲区高速缓存直接在用户空间与设备间传输数据	13
 block size	块大小	设备物理块或文件系统逻辑块的分配/传输单位（常见 512、1024、4096 字节）	13
 STREAMS	STREAMS 机制	System V 的流式 I/O 框架，与 stdio 流无关，主线 Linux 内核未实现	13
+device special file	设备特殊文件	对应系统上设备的文件，亦称设备文件	14
+device file	设备文件	device special file 的简称	14
+device driver	设备驱动程序	内核中处理某类设备全部 I/O 请求的代码单元	14
+character device	字符设备	按逐字符处理数据的设备，如终端、键盘	14
+block device	块设备	按块处理数据的设备，如磁盘、磁带机	14
+major ID	主设备号	标识设备大类、供内核查找驱动程序的编号	14
+minor ID	次设备号	在同一大类内唯一标识某具体设备的编号	14
+udev	udev	Linux 2.6 中动态维护 /dev 下设备项的程序	14
+sysfs	sysfs	经 /sys 挂载的伪文件系统，向用户空间导出设备等信息	14
+disk partition	磁盘分区	磁盘上划分出的互不重叠的区域，内核视作独立设备	14
+platter	盘片	硬盘中高速旋转的磁性圆盘	14
+track	磁道	盘面上的一组同心圆	14
+sector	扇区	磁道划分出的区段，由若干物理块组成	14
+physical block	物理块	驱动器可读写的最小信息单位，通常 512 字节	14
+seek time	寻道时间	磁头移动到目标磁道所需时间	14
+rotational latency	旋转延迟	等待目标扇区转到磁头下方所需时间	14
+transfer time	传输时间	实际传输所需块的时间	14
+file system	文件系统	文件与目录的有组织集合	14
+logical block	逻辑块	文件系统分配空间的基本单位，由若干连续物理块组成	14
+boot block	引导块	文件系统中的第一个块，存放引导信息	14
+superblock	超级块	紧随引导块、记录文件系统参数信息的块	14
+data block	数据块	存放构成文件与目录的数据的块	14
+block group	块组	ext2 把文件系统划分为的等大小分组	14
+fragmentation	碎片	空闲磁盘空间被切成大量过小而无法利用的碎片	14
+direct pointer	直接指针	i-node 中直接指向文件数据块的指针	14
+indirect pointer	间接指针	指向「指针块」的指针	14
+double indirect pointer	双重间接指针	指向指针块的指针块的指针	14
+triple indirect pointer	三重间接指针	三重间接寻址的最高层指针	14
+virtual file switch	虚拟文件开关	virtual file system (VFS) 的别称	14
+journal	日志	日志文件系统中记录元数据更新的磁盘文件	14
+transaction	事务	一组相关的元数据更新	14
+tail packing	尾部打包	Reiserfs 把小文件尾部塞入元数据块以节省空间的特性	14
+mount point	挂载点	文件系统挂载到目录层级中的位置	14
+mount namespace	挂载命名空间	每进程各自可见的一组挂载点	14
+bind mount	绑定挂载	把目录或文件挂载到层级中另一位置的机制	14
+recursive bind mount	递归绑定挂载	连同子挂载一并复制的绑定挂载	14
+mount stacking	挂载堆叠	在同一挂载点上叠加多个挂载	14
+shared subtree	共享子树	可在挂载命名空间之间受控传播挂载的机制	14
+virtual memory file system	虚拟内存文件系统	驻留内存、必要时可使用交换空间的文件系统	14
+tmpfs	tmpfs	Linux 的虚拟内存文件系统	14
+reserved block	保留块	为超级用户预留的文件系统块	14
+file metadata	文件元数据	描述文件属性的数据；总表中已有 metadata（元数据），本章统一作「文件元数据」	15
+stat structure	stat 结构	stat()/lstat()/fstat() 填充的文件信息结构，字段以 st_ 开头	15
+file timestamp	文件时间戳	st_atime、st_mtime、st_ctime 三类时间戳	15
+link count	链接计数	st_nlink 字段，指向文件的（硬）链接数	15
+permission bit	权限位	st_mode 低 12 位中控制访问权限的位	15
+file permission mask	文件权限掩码	st_mode 中为属主/组/其他定义读、写、执行权限的 9 位掩码	15
+sticky bit	sticky 位	权限位 01000；目录上作受限删除标志	15
+restricted deletion flag	受限删除标志	目录 sticky 位的现代用途：仅属主或目录属主可删除/更名文件	15
+i-node flag	i-node 标志	控制内核处理文件行为的非标准 Linux 扩展，经 ioctl() 或 chattr 设置	15
+ext2 extended file attributes	ext2 扩展文件属性	i-node 标志的别称	15
+append-only file	只追加文件	设置 FS_APPEND_FL 后仅能以 O_APPEND 方式写入的文件	15
+immutable file	不可变文件	设置 FS_IMMUTABLE_FL 后内容与元数据均不可修改的文件	15
+dereference	解引用	对符号链接名追溯其指向的文件	15
+file type	文件类型	st_mode 高位段标识的文件类别（普通文件、目录、设备等）	15
+extended attribute (EA)	扩展属性	以名–值对形式关联到文件 i-node 的元数据，Linux 2.6 起支持	16
+EA namespace	扩展属性命名空间	user/trusted/system/security 等功能分类前缀	16
+user EA	user 扩展属性	非特权进程可按文件权限读写的扩展属性	16
+trusted EA	trusted 扩展属性	须 CAP_SYS_ADMIN 特权才能操作的扩展属性	16
+system EA	system 扩展属性	内核用于关联系统对象（如访问控制列表）的扩展属性	16
+security EA	security 扩展属性	存储文件安全标签、关联文件能力的扩展属性	16
+os2 namespace	os2 命名空间	JFS 独有，兼容传统 OS/2 文件系统扩展属性	16
+file capabilities	文件能力	与可执行文件关联的能力（第 39 章）	16

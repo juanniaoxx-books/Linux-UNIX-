@@ -19,6 +19,7 @@ hide:
 | allocated block | 已分配块 | 已由 malloc() 等返回给调用者、正在使用的内存块 | 7 |
 | anonymous mapping | 匿名映射 | 无对应文件、页面初始化为 0 的映射 | 2 |
 | ANSI C | ANSI C | 1989 年 ANSI 的 C 语言标准（C89） | 1 |
+| append-only file | 只追加文件 | 设置 FS_APPEND_FL 后仅能以 O_APPEND 方式写入的文件 | 15 |
 | application binary interface | 应用二进制接口 | ABI，规定二进制程序运行时如何与内核或库交换信息的规则集 | 6 |
 | application programming interface | 应用编程接口 | API，如 SUSv3 一类只保证源码级可移植性的标准化接口 | 6 |
 | atomic | 原子的 | 不可被中断、要么全做要么不做 | 4 |
@@ -29,8 +30,12 @@ hide:
 | background process group | 后台进程组 | 不能从控制终端读写的进程组 | 2 |
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
 | binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
+| bind mount | 绑定挂载 | 把目录或文件挂载到层级中另一位置的机制 | 14 |
 | block | 块 | 文件系统分配磁盘空间的基本单位 | 4 |
+| block device | 块设备 | 按块处理数据的设备，如磁盘、磁带机 | 14 |
+| block group | 块组 | ext2 把文件系统划分为的等大小分组 | 14 |
 | block size | 块大小 | 设备物理块或文件系统逻辑块的分配/传输单位（常见 512、1024、4096 字节） | 13 |
+| boot block | 引导块 | 文件系统中的第一个块，存放引导信息 | 14 |
 | broken-down time | 分解时间 | 把日历时间拆成年、月、日、时、分、秒等字段的 struct tm | 10 |
 | BSD | BSD | Berkeley Software Distribution | 1 |
 | bss segment | bss 段 | 未初始化数据段的别称，源自旧汇编助记符 block started by symbol | 6 |
@@ -42,6 +47,7 @@ hide:
 | CAP_SETUID | CAP_SETUID | 允许进程任意修改其用户 ID 的能力 | 9 |
 | CAP_SYS_TIME | CAP_SYS_TIME | 允许进程修改系统时钟的能力 | 10 |
 | capability | 能力 | Linux 2.2 起将超级用户特权细分成的单元 | 2 |
+| character device | 字符设备 | 按逐字符处理数据的设备，如终端、键盘 | 14 |
 | client-server | 客户-服务器 | 由客户端与服务器两个进程组成的应用架构 | 2 |
 | clock tick | 时钟滴答 | clock_t 的计时单位；每秒滴答数由 sysconf(_SC_CLK_TCK) 取得 | 10 |
 | close-on-exec flag | 执行时关闭标志 | FD_CLOEXEC，exec 时自动关闭描述符 | 4 |
@@ -65,17 +71,26 @@ hide:
 | current working directory | 当前工作目录 | 解释相对路径名的基准目录 | 2 |
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
 | dangling link | 悬空链接 | 指向不存在文件的符号链接 | 2 |
+| data block | 数据块 | 存放构成文件与目录的数据的块 | 14 |
 | daylight saving time | 夏令时 | DST，夏季把时钟拨快的制度 | 10 |
 | default access control list | 默认访问控制列表 | 父目录上的可选 ACL，影响新文件权限 | 4 |
+| dereference | 解引用 | 对符号链接名追溯其指向的文件 | 15 |
 | DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
+| device driver | 设备驱动程序 | 内核中处理某类设备全部 I/O 请求的代码单元 | 14 |
+| device file | 设备文件 | device special file 的简称 | 14 |
+| device special file | 设备特殊文件 | 对应系统上设备的文件，亦称设备文件 | 14 |
 | direct I/O | 直接 I/O | 以 O_DIRECT 绕过缓冲区高速缓存、直接在用户空间与文件/设备间传输数据，也称 raw I/O | 13 |
+| direct pointer | 直接指针 | i-node 中直接指向文件数据块的指针 | 14 |
 | directory | 目录 | 内容为文件名及对应引用表的特殊文件 | 2 |
 | directory part | 目录部分 | 路径名中最后一个斜杠之前的部分 | 2 |
 | directory permissions | 目录权限 | 影响能否访问或创建目录中的文件 | 4 |
+| disk partition | 磁盘分区 | 磁盘上划分出的互不重叠的区域，内核视作独立设备 | 14 |
 | distribution | 发行版 | Linux 内核与用户态软件的组合与分发 | 1 |
+| double indirect pointer | 双重间接指针 | 指向指针块的指针块的指针 | 14 |
 | DST regime | 夏令时制度 | 某一时区施行夏令时的规则集合 | 10 |
 | dynamic data structure | 动态数据结构 | 大小仅在运行时才能确定的数据结构，如链表、二叉树 | 7 |
 | dynamic linker | 动态链接器 | 运行时加载共享库并完成符号解析的程序 | 2 |
+| EA namespace | 扩展属性命名空间 | user/trusted/system/security 等功能分类前缀 | 16 |
 | effective user ID | 有效用户 ID | 决定进程访问受保护资源权限的用户 ID | 2 |
 | elapsed time | 经过时间 | 自进程起点等固定时点起度量的时间 | 2 |
 | encrypted password | 加密口令 | 经 crypt() 单向变换后存放的口令串 | 8 |
@@ -86,15 +101,23 @@ hide:
 | error-diagnostic function | 错误诊断函数 | 本书示例中统一处理错误的函数 | 3 |
 | execed file | 被执行的文件 | 作为 exec() 参数装入进程内存的可执行文件 | 9 |
 | Executable and Linking Format | 可执行与可链接格式 | ELF，现代 UNIX 实现（含 Linux）采用的可执行文件格式 | 6 |
+| ext2 extended file attributes | ext2 扩展文件属性 | i-node 标志的别称 | 15 |
+| extended attribute (EA) | 扩展属性 | 以名–值对形式关联到文件 i-node 的元数据，Linux 2.6 起支持 | 16 |
 | feature test macro | 特性测试宏 | 控制头文件暴露哪些定义的宏 | 3 |
 | file access mode | 文件访问模式 | O_RDONLY/O_WRONLY/O_RDWR | 4 |
+| file capabilities | 文件能力 | 与可执行文件关联的能力（第 39 章） | 16 |
 | file creation flags | 文件创建标志 | 影响 open() 行为、不可读取或修改 | 4 |
 | file descriptor | 文件描述符 | 引用打开文件的（通常较小的）非负整数 | 2 |
 | file descriptor flag | 文件描述符标志 | 每个描述符私有，如 close-on-exec | 5 |
 | file descriptor table | 文件描述符表 | 每个进程一张 | 5 |
 | file hole | 文件空洞 | 文件末尾之外写入数据时留下的未分配区域 | 4 |
 | file mapping | 文件映射 | 把文件某区域映射到进程虚拟内存 | 2 |
+| file metadata | 文件元数据 | 描述文件属性的数据；总表中已有 metadata（元数据），本章统一作「文件元数据」 | 15 |
 | file offset | 文件偏移量 | 下一次 read/write 的起始位置 | 4 |
+| file permission mask | 文件权限掩码 | st_mode 中为属主/组/其他定义读、写、执行权限的 9 位掩码 | 15 |
+| file system | 文件系统 | 文件与目录的有组织集合 | 14 |
+| file timestamp | 文件时间戳 | st_atime、st_mtime、st_ctime 三类时间戳 | 15 |
+| file type | 文件类型 | st_mode 高位段标识的文件类别（普通文件、目录、设备等） | 15 |
 | file-system group ID | 文件系统组 ID | Linux 特有，文件系统操作中与文件系统用户 ID 配对使用 | 9 |
 | file-system IDs | 文件系统 ID | 文件系统用户 ID 与文件系统组 ID 的合称 | 9 |
 | file-system user ID | 文件系统用户 ID | Linux 特有，与附加组 ID 一起决定文件系统操作权限 | 9 |
@@ -103,6 +126,7 @@ hide:
 | first-fit | 首次适应 | 扫描空闲列表时取第一个足够大的块的策略 | 7 |
 | flush | 冲刷 | 将缓冲数据写入下一层（内核缓冲或磁盘） | 13 |
 | foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
+| fragmentation | 碎片 | 空闲磁盘空间被切成大量过小而无法利用的碎片 | 14 |
 | free block | 空闲块 | 位于空闲列表中、尚未分配出去的内存块 | 7 |
 | free list | 空闲列表 | 由 free() 释放、可供后续 malloc() 复用的内存块链表 | 7 |
 | free software | 自由软件 | 与「免费」不同，强调使用/修改/再分发自由 | 1 |
@@ -125,11 +149,14 @@ hide:
 | high-water mark | 高水位标记 | 程序运行期间程序中断点曾达到的最高位置 | 7 |
 | home directory | 主目录 | 登录后用户的初始目录，成为 HOME 环境变量的值 | 8 |
 | i-node | i-node | 索引节点，保留原文 | 5 |
+| i-node flag | i-node 标志 | 控制内核处理文件行为的非标准 Linux 扩展，经 ioctl() 或 chattr 设置 | 15 |
 | i-node table | i-node 表 | 记录文件系统内所有文件的 i-node | 5 |
+| immutable file | 不可变文件 | 设置 FS_IMMUTABLE_FL 后内容与元数据均不可修改的文件 | 15 |
 | implementation limit | 实现限制 | 某一具体实现实际强制实施的限制值 | 11 |
 | implementation standard | 实现标准 | 由具体 UNIX 实现（BSD/SVR4）事实形成的标准 | 1 |
 | independent software vendor | 独立软件供应商 | ISV，独立开发和销售软件的公司 | 1 |
 | indeterminate limit | 不确定限制 | 既无法由常量确定、调用相应函数也得不到确定值的限制 | 11 |
+| indirect pointer | 间接指针 | 指向「指针块」的指针 | 14 |
 | init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
 | initialized data segment | 已初始化数据段 | 存放显式初始化的全局与静态变量，值从可执行文件读入 | 6 |
 | inline code | 内联代码 | 由编译器直接展开、无需函数调用开销的代码 | 7 |
@@ -138,6 +165,7 @@ hide:
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
 | jiffy | 节拍 | 软件时钟的计时单位，长度由内核常量 HZ 决定 | 10 |
 | job control | 作业控制 | shell 中同时执行和操作多个命令的交互功能 | 2 |
+| journal | 日志 | 日志文件系统中记录元数据更新的磁盘文件 | 14 |
 | journaling file system | 日志文件系统 | 记录变更日志的文件系统 | 1 |
 | kernel | 内核 | 操作系统的核心 | 1 |
 | kernel mode | 内核态 | CPU 可访问用户空间与内核空间的运行模式 | 2 |
@@ -151,17 +179,20 @@ hide:
 | library function | 库函数 | 标准 C 库中的函数 | 3 |
 | line-buffered | 行缓冲 | stdio 缓冲模式 _IOLBF，终端设备流的默认模式 | 13 |
 | link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
+| link count | 链接计数 | st_nlink 字段，指向文件的（硬）链接数 | 15 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
 | locale | 区域设置 | 依赖语言与文化习惯的用户环境子集 | 10 |
 | locale category | 区域设置类别 | LC_TIME、LC_NUMERIC 等类别常量 | 10 |
 | locality of reference | 引用局部性 | 程序倾向于集中访问相近或最近访问过的内存地址 | 6 |
 | localization | 本地化 | 使程序在特定区域按当地习惯工作的过程 | 10 |
+| logical block | 逻辑块 | 文件系统分配空间的基本单位，由若干连续物理块组成 | 14 |
 | login name | 登录名 | 用户登录时输入的唯一名称；username 为同义俗称 | 8 |
 | login shell | 登录 shell | 用户登录时创建以运行 shell 的进程 | 2 |
 | LSB | Linux 标准库 | Linux Standard Base，Linux 的二进制兼容标准 | 1 |
 | lvalue | 左值 | 指代一块存储区域的表达式 | 3 |
 | macro | 宏 | C 预处理器的文本替换机制 | 3 |
 | mainline kernel | 主线内核 | Torvalds 维护的官方 Linux 内核 | 1 |
+| major ID | 主设备号 | 标识设备大类、供内核查找驱动程序的编号 | 14 |
 | malloc debugging library | malloc 调试库 | 提供与 malloc 包相同的 API、额外检查内存分配错误的库 | 7 |
 | malloc family of functions | malloc 函数族 | malloc 包中用于分配和释放堆内存的一组函数 | 7 |
 | malloc package | malloc 包 | C 库中 malloc/calloc/realloc/free 等堆内存分配函数的集合 | 7 |
@@ -173,7 +204,11 @@ hide:
 | message catalog | 消息目录 | 存放本地化消息的目录 | 10 |
 | message digest | 消息摘要 | MD5 对输入产生的 128 位散列值 | 8 |
 | metadata | 元数据 | 描述文件属性的数据（属主、权限、大小、时间戳等） | 13 |
+| minor ID | 次设备号 | 在同一大类内唯一标识某具体设备的编号 | 14 |
 | modifier | 修饰符 | 区域设置命名中的附加修饰部分 | 10 |
+| mount namespace | 挂载命名空间 | 每进程各自可见的一组挂载点 | 14 |
+| mount point | 挂载点 | 文件系统挂载到目录层级中的位置 | 14 |
+| mount stacking | 挂载堆叠 | 在同一挂载点上叠加多个挂载 | 14 |
 | mutex | 互斥量 | 线程间同步原语 | 2 |
 | name-value pair | 名-值对 | 环境列表中 name=value 形式的信息单元 | 6 |
 | Network Information System | 网络信息系统 | 原文作 Network Information System (NIS)，在网络中分发口令等信息；标准名亦作 Network Information Service | 8 |
@@ -195,6 +230,7 @@ hide:
 | open file table | 打开文件表 | 系统级的打开的文件描述表 | 5 |
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
 | option constant | 选项常量 | unistd.h 中以 _POSIX_ 或 _XOPEN_ 为前缀、用于声明选项支持情况的常量 | 11 |
+| os2 namespace | os2 命名空间 | JFS 独有，兼容传统 OS/2 文件系统扩展属性 | 16 |
 | page | 页 | 虚拟内存被划分成的小而固定大小的单位 | 6 |
 | page boundary | 页边界 | 虚拟内存页的起始地址，程序中断点按页向上取整 | 7 |
 | page cache | 页高速缓存 | 内核缓存页面的统一机制，自内核 2.4 起包含文件 I/O 缓冲与内存映射文件页 | 13 |
@@ -213,6 +249,9 @@ hide:
 | pdflush | pdflush 内核线程 | Linux 2.6 中负责将脏缓冲冲刷到磁盘的常驻内核线程 | 13 |
 | PDP-7 | PDP-7 | DEC 小型机，第一个 UNIX 的运行平台 | 1 |
 | pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
+| permission bit | 权限位 | st_mode 低 12 位中控制访问权限的位 | 15 |
+| physical block | 物理块 | 驱动器可读写的最小信息单位，通常 512 字节 | 14 |
+| platter | 盘片 | 硬盘中高速旋转的磁性圆盘 | 14 |
 | portability | 可移植性 | 软件在不同实现间迁移的能力 | 1 |
 | POSIX | POSIX | Portable Operating System Interface | 1 |
 | POSIX.1 | POSIX.1 | 基于 UNIX 的接口标准 | 1 |
@@ -237,11 +276,15 @@ hide:
 | real user ID | 实际用户 ID | 标识进程所属用户的用户 ID | 2 |
 | realtime | 实时（系统/应用） | 保证在截止期限内响应的系统或应用 | 2 |
 | realtime signal | 实时信号 | SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限 | 11 |
+| recursive bind mount | 递归绑定挂载 | 连同子挂载一并复制的绑定挂载 | 14 |
 | reentrant | 可重入的 | 函数不依赖静态分配内存等共享状态、可被重入的性质 | 6 |
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
+| reserved block | 保留块 | 为超级用户预留的文件系统块 | 14 |
 | resident set | 驻留集 | 某时刻驻留于物理内存页框中的页的集合 | 6 |
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
+| restricted deletion flag | 受限删除标志 | 目录 sticky 位的现代用途：仅属主或目录属主可删除/更名文件 | 15 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
+| rotational latency | 旋转延迟 | 等待目标扇区转到磁头下方所需时间 | 14 |
 | round-robin time-sharing | 轮转分时调度 | 按时间片轮流分配 CPU 的调度算法 | 10 |
 | runtime increasable value | 运行时可增值 | 有固定最小值、但特定系统可在运行时提高的限制 | 11 |
 | runtime invariant value | 运行时不变值 | 对实现固定、但可能不确定而省略于 limits.h 的限制 | 11 |
@@ -253,6 +296,9 @@ hide:
 | saved user ID | 保存的用户 ID | saved set-user-ID 的同义简称 | 9 |
 | scatter input | 分散输入 | readv() 把读到的数据分散到多个缓冲区 | 5 |
 | scatter-gather I/O | 分散-聚集 I/O | 一次系统调用在多个缓冲区间传输数据 | 5 |
+| sector | 扇区 | 磁道划分出的区段，由若干物理块组成 | 14 |
+| security EA | security 扩展属性 | 存储文件安全标签、关联文件能力的扩展属性 | 16 |
+| seek time | 寻道时间 | 磁头移动到目标磁道所需时间 | 14 |
 | segment | 段 | 进程的逻辑分区：文本、数据、堆、栈 | 2 |
 | segmentation fault | 段错误 | 访问无效内存地址时触发的 SIGSEGV 对应的错误 | 7 |
 | semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
@@ -267,6 +313,7 @@ hide:
 | shadow password | 影子口令 | 存放在影子口令文件中的加密口令 | 8 |
 | shadow password file | 影子口令文件 | /etc/shadow，仅特权程序可读 | 8 |
 | shared library | 共享库 | 运行时加载、可被多个程序共享的库 | 2 |
+| shared subtree | 共享子树 | 可在挂载命名空间之间受控传播挂载的机制 | 14 |
 | shell | 外壳 | 读取并执行用户命令的命令解释程序 | 2 |
 | shell script | shell 脚本 | 包含 shell 命令的文本文件 | 2 |
 | signal | 信号 | 通知进程某事件已发生的「软件中断」 | 2 |
@@ -288,12 +335,15 @@ hide:
 | standard error | 标准错误 | 文件描述符 2 | 2 |
 | standard input | 标准输入 | 文件描述符 0 | 2 |
 | standard output | 标准输出 | 文件描述符 1 | 2 |
+| stat structure | stat 结构 | stat()/lstat()/fstat() 填充的文件信息结构，字段以 st_ 开头 | 15 |
 | static library | 静态库 | 编译目标模块的结构化集合 | 2 |
 | statically allocated | 静态分配 | 返回的指针指向静态缓冲区，后续调用会覆盖 | 8 |
 | statically allocated memory | 静态分配内存 | 位于已初始化或未初始化数据段，其存在独立于函数调用 | 6 |
 | stdio buffer | stdio 缓冲区 | 用户空间内由 stdio 库维护的缓冲区 | 13 |
 | stdio library | stdio 库 | C 标准 I/O 函数库 | 2 |
+| sticky bit | sticky 位 | 权限位 01000；目录上作受限删除标志 | 15 |
 | STREAMS | STREAMS 机制 | System V 的流式 I/O 框架，与 stdio 流无关，主线 Linux 内核未实现 | 13 |
+| superblock | 超级块 | 紧随引导块、记录文件系统参数信息的块 | 14 |
 | superuser | 超级用户 | 用户 ID 为 0、通常登录名为 root 的用户 | 2 |
 | supplementary group ID | 附加组 ID | 进程所属的额外组的 ID | 2 |
 | SUSv3 | SUSv3 | 单一 UNIX 规范第 3 版，等同 POSIX.1-2001 | 1 |
@@ -306,14 +356,17 @@ hide:
 | synchronized I/O data integrity completion | 同步 I/O 数据完整性完成 | O_DSYNC 的语义 | 4 |
 | synchronized I/O file integrity completion | 同步 I/O 文件完整性完成 | SUSv3 同步 I/O 完成的一种，要求传输全部更新的文件元数据 | 13 |
 | synchronized write | 同步写 | O_SYNC，数据落盘后 write() 才返回 | 5 |
+| sysfs | sysfs | 经 /sys 挂载的伪文件系统，向用户空间导出设备等信息 | 14 |
 | system call | 系统调用 | 进程请求内核服务的受控入口 | 3 |
 | system call service routine | 系统调用服务例程 | 内核中实现某系统调用的函数，如 sys_execve() | 3 |
 | system clock | 系统时钟 | 由内核维护的日历时间 | 10 |
 | system CPU time | 内核态 CPU 时间 | 进程在内核态执行系统调用等所耗时间 | 10 |
 | system data type | 系统数据类型 | SUSv3 规定的标准 typedef 类型 | 3 |
+| system EA | system 扩展属性 | 内核用于关联系统对象（如访问控制列表）的扩展属性 | 16 |
 | system limit | 系统限制 | 实现可能对系统特性与资源施加的上限 | 11 |
 | system option | 系统选项 | 实现可选择支持或不支持的标准特性 | 11 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
+| tail packing | 尾部打包 | Reiserfs 把小文件尾部塞入元数据块以节省空间的特性 | 14 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
 | temporal locality | 时间局部性 | 倾向于在不久后再次访问刚访问过的地址 | 6 |
 | temporary file | 临时文件 | 程序运行期间使用、结束后删除的文件 | 5 |
@@ -326,11 +379,18 @@ hide:
 | thread ID | 线程 ID | TID，gettid() 返回的线程唯一标识 | 12 |
 | timezone | 时区 | 按地理位置划分的时间制度 | 10 |
 | timezone file | 时区文件 | /usr/share/zoneinfo 下描述某地区时间制度的文件 | 10 |
+| tmpfs | tmpfs | Linux 的虚拟内存文件系统 | 14 |
 | tracing | 跟踪 | 把内存分配函数的调用记录到文件以供事后分析 | 7 |
+| track | 磁道 | 盘面上的一组同心圆 | 14 |
+| transaction | 事务 | 一组相关的元数据更新 | 14 |
+| transfer time | 传输时间 | 实际传输所需块的时间 | 14 |
 | transitional LFS API | 过渡性 LFS API | 以 64 为后缀的函数访问大文件的旧接口 | 5 |
 | trap | 陷阱 | 陷入内核的机器指令机制 | 3 |
 | trap handler | 陷阱处理程序 | 内核处理陷阱的例程 | 3 |
+| triple indirect pointer | 三重间接指针 | 三重间接寻址的最高层指针 | 14 |
 | tropical year | 回归年 | 天文意义上的精确年，约 365.24219 天 | 10 |
+| trusted EA | trusted 扩展属性 | 须 CAP_SYS_ADMIN 特权才能操作的扩展属性 | 16 |
+| udev | udev | Linux 2.6 中动态维护 /dev 下设备项的程序 | 14 |
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
 | unbuffered | 不缓冲 | stdio 缓冲模式 _IONBF，stderr 的默认模式 | 13 |
 | uninitialized data segment | 未初始化数据段 | 存放未显式初始化的全局与静态变量，程序启动前由系统清零 | 6 |
@@ -341,14 +401,17 @@ hide:
 | user account | 用户账户 | 口令文件中的一条用户记录 | 8 |
 | user authentication | 用户认证 | 依据用户名与口令验证身份 | 8 |
 | user CPU time | 用户态 CPU 时间 | 进程在用户态执行所耗时间 | 10 |
+| user EA | user 扩展属性 | 非特权进程可按文件权限读写的扩展属性 | 16 |
 | user ID | 用户 ID | UID，用户的数字标识 | 2 |
 | user list | 用户列表 | 组文件第四字段，逗号分隔的用户名 | 8 |
 | user mode | 用户态 | CPU 只能访问用户空间的运行模式 | 2 |
 | user stack | 用户栈 | 进程用户空间中的栈，与内核栈相区别 | 6 |
 | username | 用户名 | 登录名的俗称，正文中与 login name 区分使用 | 8 |
 | vanilla kernel | 原版内核 | 未经修改补丁的内核主线版本，区别于发行版内核 | 13 |
+| virtual file switch | 虚拟文件开关 | virtual file system (VFS) 的别称 | 14 |
 | virtual file system | 虚拟文件系统 | 以文件接口暴露内核对象的文件系统 | 2 |
 | virtual memory | 虚拟内存 | 进程独占的虚拟地址空间抽象 | 2 |
+| virtual memory file system | 虚拟内存文件系统 | 驻留内存、必要时可使用交换空间的文件系统 | 14 |
 | virtual memory management | 虚拟内存管理 | 利用引用局部性高效使用 CPU 与 RAM 的技术 | 6 |
 | virtual time | 虚拟时间 | 进程在用户态执行所花的 CPU 时间，即 user CPU time | 10 |
 | wall clock time | 墙上时钟时间 | 经过时间的同义说法 | 10 |

@@ -144,4 +144,35 @@
 <a href="../chapters/ch13/#137-在文件-io-中混用库函数与系统调用">13.7 在文件 I/O 中混用库函数与系统调用</a>
 <a href="../chapters/ch13/#138-总结">13.8 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch14/"><span class="toc-ch-no">第 14 章</span><span class="toc-ch-title">文件系统</span><span class="toc-ch-en">File Systems</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch14/#141-设备特殊文件设备">14.1 设备特殊文件（设备）</a>
+<a href="../chapters/ch14/#142-磁盘与分区">14.2 磁盘与分区</a>
+<a href="../chapters/ch14/#143-文件系统">14.3 文件系统</a>
+<a href="../chapters/ch14/#144-i-node">14.4 I-node</a>
+<a href="../chapters/ch14/#145-虚拟文件系统vfs">14.5 虚拟文件系统（VFS）</a>
+<a href="../chapters/ch14/#146-日志文件系统">14.6 日志文件系统</a>
+<a href="../chapters/ch14/#147-单一目录层级与挂载点">14.7 单一目录层级与挂载点</a>
+<a href="../chapters/ch14/#148-挂载与卸载文件系统">14.8 挂载与卸载文件系统</a>
+<a href="../chapters/ch14/#149-高级挂载特性">14.9 高级挂载特性</a>
+<a href="../chapters/ch14/#1410-虚拟内存文件系统tmpfs">14.10 虚拟内存文件系统：tmpfs</a>
+<a href="../chapters/ch14/#1411-获取文件系统信息statvfs">14.11 获取文件系统信息：statvfs()</a>
+<a href="../chapters/ch14/#1412-总结">14.12 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch15/"><span class="toc-ch-no">第 15 章</span><span class="toc-ch-title">文件属性</span><span class="toc-ch-en">File Attributes</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch15/#151-获取文件信息stat">15.1 获取文件信息：stat()</a>
+<a href="../chapters/ch15/#152-文件时间戳">15.2 文件时间戳</a>
+<a href="../chapters/ch15/#153-文件属主">15.3 文件属主</a>
+<a href="../chapters/ch15/#154-文件权限">15.4 文件权限</a>
+<a href="../chapters/ch15/#155-i-node-标志ext2-扩展文件属性">15.5 i-node 标志（ext2 扩展文件属性）</a>
+<a href="../chapters/ch15/#156-总结">15.6 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch16/"><span class="toc-ch-no">第 16 章</span><span class="toc-ch-title">扩展属性</span><span class="toc-ch-en">Extended Attributes</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch16/#161-概述">16.1 概述</a>
+<a href="../chapters/ch16/#162-扩展属性的实现细节">16.2 扩展属性的实现细节</a>
+<a href="../chapters/ch16/#163-操作扩展属性的系统调用">16.3 操作扩展属性的系统调用</a>
+<a href="../chapters/ch16/#164-总结">16.4 总结</a>
+</div>
 </div>
