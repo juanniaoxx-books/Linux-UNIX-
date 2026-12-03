@@ -946,3 +946,115 @@ lock release	锁释放	解锁文件使其他进程可以加锁的操作	55
 lock starvation	锁饥饿	排队锁请求因后来请求不断插队而长期得不到满足	55
 lock file	锁文件	以文件存在与否表示锁状态的约定文件，常为 PID 锁文件	55
 lock list	锁列表	内核为单个文件维护的、记录所有记录锁的数据结构	55
+socket	套接字	通信端点抽象；socket() 等函数名保留原文	56
+communication domain	通信域	决定套接字的标识方式与通信范围	56
+address family	地址族	AF_ 常量指定套接字地址格式	56
+protocol family	协议族	PF_ 常量，实践中与对应 AF_ 常量同义	56
+stream socket	流套接字	SOCK_STREAM，可靠、双向、字节流、面向连接	56
+datagram socket	数据报套接字	SOCK_DGRAM，保留消息边界、无连接、传输不可靠	56
+connection-oriented	面向连接的	通信前须先建立连接，如流套接字	56
+peer socket	对端套接字	连接另一端的套接字；peer address/peer application 作对端地址/对端应用	56
+active socket	主动套接字	由 socket() 默认创建，用 connect() 发起主动打开	56
+passive socket	被动套接字	经 listen() 标记以接受传入连接，亦称监听套接字	56
+listening socket	监听套接字	被动套接字的别称	56
+active open	主动打开	客户端用 connect() 发起连接	56
+passive open	被动打开	服务器用 listen()/accept() 接受连接	56
+pending connection	待决连接	客户端已调用 connect()、服务器尚未 accept() 的连接	56
+queue of pending connections	待决连接队列	内核为监听套接字保存待决连接请求的队列	56
+backlog	backlog	listen() 的参数，限制待决连接数；保留原文	56
+ephemeral port	临时端口	内核为未显式绑定的 Internet 域套接字自动选取的端口	56
+generic socket address structure	通用套接字地址结构	struct sockaddr，供各域地址结构强制转换为统一类型	56
+value-result argument	值-结果参数	调用前指定缓冲区大小、返回时写入实际字节数的参数，如 accept() 的 addrlen	56
+connected datagram socket	已连接数据报套接字	对数据报套接字调用 connect() 记录对端地址后的状态	56
+unconnected datagram socket	未连接数据报套接字	未调用 connect() 的数据报套接字，新建数据报套接字的默认状态	56
+raw socket	原始套接字	SOCK_RAW，需指定非零 protocol，如 IPPROTO_RAW	56
+socket option	套接字选项	经 getsockopt()/setsockopt() 检索与修改的套接字属性	56
+User Datagram Protocol	用户数据报协议	UDP，Internet 域数据报套接字所用协议	56
+Transmission Control Protocol	传输控制协议	TCP，Internet 域流套接字通常所用协议	56
+socketcall()	socketcall()	多数 Linux 体系结构上复用各套接字系统调用的单一系统调用，保留原文	56
+UNIX domain socket	UNIX 域套接字	同一主机上进程间通信的套接字域；本章统一译法	57
+sockaddr_un	sockaddr_un	UNIX 域套接字地址结构，保留原文	57
+sun_family	sun_family	sockaddr_un 中的地址族字段，保留原文	57
+sun_path	sun_path	sockaddr_un 中存放套接字路径名的字段，保留原文	57
+abstract socket namespace	抽象套接字命名空间	Linux 特有，名称不出现在文件系统中	57
+abstract namespace	抽象命名空间	abstract socket namespace 的简称	57
+abstract binding	抽象绑定	把 UNIX 域套接字绑定到抽象名称	57
+abstract name	抽象名称	抽象命名空间中的套接字名称，整个 sun_path 按字节解释	57
+conventional socket name	传统套接字名	以 null 字节结尾的普通 UNIX 域套接字路径名	57
+socket pair	套接字对	由 socketpair() 创建的两个已连接套接字	57
+socketpair()	socketpair()	创建已连接套接字对的系统调用，保留原文	57
+stream pipe	流管道	SOCK_STREAM 套接字对的别称，双向管道	57
+bzero()	bzero()	BSD 来源的结构清零函数，SUSv3 标记为 LEGACY，保留原文	57
+bcopy()	bcopy()	BSD 来源的字节复制函数，SUSv3 标记为 LEGACY，保留原文	57
+chroot environment	chroot 环境	经 chroot() 改变根目录后形成的运行环境	57
+null byte	null 字节	值为 0 的字节，写作 \0	57
+internetwork	互联网络	由多个计算机网络互连而成的网络，小写 internet 同义	58
+internet	互联网	小写 i，泛指任意网络互连；大写 Internet 指全球 TCP/IP 互联网	58
+subnetwork	子网	组成互联网的网络；subnet 为简称	58
+subnet	子网	subnetwork 的简称	58
+router	路由器	连接不同子网并在其间转发数据的计算机	58
+multihomed host	多宿主主机	具有多个网络接口的主机，不一定是路由器	58
+network interface	网络接口	主机连接子网所需的接口，每个接口有独立网络地址	58
+networking protocol	网络协议	规定信息如何跨网络传输的一组规则	58
+protocol stack	协议栈	实现各网络协议层的代码的统称	58
+protocol layering	协议分层	各层在下层之上增加功能供上层使用的组织方式	58
+transparency	透明性	各协议层对上层屏蔽下层操作与复杂性的性质	58
+encapsulation	封装	下层把上层传来的信息当作不透明数据，加上本层头部后向下传递	58
+data-link layer	数据链路层	设备驱动与硬件接口所在的层，负责物理链路上的数据传输	58
+frame	帧	数据链路层封装网络层数据报形成的传输单元	58
+maximum transmission unit	最大传输单元	MTU，数据链路层对帧大小施加的上限	58
+network layer	网络层	负责把包从源主机送到目的主机的协议层	58
+transport layer	传输层	为主机上的应用提供端到端通信服务的协议层	58
+application layer	应用层	使用传输层服务的最高层	58
+datagram	数据报	IP 传输数据的基本单元，各数据报独立选路	58
+packet	包	通用分组术语；与 data-gram（数据报）区分使用	58
+IP fragmentation	IP 分片	把超过 MTU 的 IP 数据报拆成若干片段并在目的地重组	58
+reassembly buffer size	重组缓冲区大小	IP 实现必须支持的最小数据报长度阈值	58
+path MTU	路径 MTU	源到目的路径上所有数据链路层 MTU 的最小值	58
+path MTU discovery	路径 MTU 发现	TCP 探测路径 MTU 以避免 IP 分片的算法	58
+network ID	网络 ID	IP 地址中标识主机所在网络的部分	58
+host ID	主机 ID	IP 地址中标识网络内主机的部分	58
+network mask	网络掩码	二进制形式左侧为 1、右侧为 0 的 32 位掩码，标识网络 ID 部分	58
+dotted-decimal notation	点分十进制记法	把 IP 地址 4 字节写成以点分隔的十进制数	58
+subnetting	子网划分	把 IP 地址的主机 ID 部分再分为子网 ID 与主机 ID	58
+subnet mask	子网掩码	子网划分后标识扩展网络 ID 的掩码	58
+extended network ID	扩展网络 ID	网络 ID 与子网 ID 的组合	58
+loopback address	回环地址	如 127.0.0.1，发往它的数据报不发到网络而直接回送本机	58
+wildcard address	通配地址	如 IPv4 的 0.0.0.0，用于绑定多宿主主机上的全部 IP 地址	58
+subnet broadcast address	子网广播地址	主机 ID 全为 1 的地址，如 204.152.189.255	58
+format prefix	格式前缀	IPv6 地址开头用于指示地址类型的若干位	58
+IPv4-mapped IPv6 address	IPv4 映射的 IPv6 地址	形如 ::FFFF:204.152.189.116，用于与仅支持 IPv4 的主机通信	58
+jumbogram	超大包	IPv6 支持的大于默认最大长度的数据报选项	58
+port number	端口号	TCP/UDP 中区分主机上应用的 16 位数字	58
+well-known port	众所周知端口	由 IANA 集中分配、范围 0～1023 的端口	58
+registered port	注册端口	IANA 以较宽松条件登记、范围 1024～41951 的端口	58
+privileged port	特权端口	0～1023 范围内仅特权进程可绑定的端口，亦称保留端口	58
+data checksum	数据校验和	UDP/TCP 用于检测传输数据错误的 16 位简单校验和	58
+SYN-flooding	SYN 洪泛	通过伪造源地址发起的 TCP 拒绝服务攻击	58
+TCP endpoint	TCP 端点	内核为 TCP 连接一端维护的信息，含收发缓冲区与状态信息	58
+acknowledgement	确认	接收方通知发送方数据已正确到达的报文	58
+retransmission	重传	超时未收到确认时重新发送段的行为	58
+retransmission timeout	重传超时	RTO，TCP 动态调整的重传定时器时长	58
+delayed ACK	延迟确认	接收方稍作等待以便把确认捎带在回送数据中的技术	58
+piggyback	捎带	把确认信息附在反方向发送的数据段中	58
+initial sequence number	初始序列号	ISN，TCP 流起始序列号，按算法递增且难以猜测	58
+sliding window	滑动窗口	流量控制算法，允许一定量未确认数据同时在途	58
+offered window	通告窗口	接收方通过确认报文告知的可发送字节数	58
+congestion control	拥塞控制	防止快速发送方压垮网络的机制	58
+slow start	慢启动	连接开始时以低速发送、随确认到达指数增长的算法	58
+congestion avoidance	拥塞避免	达到阈值后把拥塞窗口增长由指数改为线性的算法	58
+congestion window	拥塞窗口	限制未被确认可发送数据量的发送方窗口	58
+Request for Comments	请求注解	RFC，互联网协议正式规范的发布形式	58
+Internet Protocol	网际协议	IP，TCP/IP 协议族的网络层协议	58
+Internet Assigned Numbers Authority	互联网编号分配机构	IANA，分配众所周知端口等编号的权威机构	58
+Internet Engineering Task Force	互联网工程任务组	IETF，制定互联网标准的开放社区	58
+Internet Society	互联网协会	ISOC，资助 RFC Editor 的组织	58
+Address Resolution Protocol	地址解析协议	ARP，把 Internet 地址映射到硬件地址	58
+Internet Control Message Protocol	互联网控制报文协议	ICMP，传送差错与控制信息	58
+Internet Group Management Protocol	互联网组管理协议	IGMP，支持 IP 数据报组播	58
+subnet ID	子网 ID	把主机 ID 再划分后用于标识子网的位	58
+Secure Sockets Layer	安全套接字层	SSL，提供安全通信与严格差错检测的协议	58
+reserved port	保留端口	特权端口的别称	58
+virtual circuit	虚电路	面向连接网络中的连接概念；IP 不提供	58
+best effort	尽力而为	IP 的传输语义，不保证送达或顺序	58
+dynamic or private port	动态或私有端口	IANA 指定 49152～65535 范围，供本地应用及临时端口使用	58

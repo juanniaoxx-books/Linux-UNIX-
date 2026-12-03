@@ -612,4 +612,38 @@
 <a href="../chapters/ch55/#557-较旧的加锁技术">55.7 较旧的加锁技术</a>
 <a href="../chapters/ch55/#558-总结">55.8 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch56/"><span class="toc-ch-no">第 56 章</span><span class="toc-ch-title">套接字：介绍</span><span class="toc-ch-en">Sockets: Introduction</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch56/#561-概述">56.1 概述</a>
+<a href="../chapters/ch56/#562-创建套接字socket">56.2 创建套接字：`socket()`</a>
+<a href="../chapters/ch56/#563-把套接字绑定到地址bind">56.3 把套接字绑定到地址：`bind()`</a>
+<a href="../chapters/ch56/#564-通用套接字地址结构struct-sockaddr">56.4 通用套接字地址结构：`struct sockaddr`</a>
+<a href="../chapters/ch56/#565-流套接字">56.5 流套接字</a>
+<a href="../chapters/ch56/#566-数据报套接字">56.6 数据报套接字</a>
+<a href="../chapters/ch56/#567-总结">56.7 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch57/"><span class="toc-ch-no">第 57 章</span><span class="toc-ch-title">套接字：UNIX 域</span><span class="toc-ch-en">Sockets: UNIX Domain</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch57/#571-unix-域套接字地址struct-sockaddr_un">57.1 UNIX 域套接字地址：struct sockaddr_un</a>
+<a href="../chapters/ch57/#572-unix-域中的流套接字">57.2 UNIX 域中的流套接字</a>
+<a href="../chapters/ch57/#573-unix-域中的数据报套接字">57.3 UNIX 域中的数据报套接字</a>
+<a href="../chapters/ch57/#574-unix-域套接字权限">57.4 UNIX 域套接字权限</a>
+<a href="../chapters/ch57/#575-创建已连接的套接字对socketpair">57.5 创建已连接的套接字对：socketpair()</a>
+<a href="../chapters/ch57/#576-linux-的抽象套接字命名空间">57.6 Linux 的抽象套接字命名空间</a>
+<a href="../chapters/ch57/#577-总结">57.7 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch58/"><span class="toc-ch-no">第 58 章</span><span class="toc-ch-title">套接字：TCP/IP 网络基础</span><span class="toc-ch-en">Sockets: Fundamentals of TCP/IP Networks</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch58/#581-互联网络">58.1 互联网络</a>
+<a href="../chapters/ch58/#582-网络协议与分层">58.2 网络协议与分层</a>
+<a href="../chapters/ch58/#583-数据链路层">58.3 数据链路层</a>
+<a href="../chapters/ch58/#584-网络层ip">58.4 网络层：IP</a>
+<a href="../chapters/ch58/#585-ip-地址">58.5 IP 地址</a>
+<a href="../chapters/ch58/#586-传输层">58.6 传输层</a>
+<a href="../chapters/ch58/#5861-端口号">58.6.1 端口号</a>
+<a href="../chapters/ch58/#5862-用户数据报协议udp">58.6.2 用户数据报协议（UDP）</a>
+<a href="../chapters/ch58/#5863-传输控制协议tcp">58.6.3 传输控制协议（TCP）</a>
+<a href="../chapters/ch58/#587-请求注解rfc">58.7 请求注解（RFC）</a>
+<a href="../chapters/ch58/#588-总结">58.8 总结</a>
+</div>
 </div>

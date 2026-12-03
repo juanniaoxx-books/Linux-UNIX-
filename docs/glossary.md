@@ -16,11 +16,20 @@ hide:
 | abnormal process termination | 异常进程终止 | 由信号导致的进程终止，区别于调用 exit() 的正常终止 | 20 |
 | abnormal termination | 异常终止 | 由默认动作为终止进程的信号所导致的终止 | 25 |
 | absolute timeout | 绝对超时 | timespec 形式、自纪元起算的截止时间，用于 mq_timedsend()/mq_timedreceive() | 52 |
+| abstract binding | 抽象绑定 | 把 UNIX 域套接字绑定到抽象名称 | 57 |
+| abstract name | 抽象名称 | 抽象命名空间中的套接字名称，整个 sun_path 按字节解释 | 57 |
+| abstract namespace | 抽象命名空间 | abstract socket namespace 的简称 | 57 |
+| abstract socket namespace | 抽象套接字命名空间 | Linux 特有，名称不出现在文件系统中 | 57 |
 | access ACL | 访问 ACL | 决定进程访问文件时的权限 | 17 |
 | access control list (ACL) | 访问控制列表 | 逐用户或逐组指定文件权限的扩展权限机制，Linux 2.6 起支持 | 17 |
 | accounting record | 记账记录 | 进程终止时写入记账文件的记录，含资源使用统计 | 28 |
+| acknowledgement | 确认 | 接收方通知发送方数据已正确到达的报文 | 58 |
 | ACL entry | ACL 条目 | 由标签类型、可选标签限定符与权限集组成 | 17 |
 | acquire | 获取 | 与 lock 同义的术语：取得互斥量的锁 | 30 |
+| active open | 主动打开 | 客户端用 connect() 发起连接 | 56 |
+| active socket | 主动套接字 | 由 socket() 默认创建，用 connect() 发起主动打开 | 56 |
+| address family | 地址族 | AF_ 常量指定套接字地址格式 | 56 |
+| Address Resolution Protocol | 地址解析协议 | ARP，把 Internet 地址映射到硬件地址 | 58 |
 | address-space randomization | 地址空间随机化 | 随机变化栈及内存映射位置以增加攻击难度 | 38 |
 | adopt | 收养 | init 接管孤儿进程成为其父进程 | 26 |
 | advisory locking | 劝告性加锁 | 线程可自愿忽略、不加锁而直接访问共享变量 | 30 |
@@ -37,6 +46,7 @@ hide:
 | ANSI C | ANSI C | 1989 年 ANSI 的 C 语言标准（C89） | 1 |
 | append-only file | 只追加文件 | 设置 FS_APPEND_FL 后仅能以 O_APPEND 方式写入的文件 | 15 |
 | application binary interface | 应用二进制接口 | ABI，规定二进制程序运行时如何与内核或库交换信息的规则集 | 6 |
+| application layer | 应用层 | 使用传输层服务的最高层 | 58 |
 | application programming interface | 应用编程接口 | API，如 SUSv3 一类只保证源码级可移植性的标准化接口 | 6 |
 | archive | 归档文件 | 静态库的别称，由 ar(1) 创建维护 | 41 |
 | arm a timer | 装填定时器 | 用 timer_settime() 启动定时器 | 23 |
@@ -55,8 +65,11 @@ hide:
 | background job | 后台作业 | 在后台进程组中运行、不能读控制终端的作业 | 34 |
 | background process group | 后台进程组 | 不能从控制终端读写的进程组 | 2 |
 | backing store | 后备存储 | 为共享区域提供持久保存的底层存储，通常是磁盘文件 | 54 |
+| backlog | backlog | listen() 的参数，限制待决连接数；保留原文 | 56 |
 | barrier | 屏障 | 使一组线程相互等待、全部到达后才继续的同步原语 | 33 |
 | batch execution | 批处理执行 | SCHED_BATCH 策略的用途 | 35 |
+| bcopy() | bcopy() | BSD 来源的字节复制函数，SUSv3 标记为 LEGACY，保留原文 | 57 |
+| best effort | 尽力而为 | IP 的传输语义，不保证送达或顺序 | 58 |
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
 | binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
 | binary semaphore | 二值信号量 | 取值仅限 0 或 1 的信号量 | 43 |
@@ -79,6 +92,7 @@ hide:
 | buffer overrun | 缓冲区溢出 | 输入值或复制的字符串超出已分配的缓冲区空间 | 38 |
 | built-in command | 内建命令 | 由 shell 自身直接执行、不 fork 也不 exec 的命令 | 27 |
 | byte stream | 字节流 | 无定界、以连续字节序列传递的数据模型 | 43 |
+| bzero() | bzero() | BSD 来源的结构清零函数，SUSv3 标记为 LEGACY，保留原文 | 57 |
 | calendar time | 日历时间 | 自某个标准时点（UNIX 纪元）起度量的时间 | 2 |
 | call linkage information | 调用链接信息 | 栈帧中保存的程序计数器等 CPU 寄存器副本 | 6 |
 | cancelability state | 可取消状态 | PTHREAD_CANCEL_ENABLE/DISABLE，决定线程是否响应取消请求 | 32 |
@@ -100,6 +114,7 @@ hide:
 | checkpoint | 检查点 | 转储应用程序状态以便日后恢复继续计算的机制 | 28 |
 | checksum | 校验和 | 由文件内容算出的数值，用于验证内容未被替换 | 27 |
 | child process | 子进程 | 由 fork() 创建的新进程，是父进程的（近乎）精确副本 | 24 |
+| chroot environment | chroot 环境 | 经 chroot() 改变根目录后形成的运行环境 | 57 |
 | chroot jail | chroot 监牢 | 通过 chroot() 把进程限制在文件系统某一子树中的隔离环境 | 18 |
 | cleanup handler | 清理处理函数 | 线程被取消或经 pthread_exit() 终止时自动执行的函数 | 32 |
 | client message queue | 客户端消息队列 | 客户-服务器模型中每个客户端自建的消息队列 | 46 |
@@ -114,6 +129,7 @@ hide:
 | command-line argument | 命令行参数 | 运行程序时在命令行提供的词 | 2 |
 | command-line option | 命令行选项 | 以连字符开头的命令行参数 | 3 |
 | comment | 注释 | /etc/passwd 第五字段，passwd 结构的 pw_gecos，源自 GECOS | 8 |
+| communication domain | 通信域 | 决定套接字的标识方式与通信范围 | 56 |
 | compatibility library | 兼容库 | 模拟另一 UNIX 变体行为的库 | 1 |
 | compressed clock ticks | 压缩时钟滴答 | comp_t 类型所表示的浮点式时钟滴答计数（3 位指数 + 13 位尾数） | 28 |
 | compromise | 攻破 | 系统、程序或安全因缺陷或攻击而受损 | 38 |
@@ -122,12 +138,18 @@ hide:
 | condition variable attributes object | 条件变量属性对象 | pthread_condattr_t | 29 |
 | conditional-compilation facility | 条件编译设施 | 按条件选择编译代码的机制 | 1 |
 | conformance test | 一致性测试 | 判定实现是否符合规范的测试 | 1 |
+| congestion avoidance | 拥塞避免 | 达到阈值后把拥塞窗口增长由指数改为线性的算法 | 58 |
+| congestion control | 拥塞控制 | 防止快速发送方压垮网络的机制 | 58 |
+| congestion window | 拥塞窗口 | 限制未被确认可发送数据量的发送方窗口 | 58 |
+| connected datagram socket | 已连接数据报套接字 | 对数据报套接字调用 connect() 记录对端地址后的状态 | 56 |
+| connection-oriented | 面向连接的 | 通信前须先建立连接，如流套接字 | 56 |
 | connectionless | 无连接 | 内核不记录哪些进程打开了 IPC 对象 | 45 |
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
 | constructor attribute | constructor 属性 | gcc 属性，标记库加载时自动执行的函数 | 42 |
 | container | 容器 | 一种轻量级虚拟化形式，同内核上的进程组彼此隔离 | 28 |
 | controlling process | 控制进程 | 终端断开时接收 SIGHUP 的进程 | 20 |
 | controlling terminal | 控制终端 | 与会话关联、至多一个会话可占用的终端 | 2 |
+| conventional socket name | 传统套接字名 | 以 null 字节结尾的普通 UNIX 域套接字路径名 | 57 |
 | conversion specification | 转换说明 | printf/strftime 等格式串中以 % 开头的片段 | 10 |
 | cookie | cookie | 关联重命名相关事件的 32 位标识值 | 19 |
 | Coordinated Universal Time | 协调世界时 | UTC，旧称格林尼治标准时间 | 10 |
@@ -148,13 +170,18 @@ hide:
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
 | dangling link | 悬空链接 | 指向不存在文件的符号链接 | 2 |
 | data block | 数据块 | 存放构成文件与目录的数据的块 | 14 |
+| data checksum | 数据校验和 | UDP/TCP 用于检测传输数据错误的 16 位简单校验和 | 58 |
+| data-link layer | 数据链路层 | 设备驱动与硬件接口所在的层，负责物理链路上的数据传输 | 58 |
 | data-transfer facility | 数据传输设施 | 通过写入与读取在进程间传递数据的 IPC 设施 | 43 |
+| datagram | 数据报 | IP 传输数据的基本单元，各数据报独立选路 | 58 |
+| datagram socket | 数据报套接字 | SOCK_DGRAM，保留消息边界、无连接、传输不可靠 | 56 |
 | daylight saving time | 夏令时 | DST，夏季把时钟拨快的制度 | 10 |
 | deadlock | 死锁 | 两个或多个线程各持一把锁并相互等待对方持有的锁 | 30 |
 | default access control list | 默认访问控制列表 | 父目录上的可选 ACL，影响新文件权限 | 4 |
 | default ACL | 默认 ACL | 目录上的 ACL，决定其中新建文件与子目录的 ACL（总表已有「默认访问控制列表」译法） | 17 |
 | default disposition | 默认处置 | 未设置处理函数时内核对信号执行的预设动作 | 22 |
 | deferred cancelability | 延迟可取消性 | 取消请求保留到到达取消点才生效的可取消类型 | 32 |
+| delayed ACK | 延迟确认 | 接收方稍作等待以便把确认捎带在回送数据中的技术 | 58 |
 | denial-of-service attack | 拒绝服务攻击 | 使合法客户端无法使用某项服务 | 38 |
 | dependency tree | 依赖树 | 某共享库及其递归加载的全部依赖库的集合 | 42 |
 | dereference | 解引用 | 对符号链接名追溯其指向的文件 | 15 |
@@ -184,6 +211,7 @@ hide:
 | distribution | 发行版 | Linux 内核与用户态软件的组合与分发 | 1 |
 | dlopen API | dlopen API | 动态链接器的运行时加载接口，保留原文 | 42 |
 | dnotify | dnotify | inotify 之前的旧文件事件监控机制，基于信号通知 | 19 |
+| dotted-decimal notation | 点分十进制记法 | 把 IP 地址 4 字节写成以点分隔的十进制数 | 58 |
 | double indirect pointer | 双重间接指针 | 指向指针块的指针块的指针 | 14 |
 | DST regime | 夏令时制度 | 某一时区施行夏令时的规则集合 | 10 |
 | dumb terminal | 哑终端 | 只能显示 ASCII 字符的物理终端设备 | 34 |
@@ -192,6 +220,7 @@ hide:
 | dynamic linker | 动态链接器 | 运行时加载共享库并完成符号解析的程序 | 2 |
 | dynamic linking | 动态链接 | 运行时由动态链接器加载并链接共享库的过程 | 41 |
 | dynamic linking loader | 动态链接加载器 | 动态链接器的别称 | 41 |
+| dynamic or private port | 动态或私有端口 | IANA 指定 49152～65535 范围，供本地应用及临时端口使用 | 58 |
 | dynamically loaded library | 动态加载库 | 运行时经 dlopen() 装入的共享库 | 42 |
 | EA namespace | 扩展属性命名空间 | user/trusted/system/security 等功能分类前缀 | 16 |
 | edge-triggered I/O notification | 边沿触发 I/O 通知 | 仅在状态发生变化时通知的 I/O 通知方式（第 63 章） | 52 |
@@ -199,9 +228,11 @@ hide:
 | effective user ID | 有效用户 ID | 决定进程访问受保护资源权限的用户 ID | 2 |
 | elapsed time | 经过时间 | 自进程起点等固定时点起度量的时间 | 2 |
 | ELF interpreter | ELF 解释器 | 可执行文件通过 PT_INTERP 指定的、负责装入并运行该文件的程序 | 27 |
+| encapsulation | 封装 | 下层把上层传来的信息当作不透明数据，加上本层头部后向下传递 | 58 |
 | encrypted password | 加密口令 | 经 crypt() 单向变换后存放的口令串 | 8 |
 | environment list | 环境列表 | 进程用户空间内存中维护的环境变量集合 | 2 |
 | environment variable | 环境变量 | 环境列表中 name=value 字符串的 name 部分 | 6 |
+| ephemeral port | 临时端口 | 内核为未显式绑定的 Internet 域套接字自动选取的端口 | 56 |
 | Epoch | 纪元 | UNIX 纪元，即 1970-01-01 00:00:00 UTC | 10 |
 | errno | errno | 全局整数变量，保留原文 | 3 |
 | error-diagnostic function | 错误诊断函数 | 本书示例中统一处理错误的函数 | 3 |
@@ -215,6 +246,7 @@ hide:
 | ext2 extended file attributes | ext2 扩展文件属性 | i-node 标志的别称 | 15 |
 | extended ACL | 扩展 ACL | 额外含 ACL_USER、ACL_GROUP、ACL_MASK 条目的 ACL | 17 |
 | extended attribute (EA) | 扩展属性 | 以名–值对形式关联到文件 i-node 的元数据，Linux 2.6 起支持 | 16 |
+| extended network ID | 扩展网络 ID | 网络 ID 与子网 ID 的组合 | 58 |
 | facility | 设施 | syslog 消息中标识产生程序类别的属性 | 37 |
 | fault in | 调入 | 页面因被引用而装入物理内存 | 48 |
 | feature test macro | 特性测试宏 | 控制头文件暴露哪些定义的宏 | 3 |
@@ -256,15 +288,18 @@ hide:
 | foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
 | fork bomb | fork 炸弹 | 通过不断 fork 耗尽系统资源的程序 | 35 |
 | fork handler | fork 处理函数 | pthread_atfork() 注册的 prepare/parent/child 三阶段函数 | 33 |
+| format prefix | 格式前缀 | IPv6 地址开头用于指示地址类型的若干位 | 58 |
 | format specifier | 格式说明符 | core_pattern 中以 % 开头、运行时被替换为具体值的片段 | 22 |
 | format-string attack | 格式化字符串攻击 | 把用户输入直接当作格式串所导致的攻击 | 37 |
 | fragmentation | 碎片 | 空闲磁盘空间被切成大量过小而无法利用的碎片 | 14 |
+| frame | 帧 | 数据链路层封装网络层数据报形成的传输单元 | 58 |
 | free block | 空闲块 | 位于空闲列表中、尚未分配出去的内存块 | 7 |
 | free list | 空闲列表 | 由 free() 释放、可供后续 malloc() 复用的内存块链表 | 7 |
 | free software | 自由软件 | 与「免费」不同，强调使用/修改/再分发自由 | 1 |
 | fully buffered | 全缓冲 | stdio 缓冲模式 _IOFBF，按缓冲区大小为单位读写 | 13 |
 | futex | 快速用户空间互斥量 | futex，内核把 ctid 所指位置当作的高效同步原语 | 28 |
 | gather output | 聚集输出 | writev() 把多个缓冲区的数据聚集写出 | 5 |
+| generic socket address structure | 通用套接字地址结构 | struct sockaddr，供各域地址结构强制转换为统一类型 | 56 |
 | get call | get 调用 | 创建或打开 IPC 对象的系统调用（msgget()/semget()/shmget()） | 45 |
 | global symbol | 全局符号 | 库或程序中定义的函数或变量 | 41 |
 | GNU C Library | GNU C 库 | glibc，Linux 上最常用的 C 库实现 | 3 |
@@ -293,6 +328,7 @@ hide:
 | high-resolution timer | 高精度定时器 | 自内核 2.6.21 起可选支持（CONFIG_HIGH_RES_TIMERS），精度不再受软件时钟节拍限制 | 23 |
 | high-water mark | 高水位标记 | 程序运行期间程序中断点曾达到的最高位置 | 7 |
 | home directory | 主目录 | 登录后用户的初始目录，成为 HOME 环境变量的值 | 8 |
+| host ID | 主机 ID | IP 地址中标识网络内主机的部分 | 58 |
 | huge page | 大页 | 远大于常规页的内存页，如 x86-32 的 4 MB 页 | 48 |
 | i-node | i-node | 索引节点，保留原文 | 5 |
 | i-node flag | i-node 标志 | 控制内核处理文件行为的非标准 Linux 扩展，经 ioctl() 或 chattr 设置 | 15 |
@@ -306,6 +342,7 @@ hide:
 | indirect pointer | 间接指针 | 指向「指针块」的指针 | 14 |
 | inheritable capability set | 可继承能力集 | 可跨越 exec() 传递、再与文件可继承集按位与 | 39 |
 | init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
+| initial sequence number | 初始序列号 | ISN，TCP 流起始序列号，按算法递增且难以猜测 | 58 |
 | initial thread | 初始线程 | 程序启动时进程中唯一的线程 | 29 |
 | initialized data segment | 已初始化数据段 | 存放显式初始化的全局与静态变量，值从可执行文件读入 | 6 |
 | inline code | 内联代码 | 由编译器直接展开、无需函数调用开销的代码 | 7 |
@@ -315,7 +352,15 @@ hide:
 | input event | 输入事件 | 可经 inotify_add_watch() 的 mask 指定的事件位 | 19 |
 | install a signal handler | 安装信号处理函数 | 即建立（establish）信号处理函数，通知内核在信号递送时调用之 | 20 |
 | internationalization | 国际化 | 使程序可适配多种语言与区域的过程，常缩写为 I18N | 10 |
+| internet | 互联网 | 小写 i，泛指任意网络互连；大写 Internet 指全球 TCP/IP 互联网 | 58 |
+| Internet Assigned Numbers Authority | 互联网编号分配机构 | IANA，分配众所周知端口等编号的权威机构 | 58 |
+| Internet Control Message Protocol | 互联网控制报文协议 | ICMP，传送差错与控制信息 | 58 |
+| Internet Engineering Task Force | 互联网工程任务组 | IETF，制定互联网标准的开放社区 | 58 |
+| Internet Group Management Protocol | 互联网组管理协议 | IGMP，支持 IP 数据报组播 | 58 |
+| Internet Protocol | 网际协议 | IP，TCP/IP 协议族的网络层协议 | 58 |
+| Internet Society | 互联网协会 | ISOC，资助 RFC Editor 的组织 | 58 |
 | Internet superserver daemon | 因特网超级服务器守护进程 | inetd，按端口启动相应服务器程序 | 37 |
+| internetwork | 互联网络 | 由多个计算机网络互连而成的网络，小写 internet 同义 | 58 |
 | interpose | 拦截（interpose） | 程序中的定义优先于库中定义而被绑定 | 41 |
 | interposition | 介入 | 运行时符号解析中一个定义取代另一同名定义的现象 | 42 |
 | interpreter | 解释器 | 读入文本形式的命令并执行它们的程序，与编译器相对 | 27 |
@@ -324,6 +369,7 @@ hide:
 | interruptible process sleep | 可中断进程睡眠 | TASK_INTERRUPTIBLE 状态，进程等待事件时可被信号唤醒 | 22 |
 | interval timer | 间隔定时器 | 在未来某一时点到期、此后可选地按固定间隔重复到期的定时器 | 23 |
 | involuntary context switch | 非自愿上下文切换 | 因更高优先级进程就绪或时间片耗尽而切换 | 36 |
+| IP fragmentation | IP 分片 | 把超过 MTU 的 IP 数据报拆成若干片段并在目的地重组 | 58 |
 | IPC close call | IPC 关闭调用 | mq_close()/sem_close() 的统称，共享内存用 munmap() | 51 |
 | IPC facility | IPC 设施 | 实现进程间通信功能的具体机制 | 43 |
 | IPC identifier | IPC 标识符 | 程序中引用 System V IPC 对象的句柄 | 43 |
@@ -332,6 +378,7 @@ hide:
 | IPC open call | IPC 打开调用 | mq_open()/sem_open()/shm_open() 的统称，类似传统 open() | 51 |
 | IPC unlink call | IPC 解除链接调用 | mq_unlink()/sem_unlink()/shm_unlink() 的统称 | 51 |
 | ipc_perm structure | ipc_perm 结构 | 关联数据结构中记录键、属主与权限的子结构 | 45 |
+| IPv4-mapped IPv6 address | IPv4 映射的 IPv6 地址 | 形如 ::FFFF:204.152.189.116，用于与仅支持 IPv4 的主机通信 | 58 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
 | iterative server | 迭代服务器 | 同一时刻只处理一个客户端请求、处理完再接受下一个的服务器 | 44 |
 | Java Native Interface | Java 本地接口 | JNI，Java 代码调用共享库中 C 函数的接口 | 41 |
@@ -345,6 +392,7 @@ hide:
 | joinable | 可连接的 | 线程终止后可由其他线程用 pthread_join() 获取返回状态 | 29 |
 | journal | 日志 | 日志文件系统中记录元数据更新的磁盘文件 | 14 |
 | journaling file system | 日志文件系统 | 记录变更日志的文件系统 | 1 |
+| jumbogram | 超大包 | IPv6 支持的大于默认最大长度的数据报选项 | 58 |
 | kernel | 内核 | 操作系统的核心 | 1 |
 | kernel log daemon | 内核日志守护进程 | klogd，收集 printk() 产生的内核消息 | 37 |
 | kernel mode | 内核态 | CPU 可访问用户空间与内核空间的运行模式 | 2 |
@@ -374,6 +422,7 @@ hide:
 | linker name | 链接器名称 | 形如 libname.so 的符号链接，用于构建与版本无关的链接命令 | 41 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
 | LinuxThreads | LinuxThreads | 最初的 Linux 线程实现，Xavier Leroy 开发，已过时 | 33 |
+| listening socket | 监听套接字 | 被动套接字的别称 | 56 |
 | load throttling | 负载抑制 | 负载超过预定限制时丢弃请求 | 38 |
 | locale | 区域设置 | 依赖语言与文化习惯的用户环境子集 | 10 |
 | locale category | 区域设置类别 | LC_TIME、LC_NUMERIC 等类别常量 | 10 |
@@ -397,6 +446,7 @@ hide:
 | login session | 登录会话 | 一次用户登录到注销的完整过程 | 40 |
 | login shell | 登录 shell | 用户登录时创建以运行 shell 的进程 | 2 |
 | long text form | 长文本形式 | 每行一个 ACL 条目、可含 # 注释的文本表示 | 17 |
+| loopback address | 回环地址 | 如 127.0.0.1，发往它的数据报不发到网络而直接回送本机 | 58 |
 | LSB | Linux 标准库 | Linux Standard Base，Linux 的二进制兼容标准 | 1 |
 | lvalue | 左值 | 指代一块存储区域的表达式 | 3 |
 | macro | 宏 | C 预处理器的文本替换机制 | 3 |
@@ -412,6 +462,7 @@ hide:
 | mandatory locking | 强制锁定 | 内核强制 I/O 遵守已有文件锁的机制，区别于劝告性加锁 | 55 |
 | many-to-many | 多对多 | M:N 线程实现模型，亦称两级模型 | 33 |
 | many-to-one | 多对一 | M:1 线程实现模型，亦称用户级线程 | 33 |
+| maximum transmission unit | 最大传输单元 | MTU，数据链路层对帧大小施加的上限 | 58 |
 | MD5 | MD5 | 可替代 DES 的算法，产生 34 字符、以 $ 开头的串 | 8 |
 | memory footprint | 内存足迹 | 进程使用的虚拟内存页范围 | 24 |
 | memory leak | 内存泄漏 | 长期运行的程序持续分配却不释放，导致堆不断增长 | 7 |
@@ -450,6 +501,7 @@ hide:
 | msgbuf structure | msgbuf 结构 | 消息队列消息的模板结构，含 mtype 与 mtext 成员 | 46 |
 | msginfo structure | msginfo 结构 | IPC_INFO 操作返回的、含消息队列各项限制值的结构 | 46 |
 | msqid_ds structure | msqid_ds 结构 | 消息队列的关联数据结构，记录权限、大小与时间等信息 | 46 |
+| multihomed host | 多宿主主机 | 具有多个网络接口的主机，不一定是路由器 | 58 |
 | multiprocess | 多进程的 | 由多个进程而非多个线程实现并发 | 29 |
 | multithreaded | 多线程的 | 一个进程内含多个线程 | 29 |
 | mutex | 互斥量 | 线程间同步原语 | 2 |
@@ -461,8 +513,13 @@ hide:
 | mutual exclusion | 互斥 | 同一时刻只允许一个线程进入临界区的性质 | 30 |
 | name-value pair | 名-值对 | 环境列表中 name=value 形式的信息单元 | 6 |
 | named semaphore | 命名信号量 | 以名称标识、可由具备权限的任意进程访问的 POSIX 信号量 | 51 |
+| network ID | 网络 ID | IP 地址中标识主机所在网络的部分 | 58 |
 | Network Information System | 网络信息系统 | 原文作 Network Information System (NIS)，在网络中分发口令等信息；标准名亦作 Network Information Service | 8 |
+| network interface | 网络接口 | 主机连接子网所需的接口，每个接口有独立网络地址 | 58 |
+| network layer | 网络层 | 负责把包从源主机送到目的主机的协议层 | 58 |
+| network mask | 网络掩码 | 二进制形式左侧为 1、右侧为 0 的 32 位掩码，标识网络 ID 部分 | 58 |
 | Network Time Protocol | 网络时间协议 | NTP，用于同步系统时钟的协议 | 10 |
+| networking protocol | 网络协议 | 规定信息如何跨网络传输的一组规则 | 58 |
 | NGPT | 下一代 POSIX 线程 | Next Generation POSIX Threads，IBM 的 M:N 实现，已停止开发 | 33 |
 | NGROUPS_MAX | NGROUPS_MAX | 进程可隶属的附加组数量上限，2.6.4 起为 65536 | 9 |
 | nice value | nice 值 | 即谦让值；nice 一词源于对其他进程「友善」，降低优先级 | 35 |
@@ -481,10 +538,12 @@ hide:
 | notification method | 通知方式 | 定时器到期时通知进程的方法，由 sigevent.sigev_notify 指定 | 23 |
 | notification registration | 通知注册 | 进程经 mq_notify() 登记接收某队列的消息通知 | 52 |
 | NPTL | 本地 POSIX 线程库 | Native POSIX Threads Library，现代 Linux 线程实现 | 33 |
+| null byte | null 字节 | 值为 0 的字节，写作 \0 | 57 |
 | null signal | 空信号 | 信号编号 0，不发送信号，仅用于检查进程存在性或权限 | 20 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
 | obvious overcommit | 明显过量提交 | 新映射大小超过当前可用空闲内存的情形 | 49 |
 | off-by-one error | 差一错误 | 循环或指针运算中多访问或少访问一个字节的错误 | 7 |
+| offered window | 通告窗口 | 接收方通过确认报文告知的可发送字节数 | 58 |
 | once_control | once_control | 保留原文；pthread_once_t 类型的一次性控制变量 | 31 |
 | one-shot timer | 一次性定时器 | 仅到期一次、不再重复的定时器；setitimer()/timer_settime() 的 it_interval 为 0 时即为此类 | 23 |
 | one-time initialization | 一次性初始化 | 无论创建多少线程都只执行一次的初始化动作 | 31 |
@@ -507,6 +566,7 @@ hide:
 | output event | 输出事件 | read() 返回的 inotify_event.mask 中可能出现的事件位 | 19 |
 | overrun count | 溢出计数 | 实时信号在被阻塞期间重复生成的次数，存于 si_overrun | 21 |
 | owner ID | 属主 ID | 对象属主的有效用户/组 ID，可经 IPC_SET 修改 | 45 |
+| packet | 包 | 通用分组术语；与 data-gram（数据报）区分使用 | 58 |
 | padding null byte | 填充空字节 | 为使后续 inotify_event 对齐而填充的空字节 | 19 |
 | page | 页 | 虚拟内存被划分成的小而固定大小的单位 | 6 |
 | page boundary | 页边界 | 虚拟内存页的起始地址，程序中断点按页向上取整 | 7 |
@@ -520,17 +580,23 @@ hide:
 | parent process ID | 父进程 ID | PPID，创建该进程的进程标识 | 2 |
 | partial write | 部分写 | write() 未能写完请求的全部字节 | 5 |
 | pass phrase | 口令短语 | gpg 等程序放入锁定内存以免写入交换空间的敏感数据 | 50 |
+| passive open | 被动打开 | 服务器用 listen()/accept() 接受连接 | 56 |
+| passive socket | 被动套接字 | 经 listen() 标记以接受传入连接，亦称监听套接字 | 56 |
 | password | 口令 | 全章统一译「口令」，不译「密码」 | 8 |
 | password aging | 口令时效 | 强制用户定期更换口令的可选特性 | 8 |
 | password file | 口令文件 | /etc/passwd，每个用户账户一行 | 8 |
 | password shadowing | 口令遮蔽 | 把加密口令移入 /etc/shadow 的机制；启用后 /etc/passwd 口令字段惯例为 x | 8 |
+| path MTU | 路径 MTU | 源到目的路径上所有数据链路层 MTU 的最小值 | 58 |
+| path MTU discovery | 路径 MTU 发现 | TCP 探测路径 MTU 以避免 IP 分片的算法 | 58 |
 | path prefix | 路径前缀 | PATH 中以冒号分隔的每个目录名 | 27 |
 | pathname | 路径名 | 由斜杠分隔的文件名序列 | 2 |
 | pathname variable value | 路径名可变值 | 与路径名相关、可能随文件系统而异的限制 | 11 |
 | pdflush | pdflush 内核线程 | Linux 2.6 中负责将脏缓冲冲刷到磁盘的常驻内核线程 | 13 |
 | PDP-7 | PDP-7 | DEC 小型机，第一个 UNIX 的运行平台 | 1 |
+| peer socket | 对端套接字 | 连接另一端的套接字；peer address/peer application 作对端地址/对端应用 | 56 |
 | peer thread | 对等线程 | 同一进程中彼此没有父子层次关系的线程 | 29 |
 | pending cancellation | 未决取消 | 已发出但尚未生效的取消请求 | 32 |
+| pending connection | 待决连接 | 客户端已调用 connect()、服务器尚未 accept() 的连接 | 56 |
 | pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
 | per-process limit | 每进程限制 | `mlock()`/`mlockall()`/`mmap()` 的锁定记账粒度 | 50 |
 | per-thread attribute | 每线程属性 | 能力与能力边界集实际按线程维护 | 39 |
@@ -545,10 +611,12 @@ hide:
 | permissions mask | 权限掩码 | 规定属主/组/其他用户权限的位掩码 | 43 |
 | permitted capability set | 许可能力集 | 能力集之一，为有效集的上界 | 39 |
 | physical block | 物理块 | 驱动器可读写的最小信息单位，通常 512 字节 | 14 |
+| piggyback | 捎带 | 把确认信息附在反方向发送的数据段中 | 58 |
 | pipe | 管道 | 单向字节流 IPC，仅可用于相关进程之间；注意与 pipeline（shell 管道线）区分 | 44 |
 | pipeline | 管道 | 用 | 连接的一组命令，shell 将其放入同一进程组 | 34 |
 | platter | 盘片 | 硬盘中高速旋转的磁性圆盘 | 14 |
 | poll | 轮询 | 以非阻塞方式反复检查事件是否发生 | 26 |
+| port number | 端口号 | TCP/UDP 中区分主机上应用的 16 位数字 | 58 |
 | portability | 可移植性 | 软件在不同实现间迁移的能力 | 1 |
 | position-independent code | 位置无关代码 | PIC，可加载到任意虚拟地址运行的代码 | 41 |
 | POSIX | POSIX | Portable Operating System Interface | 1 |
@@ -569,6 +637,7 @@ hide:
 | private file mapping | 私有文件映射 | 从文件内容初始化私有内存区域 | 49 |
 | private mapping | 私有映射 | MAP_PRIVATE，修改不对外可见、不写回文件 | 49 |
 | privilege check | 权限检查 | 内核判断进程是否具备执行某操作的权限 | 39 |
+| privileged port | 特权端口 | 0～1023 范围内仅特权进程可绑定的端口，亦称保留端口 | 58 |
 | privileged process | 特权进程 | 有效用户 ID 为 0、绕过权限检查的进程 | 2 |
 | privileged program | 特权程序 | 以特权身份运行、可访问普通用户不可用资源的程序 | 38 |
 | process | 进程 | 运行中的程序实例 | 2 |
@@ -595,6 +664,9 @@ hide:
 | program break | 程序中断点 | 堆的顶端边界 | 6 |
 | program counter | 程序计数器 | 指向下一条待执行机器语言指令的寄存器 | 6 |
 | program termination routine | 程序终止例程 | System V 旧手册对退出处理函数的称呼 | 25 |
+| protocol family | 协议族 | PF_ 常量，实践中与对应 AF_ 常量同义 | 56 |
+| protocol layering | 协议分层 | 各层在下层之上增加功能供上层使用的组织方式 | 58 |
+| protocol stack | 协议栈 | 实现各网络协议层的代码的统称 | 58 |
 | pseudohandle | 伪句柄 | RTLD_DEFAULT 与 RTLD_NEXT，供 dlsym() 使用的特殊 handle 值 | 42 |
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
 | pthread_atfork() | pthread_atfork() | 注册 fork 处理函数的调用，保留原文 | 33 |
@@ -603,10 +675,12 @@ hide:
 | publicly writable directory | 公共可写目录 | 如 /tmp，任意用户均可在其中创建文件 | 38 |
 | quantum | 时间配额 | 时间片的同义词 | 35 |
 | queue limit | 队列限制 | 内核对 inotify 事件队列等资源设置的限制 | 19 |
+| queue of pending connections | 待决连接队列 | 内核为监听套接字保存待决连接请求的队列 | 56 |
 | queued signal | 排队信号 | 已生成并存入队列、等待多次递送的实时信号实例 | 22 |
 | race condition | 竞争条件 | 结果异常地取决于进程获得 CPU 的相对顺序 | 5 |
 | race hazard | 竞争风险 | 竞争条件的别称 | 5 |
 | raw I/O | 裸 I/O | 直接 I/O 的别称，绕过缓冲区高速缓存直接在用户空间与设备间传输数据 | 13 |
+| raw socket | 原始套接字 | SOCK_RAW，需指定非零 protocol，如 IPPROTO_RAW | 56 |
 | reacquire privileges | 重新获得特权 | 借助保存的设置用户 ID 恢复有效用户 ID | 38 |
 | read (shared) lock | 读（共享）锁 | 可被任意多个进程同时持有的文件锁 | 43 |
 | read end of pipe | 管道读端 | pipe() 返回的 fd[0]，读取数据的描述符 | 44 |
@@ -627,6 +701,7 @@ hide:
 | realtime signal | 实时信号 | SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限 | 11 |
 | realtime signal queue | 实时信号队列 | 内核中为实时信号维护、可容纳同一信号多个实例的队列 | 22 |
 | reap | 回收 | 父进程取回已终止子进程的状态并清除其进程表条目 | 26 |
+| reassembly buffer size | 重组缓冲区大小 | IP 实现必须支持的最小数据报长度阈值 | 58 |
 | record lock | 记录锁 | fcntl() 在文件某一区域上放置的锁 | 55 |
 | record locking | 记录锁定 | fcntl() 对文件区域（记录）加锁的机制 | 43 |
 | recursive bind mount | 递归绑定挂载 | 连同子挂载一并复制的绑定挂载 | 14 |
@@ -634,22 +709,28 @@ hide:
 | reentrancy | 可重入性 | 函数不依赖全局/静态共享状态、可被重入的性质；形容词见总表 reentrant | 31 |
 | reentrant | 可重入的 | 函数不依赖静态分配内存等共享状态、可被重入的性质 | 6 |
 | reference count | 引用计数 | 内核记录某对象正被多少个进程打开使用的计数 | 43 |
+| registered port | 注册端口 | IANA 以较宽松条件登记、范围 1024～41951 的端口 | 58 |
 | registered process | 注册进程 | 已登记接收某队列消息通知的唯一进程；一次通知后注册即被移除 | 52 |
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
 | reinitialize | 重新初始化 | 如收到 SIGHUP 后重读配置、重开日志 | 37 |
 | release | 释放 | 与 unlock 同义的术语：交出互斥量的锁 | 30 |
+| Request for Comments | 请求注解 | RFC，互联网协议正式规范的发布形式 | 58 |
 | reserved block | 保留块 | 为超级用户预留的文件系统块 | 14 |
+| reserved port | 保留端口 | 特权端口的别称 | 58 |
 | resident set | 驻留集 | 某时刻驻留于物理内存页框中的页的集合 | 6 |
 | resident set size | 驻留集大小 | 进程当前驻留物理内存的页集合大小 | 36 |
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | restart of interrupted system call | 被中断系统调用的重启 | 信号处理函数返回后内核自动重启慢系统调用的机制，由 SA_RESTART 控制 | 22 |
 | restricted deletion flag | 受限删除标志 | 目录 sticky 位的现代用途：仅属主或目录属主可删除/更名文件 | 15 |
+| retransmission | 重传 | 超时未收到确认时重新发送段的行为 | 58 |
+| retransmission timeout | 重传超时 | RTO，TCP 动态调整的重传定时器时长 | 58 |
 | RLIMIT_MEMLOCK | RLIMIT_MEMLOCK | 限制进程可锁定内存字节数的资源限制，保留原文 | 50 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
 | root directory | 根目录 | 决定绝对路径名解释起点的进程属性；亦指文件系统的 / | 18 |
 | root semantics | root 语义 | root 拥有全部特权、exec 时忽略文件能力的传统行为 | 39 |
 | rotational latency | 旋转延迟 | 等待目标扇区转到磁头下方所需时间 | 14 |
 | round-robin time-sharing | 轮转分时调度 | 按时间片轮流分配 CPU 的调度算法 | 10 |
+| router | 路由器 | 连接不同子网并在其间转发数据的计算机 | 58 |
 | rpath | 运行时库路径（rpath） | 嵌入可执行文件的运行时库搜索目录列表，保留原文 | 41 |
 | run queue | 运行队列 | 每个 CPU 各自的就绪进程队列 | 35 |
 | run-level | 运行级 | init 控制的系统运行状态 | 40 |
@@ -675,6 +756,7 @@ hide:
 | screen-handling program | 屏幕处理程序 | 自行控制终端布局与输入模式的程序，如 vi、less | 34 |
 | script | 脚本 | 存放供解释器读入执行的命令的文本文件 | 27 |
 | sector | 扇区 | 磁道划分出的区段，由若干物理块组成 | 14 |
+| Secure Sockets Layer | 安全套接字层 | SSL，提供安全通信与严格差错检测的协议 | 58 |
 | securebits | securebits | 机制名，正文保留原文；相关标志为 SECBIT_* | 39 |
 | securebits flag | securebits 标志 | 控制能力在 exec 前后如何保留的标志 | 38 |
 | security EA | security 扩展属性 | 存储文件安全标签、关联文件能力的扩展属性 | 16 |
@@ -757,8 +839,16 @@ hide:
 | signal stack | 信号栈 | 备用信号栈的简称 | 21 |
 | signal-driven I/O | 信号驱动 I/O | I/O 就绪时产生信号 | 4 |
 | Single UNIX Specification | 单一 UNIX 规范 | SUS，The Open Group 的可移植性规范 | 1 |
+| sliding window | 滑动窗口 | 流量控制算法，允许一定量未确认数据同时在途 | 58 |
 | slow device | 慢速设备 | 可能无限阻塞的 I/O 设备（如终端、管道） | 21 |
+| slow start | 慢启动 | 连接开始时以低速发送、随确认到达指数增长的算法 | 58 |
 | SMP | 对称多处理 | Symmetric Multiprocessing | 1 |
+| sockaddr_un | sockaddr_un | UNIX 域套接字地址结构，保留原文 | 57 |
+| socket | 套接字 | 通信端点抽象；socket() 等函数名保留原文 | 56 |
+| socket option | 套接字选项 | 经 getsockopt()/setsockopt() 检索与修改的套接字属性 | 56 |
+| socket pair | 套接字对 | 由 socketpair() 创建的两个已连接套接字 | 57 |
+| socketcall() | socketcall() | 多数 Linux 体系结构上复用各套接字系统调用的单一系统调用，保留原文 | 56 |
+| socketpair() | socketpair() | 创建已连接套接字对的系统调用，保留原文 | 57 |
 | soft limit | 软限制 | 限制进程实际可消耗资源量的限值 | 2 |
 | soft link | 软链接 | 符号链接（symbolic link）的别称 | 18 |
 | soft page fault | 软缺页 | 无需 I/O 即可解决的缺页 | 36 |
@@ -795,9 +885,19 @@ hide:
 | stdio buffer | stdio 缓冲区 | 用户空间内由 stdio 库维护的缓冲区 | 13 |
 | stdio library | stdio 库 | C 标准 I/O 函数库 | 2 |
 | sticky bit | sticky 位 | 权限位 01000；目录上作受限删除标志 | 15 |
+| stream pipe | 流管道 | SOCK_STREAM 套接字对的别称，双向管道 | 57 |
+| stream socket | 流套接字 | SOCK_STREAM，可靠、双向、字节流、面向连接 | 56 |
 | STREAMS | STREAMS 机制 | System V 的流式 I/O 框架，与 stdio 流无关，主线 Linux 内核未实现 | 13 |
 | strict overcommitting | 严格过量提交 | overcommit_memory 为 2 时对所有 mmap() 分配严格记账 | 49 |
+| subnet | 子网 | subnetwork 的简称 | 58 |
+| subnet broadcast address | 子网广播地址 | 主机 ID 全为 1 的地址，如 204.152.189.255 | 58 |
+| subnet ID | 子网 ID | 把主机 ID 再划分后用于标识子网的位 | 58 |
+| subnet mask | 子网掩码 | 子网划分后标识扩展网络 ID 的掩码 | 58 |
+| subnetting | 子网划分 | 把 IP 地址的主机 ID 部分再分为子网 ID 与主机 ID | 58 |
+| subnetwork | 子网 | 组成互联网的网络；subnet 为简称 | 58 |
 | subvert | 破坏 | 通过缺陷或恶意输入使程序按攻击者意图行事 | 38 |
+| sun_family | sun_family | sockaddr_un 中的地址族字段，保留原文 | 57 |
+| sun_path | sun_path | sockaddr_un 中存放套接字路径名的字段，保留原文 | 57 |
 | superblock | 超级块 | 紧随引导块、记录文件系统参数信息的块 | 14 |
 | superuser | 超级用户 | 用户 ID 为 0、通常登录名为 root 的用户 | 2 |
 | supplementary group ID | 附加组 ID | 进程所属的额外组的 ID | 2 |
@@ -814,6 +914,7 @@ hide:
 | symbol visibility | 符号可见性 | 符号能否被库外绑定或解析的属性 | 42 |
 | symbolic identifier | 符号标识符 | 人类可读的名称，与数字 ID 相对 | 8 |
 | symbolic link | 符号链接 | 含有另一文件名的特殊标记文件 | 2 |
+| SYN-flooding | SYN 洪泛 | 通过伪造源地址发起的 TCP 拒绝服务攻击 | 58 |
 | synchronized I/O completion | 同步 I/O 完成 | SUSv3 术语，指已成功传输到磁盘或被诊断为失败的 I/O 操作 | 13 |
 | synchronized I/O data integrity completion | 同步 I/O 数据完整性完成 | O_DSYNC 的语义 | 4 |
 | synchronized I/O file integrity completion | 同步 I/O 文件完整性完成 | SUSv3 同步 I/O 完成的一种，要求传输全部更新的文件元数据 | 13 |
@@ -839,6 +940,7 @@ hide:
 | tag qualifier | 标签限定符 | ACL_USER 与 ACL_GROUP 条目中标识具体用户或组的 UID/GID | 17 |
 | tag type | 标签类型 | 条目适用的用户类别：ACL_USER_OBJ/ACL_USER/ACL_GROUP_OBJ/ACL_GROUP/ACL_MASK/ACL_OTHER | 17 |
 | tail packing | 尾部打包 | Reiserfs 把小文件尾部塞入元数据块以节省空间的特性 | 14 |
+| TCP endpoint | TCP 端点 | 内核为 TCP 连接一端维护的信息，含收发缓冲区与状态信息 | 58 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
 | temporal locality | 时间局部性 | 倾向于在不久后再次访问刚访问过的地址 | 6 |
 | temporarily drop privileges | 临时放弃特权 | 如用 seteuid(getuid()) 暂时降低权限，需要时再取回 | 38 |
@@ -888,6 +990,9 @@ hide:
 | transfer time | 传输时间 | 实际传输所需块的时间 | 14 |
 | transitional LFS API | 过渡性 LFS API | 以 64 为后缀的函数访问大文件的旧接口 | 5 |
 | translation look-aside buffer | 转换后备缓冲器 | TLB，缓存虚拟地址到物理地址的转换项 | 48 |
+| Transmission Control Protocol | 传输控制协议 | TCP，Internet 域流套接字通常所用协议 | 56 |
+| transparency | 透明性 | 各协议层对上层屏蔽下层操作与复杂性的性质 | 58 |
+| transport layer | 传输层 | 为主机上的应用提供端到端通信服务的协议层 | 58 |
 | trap | 陷阱 | 陷入内核的机器指令机制 | 3 |
 | trap handler | 陷阱处理程序 | 内核处理陷阱的例程 | 3 |
 | triple indirect pointer | 三重间接指针 | 三重间接寻址的最高层指针 | 14 |
@@ -899,12 +1004,14 @@ hide:
 | udev | udev | Linux 2.6 中动态维护 /dev 下设备项的程序 | 14 |
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
 | unbuffered | 不缓冲 | stdio 缓冲模式 _IONBF，stderr 的默认模式 | 13 |
+| unconnected datagram socket | 未连接数据报套接字 | 未调用 connect() 的数据报套接字，新建数据报套接字的默认状态 | 56 |
 | undo entry | 撤销条目 | 记录 SEM_UNDO 操作的条目 | 47 |
 | unified virtual memory | 统一虚拟内存 | 映射的页与缓冲区高速缓存共享同一批物理页 | 49 |
 | uninitialized data segment | 未初始化数据段 | 存放未显式初始化的全局与静态变量，程序启动前由系统清零 | 6 |
 | uninterruptible process sleep | 不可中断进程睡眠 | TASK_UNINTERRUPTIBLE 状态，如等待磁盘 I/O 完成，信号递送被推迟 | 22 |
 | universal I/O model | 通用 I/O 模型 | open/read/write/close 一组系统调用 | 4 |
 | UNIX | UNIX | 操作系统家族与商标名，保留原文 | 1 |
+| UNIX domain socket | UNIX 域套接字 | 同一主机上进程间通信的套接字域；本章统一译法 | 57 |
 | unnamed semaphore | 匿名信号量 | 无关联标识符、置于共享内存区供进程或线程共享的 POSIX 信号量 | 51 |
 | unprivileged process | 非特权进程 | 有效用户 ID 非零、须遵守内核权限检查的进程 | 9 |
 | unrepresentable limit value | 不可表示的限值 | rlim_t 无法容纳的资源限值，用 RLIM_SAVED_CUR、RLIM_SAVED_MAX 表示 | 36 |
@@ -912,6 +1019,7 @@ hide:
 | user account | 用户账户 | 口令文件中的一条用户记录 | 8 |
 | user authentication | 用户认证 | 依据用户名与口令验证身份 | 8 |
 | user CPU time | 用户态 CPU 时间 | 进程在用户态执行所耗时间 | 10 |
+| User Datagram Protocol | 用户数据报协议 | UDP，Internet 域数据报套接字所用协议 | 56 |
 | user EA | user 扩展属性 | 非特权进程可按文件权限读写的扩展属性 | 16 |
 | user ID | 用户 ID | UID，用户的数字标识 | 2 |
 | user list | 用户列表 | 组文件第四字段，逗号分隔的用户名 | 8 |
@@ -922,11 +1030,13 @@ hide:
 | username | 用户名 | 登录名的俗称，正文中与 login name 区分使用 | 8 |
 | utmp file | utmp 文件 | 记录当前已登录用户 | 40 |
 | utmpx structure | utmpx 结构 | utmp/wtmp 记录的结构体，定义于 <utmpx.h> | 40 |
+| value-result argument | 值-结果参数 | 调用前指定缓冲区大小、返回时写入实际字节数的参数，如 accept() 的 addrlen | 56 |
 | vanilla kernel | 原版内核 | 未经修改补丁的内核主线版本，区别于发行版内核 | 13 |
 | version node | 版本节点 | 版本脚本中由版本标签与花括号分组的符号列表 | 42 |
 | version script | 版本脚本 | 传给链接器、控制符号可见性与版本的文本指令文件 | 42 |
 | version tag | 版本标签 | 版本脚本中标识版本节点的名称，如 VER_1 | 42 |
 | vfork() | vfork() | 不复制地址空间的 fork 变体，保留原文 | 33 |
+| virtual circuit | 虚电路 | 面向连接网络中的连接概念；IP 不提供 | 58 |
 | virtual console | 虚拟控制台 | 同一物理终端上的多个逻辑控制台 | 37 |
 | virtual device | 虚拟设备 | 如 /dev/null，写入的数据被丢弃 | 37 |
 | virtual file switch | 虚拟文件开关 | virtual file system (VFS) 的别称 | 14 |
@@ -949,6 +1059,8 @@ hide:
 | watch list | 监控列表 | inotify 实例中全部监控项的集合 | 19 |
 | watchdog process | 看门狗进程 | 以高实时优先级运行、监视其他进程的进程 | 35 |
 | well-known address | 众所周知地址 | 服务器公开的固定标识（如 FIFO 路径名），客户端据此建立连接 | 44 |
+| well-known port | 众所周知端口 | 由 IANA 集中分配、范围 0～1023 的端口 | 58 |
+| wildcard address | 通配地址 | 如 IPv4 的 0.0.0.0，用于绑定多宿主主机上的全部 IP 地址 | 58 |
 | wrapper function | 包装函数 | C 库中封装系统调用的函数 | 3 |
 | write (exclusive) lock | 写（独占）锁 | 排他性的文件锁，与任何其他锁互斥 | 43 |
 | write end of pipe | 管道写端 | pipe() 返回的 fd[1]，写入数据的描述符 | 44 |

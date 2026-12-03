@@ -127,6 +127,9 @@ nav:
       - 第 53 章　POSIX 信号量: chapters/ch53.md
       - 第 54 章　POSIX 共享内存: chapters/ch54.md
       - 第 55 章　文件锁定: chapters/ch55.md
+      - 第 56 章　套接字：介绍: chapters/ch56.md
+      - 第 57 章　套接字：UNIX 域: chapters/ch57.md
+      - 第 58 章　套接字：TCP/IP 网络基础: chapters/ch58.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
