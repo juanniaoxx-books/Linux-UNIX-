@@ -33,6 +33,12 @@ HEADER_RE = re.compile(
     r"^(\d+\s+)?(Chapter\s+\d+\s+.+|PART\s+[A-Z]+\s+.*|Preface|[A-Z][A-Za-z ]{2,40})\s*$"
 )
 
+# 正文在此类标题处停止（保留标题之前的 Summary 等正文）
+STOP_RE = re.compile(
+    r"^(?:\d+\.\d+\s+Exercises?|Exercises?|Further information|Further reading|Review terms)\s*$",
+    re.I,
+)
+
 
 def load_reader(pdf: Path):
     sys.path.insert(0, os.environ.get("PDF_LIBS", "/tmp/pdflibs"))
@@ -76,16 +82,9 @@ def chapter_map(reader):
         elif current is not None and cur_depth is not None and e["depth"] == cur_depth + 1:
             current["sections"].append({"title": title, "page": e["page"]})
     for i, c in enumerate(chapters):
-        nxt = chapters[i + 1]["start"] if i + 1 < len(chapters) else len(reader.pages)
-        body_end = nxt
-        for s in c["sections"]:
-            # 兼容 "3.8 Exercise(s)" / "Exercises" / "Further Reading" 等
-            if re.match(r"^(\d+\.\d+\s+)?Exercises?\b", s["title"]) or s["title"] in (
-                "Exercises", "Further Reading", "Bibliographical Notes", "Further reading",
-            ):
-                body_end = s["page"]
-                break
-        c["end"] = body_end
+        # 先抽到下一章开始；正文中的 Exercises / Further information 由 extract() 内截断。
+        # 这样 Summary 与 Exercises 同页时不会丢掉 Summary。
+        c["end"] = chapters[i + 1]["start"] if i + 1 < len(chapters) else len(reader.pages)
     return chapters
 
 
@@ -141,6 +140,7 @@ def extract(pdf: Path, chapter_no: int, out_dir: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
     chunks = []
     figures = []
+    stopped = False
     for page_no in range(ch["start"], ch["end"]):
         raw = reader.pages[page_no].extract_text() or ""
         cleaned = clean_page(raw, page_no + 1)
@@ -152,9 +152,19 @@ def extract(pdf: Path, chapter_no: int, out_dir: Path):
             while lines and (not lines[0].strip() or norm(lines[0]) == want):
                 lines.pop(0)
             cleaned = "\n".join(lines)
+        # Summary 可能与 Exercises / Further information 同页：截到该标题之前
+        lines = cleaned.splitlines()
+        for idx, line in enumerate(lines):
+            if STOP_RE.match(line.strip()):
+                lines = lines[:idx]
+                stopped = True
+                break
+        cleaned = "\n".join(lines).strip()
         chunks.append("\n<!-- p%d -->\n\n%s\n" % (page_no + 1, cleaned))
         for m in re.finditer(r"^Figure\s+%d-(\d+)\s*[:.]\s*(.+?)$" % chapter_no, cleaned, re.M):
             figures.append({"no": "%d.%s" % (chapter_no, m.group(1)), "caption": m.group(2).strip(), "page": page_no + 1})
+        if stopped:
+            break
 
     body = (
         "# %s (Chapter %d)\n\n"
@@ -166,7 +176,7 @@ def extract(pdf: Path, chapter_no: int, out_dir: Path):
         json.dumps(figures, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     print("章节：%s  p%d-p%d" % (ch["title"], ch["start"] + 1, ch["end"]))
-    print("正文：%s（%d 页，%d 字符）" % (out_dir / ("ch%02d.en.txt" % chapter_no), ch["end"] - ch["start"], len(body)))
+    print("正文：%s（%d 页，%d 字符）" % (out_dir / ("ch%02d.en.txt" % chapter_no), len(chunks), len(body)))
     print("图题：%d 条" % len(figures))
     for f in figures:
         print("   图 %-5s p%-4s %s" % (f["no"], f["page"], f["caption"][:60]))

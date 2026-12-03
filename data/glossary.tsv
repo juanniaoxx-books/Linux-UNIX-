@@ -149,3 +149,24 @@ large file support	大文件支持	32 位系统上访问大文件的机制	4
 synchronized I/O data integrity completion	同步 I/O 数据完整性完成	O_DSYNC 的语义	4
 nonblocking mode	非阻塞模式	O_NONBLOCK，I/O 不阻塞	4
 directory permissions	目录权限	影响能否访问或创建目录中的文件	4
+race condition	竞争条件	结果异常地取决于进程获得 CPU 的相对顺序	5
+race hazard	竞争风险	竞争条件的别称	5
+open file description	打开的文件描述	内核中记录打开文件全部信息的结构	5
+file descriptor flag	文件描述符标志	每个描述符私有，如 close-on-exec	5
+file descriptor table	文件描述符表	每个进程一张	5
+open file table	打开文件表	系统级的打开的文件描述表	5
+open file handle	打开文件句柄	打开文件表表项的别称	5
+i-node	i-node	索引节点，保留原文	5
+i-node table	i-node 表	记录文件系统内所有文件的 i-node	5
+scatter-gather I/O	分散-聚集 I/O	一次系统调用在多个缓冲区间传输数据	5
+scatter input	分散输入	readv() 把读到的数据分散到多个缓冲区	5
+gather output	聚集输出	writev() 把多个缓冲区的数据聚集写出	5
+nonblocking I/O	非阻塞 I/O	由 O_NONBLOCK 标志启用	5
+large file	大文件	超出 32 位可表示范围的文件	5
+Large File Summit	大文件峰会	LFS，扩展 SUSv2 以支持大文件	5
+LFS	LFS	Large File Summit 的缩写	5
+transitional LFS API	过渡性 LFS API	以 64 为后缀的函数访问大文件的旧接口	5
+mandatory file locking	强制文件锁定	由内核强制执行的文件锁	5
+temporary file	临时文件	程序运行期间使用、结束后删除的文件	5
+partial write	部分写	write() 未能写完请求的全部字节	5
+synchronized write	同步写	O_SYNC，数据落盘后 write() 才返回	5

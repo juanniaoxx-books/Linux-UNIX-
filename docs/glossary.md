@@ -54,6 +54,8 @@ hide:
 | file access mode | 文件访问模式 | O_RDONLY/O_WRONLY/O_RDWR | 4 |
 | file creation flags | 文件创建标志 | 影响 open() 行为、不可读取或修改 | 4 |
 | file descriptor | 文件描述符 | 引用打开文件的（通常较小的）非负整数 | 2 |
+| file descriptor flag | 文件描述符标志 | 每个描述符私有，如 close-on-exec | 5 |
+| file descriptor table | 文件描述符表 | 每个进程一张 | 5 |
 | file hole | 文件空洞 | 文件末尾之外写入数据时留下的未分配区域 | 4 |
 | file mapping | 文件映射 | 把文件某区域映射到进程虚拟内存 | 2 |
 | file offset | 文件偏移量 | 下一次 read/write 的起始位置 | 4 |
@@ -61,6 +63,7 @@ hide:
 | FIPS | 联邦信息处理标准 | Federal Information Processing Standard | 1 |
 | foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
 | free software | 自由软件 | 与「免费」不同，强调使用/修改/再分发自由 | 1 |
+| gather output | 聚集输出 | writev() 把多个缓冲区的数据聚集写出 | 5 |
 | GNU C Library | GNU C 库 | glibc，Linux 上最常用的 C 库实现 | 3 |
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
 | GPL | GNU 通用公共许可证 | GNU General Public License | 1 |
@@ -68,6 +71,8 @@ hide:
 | hard limit | 硬限制 | 软限制最多可调整到的上限 | 2 |
 | hard link | 硬链接 | 目录中「文件名 + 指针」形式的链接 | 2 |
 | header file | 头文件 | 声明函数原型与常量的文件 | 3 |
+| i-node | i-node | 索引节点，保留原文 | 5 |
+| i-node table | i-node 表 | 记录文件系统内所有文件的 i-node | 5 |
 | implementation standard | 实现标准 | 由具体 UNIX 实现（BSD/SVR4）事实形成的标准 | 1 |
 | independent software vendor | 独立软件供应商 | ISV，独立开发和销售软件的公司 | 1 |
 | init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
@@ -77,7 +82,10 @@ hide:
 | journaling file system | 日志文件系统 | 记录变更日志的文件系统 | 1 |
 | kernel | 内核 | 操作系统的核心 | 1 |
 | kernel mode | 内核态 | CPU 可访问用户空间与内核空间的运行模式 | 2 |
+| large file | 大文件 | 超出 32 位可表示范围的文件 | 5 |
+| Large File Summit | 大文件峰会 | LFS，扩展 SUSv2 以支持大文件 | 5 |
 | large file support | 大文件支持 | 32 位系统上访问大文件的机制 | 4 |
+| LFS | LFS | Large File Summit 的缩写 | 5 |
 | library function | 库函数 | 标准 C 库中的函数 | 3 |
 | link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
@@ -86,14 +94,20 @@ hide:
 | lvalue | 左值 | 指代一块存储区域的表达式 | 3 |
 | macro | 宏 | C 预处理器的文本替换机制 | 3 |
 | mainline kernel | 主线内核 | Torvalds 维护的官方 Linux 内核 | 1 |
+| mandatory file locking | 强制文件锁定 | 由内核强制执行的文件锁 | 5 |
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
 | mutex | 互斥量 | 线程间同步原语 | 2 |
 | nonblocking | 非阻塞 | 不因等待而挂起的调用方式 | 3 |
+| nonblocking I/O | 非阻塞 I/O | 由 O_NONBLOCK 标志启用 | 5 |
 | nonblocking mode | 非阻塞模式 | O_NONBLOCK，I/O 不阻塞 | 4 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
+| open file description | 打开的文件描述 | 内核中记录打开文件全部信息的结构 | 5 |
+| open file handle | 打开文件句柄 | 打开文件表表项的别称 | 5 |
 | open file status flags | 打开文件状态标志 | 可用 fcntl() F_GETFL/F_SETFL 读写 | 4 |
+| open file table | 打开文件表 | 系统级的打开的文件描述表 | 5 |
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
 | parent process ID | 父进程 ID | PPID，创建该进程的进程标识 | 2 |
+| partial write | 部分写 | write() 未能写完请求的全部字节 | 5 |
 | pathname | 路径名 | 由斜杠分隔的文件名序列 | 2 |
 | PDP-7 | PDP-7 | DEC 小型机，第一个 UNIX 的运行平台 | 1 |
 | pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
@@ -107,6 +121,8 @@ hide:
 | process group leader | 进程组组长 | 进程组中其 PID 成为进程组 ID 的进程 | 2 |
 | process ID | 进程 ID | PID，进程的唯一整数标识 | 2 |
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
+| race condition | 竞争条件 | 结果异常地取决于进程获得 CPU 的相对顺序 | 5 |
+| race hazard | 竞争风险 | 竞争条件的别称 | 5 |
 | read-write offset | 读写偏移量 | 文件偏移量的别称 | 4 |
 | real time | 实时（日历/经过时间） | 指日历时间或经过时间 | 2 |
 | real user ID | 实际用户 ID | 标识进程所属用户的用户 ID | 2 |
@@ -114,6 +130,8 @@ hide:
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
+| scatter input | 分散输入 | readv() 把读到的数据分散到多个缓冲区 | 5 |
+| scatter-gather I/O | 分散-聚集 I/O | 一次系统调用在多个缓冲区间传输数据 | 5 |
 | segment | 段 | 进程的逻辑分区：文本、数据、堆、栈 | 2 |
 | semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
 | session | 会话 | 一组进程组的集合 | 2 |
@@ -143,14 +161,17 @@ hide:
 | swap area | 交换区 | 用于补充 RAM 的预留磁盘空间 | 2 |
 | symbolic link | 符号链接 | 含有另一文件名的特殊标记文件 | 2 |
 | synchronized I/O data integrity completion | 同步 I/O 数据完整性完成 | O_DSYNC 的语义 | 4 |
+| synchronized write | 同步写 | O_SYNC，数据落盘后 write() 才返回 | 5 |
 | system call | 系统调用 | 进程请求内核服务的受控入口 | 3 |
 | system call service routine | 系统调用服务例程 | 内核中实现某系统调用的函数，如 sys_execve() | 3 |
 | system data type | 系统数据类型 | SUSv3 规定的标准 typedef 类型 | 3 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
+| temporary file | 临时文件 | 程序运行期间使用、结束后删除的文件 | 5 |
 | termination status | 终止状态 | 进程终止时留给父进程检查的小非负整数 | 2 |
 | The Open Group | The Open Group | UNIX 商标持有者 | 1 |
 | thread | 线程 | 共享同一虚拟内存与数据的执行流 | 2 |
+| transitional LFS API | 过渡性 LFS API | 以 64 为后缀的函数访问大文件的旧接口 | 5 |
 | trap | 陷阱 | 陷入内核的机器指令机制 | 3 |
 | trap handler | 陷阱处理程序 | 内核处理陷阱的例程 | 3 |
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
