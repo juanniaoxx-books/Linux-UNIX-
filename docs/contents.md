@@ -342,4 +342,35 @@
 <a href="../chapters/ch31/#314-线程局部存储">31.4 线程局部存储</a>
 <a href="../chapters/ch31/#315-总结">31.5 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch32/"><span class="toc-ch-no">第 32 章</span><span class="toc-ch-title">线程：线程取消</span><span class="toc-ch-en">Threads: Thread Cancellation</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch32/#321-取消线程">32.1 取消线程</a>
+<a href="../chapters/ch32/#322-取消状态与类型">32.2 取消状态与类型</a>
+<a href="../chapters/ch32/#323-取消点">32.3 取消点</a>
+<a href="../chapters/ch32/#324-测试线程取消">32.4 测试线程取消</a>
+<a href="../chapters/ch32/#325-清理处理函数">32.5 清理处理函数</a>
+<a href="../chapters/ch32/#326-异步可取消性">32.6 异步可取消性</a>
+<a href="../chapters/ch32/#327-总结">32.7 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch33/"><span class="toc-ch-no">第 33 章</span><span class="toc-ch-title">线程：进阶</span><span class="toc-ch-en">Threads: Further Details</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch33/#331-线程栈">33.1 线程栈</a>
+<a href="../chapters/ch33/#332-线程与信号">33.2 线程与信号</a>
+<a href="../chapters/ch33/#333-线程与进程控制">33.3 线程与进程控制</a>
+<a href="../chapters/ch33/#334-线程实现模型">33.4 线程实现模型</a>
+<a href="../chapters/ch33/#335-linux-的-posix-线程实现">33.5 Linux 的 POSIX 线程实现</a>
+<a href="../chapters/ch33/#336-pthreads-api-的高级特性">33.6 Pthreads API 的高级特性</a>
+<a href="../chapters/ch33/#337-小结">33.7 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch34/"><span class="toc-ch-no">第 34 章</span><span class="toc-ch-title">进程组、会话与作业控制</span><span class="toc-ch-en">Process Groups, Sessions, and Job Control</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch34/#341-概述">34.1 概述</a>
+<a href="../chapters/ch34/#342-进程组">34.2 进程组</a>
+<a href="../chapters/ch34/#343-会话">34.3 会话</a>
+<a href="../chapters/ch34/#344-控制终端与控制进程">34.4 控制终端与控制进程</a>
+<a href="../chapters/ch34/#345-前台与后台进程组">34.5 前台与后台进程组</a>
+<a href="../chapters/ch34/#346-sighup-信号">34.6 SIGHUP 信号</a>
+<a href="../chapters/ch34/#347-作业控制">34.7 作业控制</a>
+<a href="../chapters/ch34/#348-总结">34.8 总结</a>
+</div>
 </div>

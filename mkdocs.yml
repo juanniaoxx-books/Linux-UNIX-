@@ -103,6 +103,9 @@ nav:
       - 第 29 章　线程：介绍: chapters/ch29.md
       - 第 30 章　线程：线程同步: chapters/ch30.md
       - 第 31 章　线程：线程安全与线程私有存储: chapters/ch31.md
+      - 第 32 章　线程：线程取消: chapters/ch32.md
+      - 第 33 章　线程：进阶: chapters/ch33.md
+      - 第 34 章　进程组、会话与作业控制: chapters/ch34.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

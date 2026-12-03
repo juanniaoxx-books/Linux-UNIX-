@@ -610,3 +610,59 @@ per-thread storage	线程私有存储	每个线程各自独立的一份存储	31
 destructor	析构函数	线程终止时由 Pthreads API 自动调用、用于释放其 TSD 块的函数	31
 in use flag	in use 标志	pthread_keys 数组元素中表示该键是否已被分配的字段	31
 once_control	once_control	保留原文；pthread_once_t 类型的一次性控制变量	31
+cancellation request	取消请求	要求目标线程终止的请求，由 pthread_cancel() 发送	32
+cancelability state	可取消状态	PTHREAD_CANCEL_ENABLE/DISABLE，决定线程是否响应取消请求	32
+cancelability type	可取消类型	PTHREAD_CANCEL_DEFERRED/ASYNCHRONOUS，决定响应取消的时机	32
+cancellation point	取消点	延迟取消生效所必须到达的一组函数调用	32
+cleanup handler	清理处理函数	线程被取消或经 pthread_exit() 终止时自动执行的函数	32
+asynchronous cancelability	异步可取消性	线程可在任意机器指令处被取消的可取消类型	32
+deferred cancelability	延迟可取消性	取消请求保留到到达取消点才生效的可取消类型	32
+zombie thread	僵尸线程	未分离且未被连接的已终止线程	32
+pending cancellation	未决取消	已发出但尚未生效的取消请求	32
+PTHREAD_CANCELED	PTHREAD_CANCELED	保留原文；被取消线程经 pthread_join() 返回的特殊线程返回值	32
+thread stack	线程栈	每线程私有、创建时固定大小的栈	33
+per-thread stack size	每线程栈大小	默认 2 MB（Linux/x86-32）	33
+fork handler	fork 处理函数	pthread_atfork() 注册的 prepare/parent/child 三阶段函数	33
+pthread_atfork()	pthread_atfork()	注册 fork 处理函数的调用，保留原文	33
+thread-directed signal	线程定向信号	指向特定线程的信号	33
+process-directed signal	进程定向信号	指向整个进程的信号	33
+signal action	信号动作	信号的默认动作（终止、停止、忽略等），进程范围	33
+thread signal mask	线程信号掩码	由 pthread_sigmask() 操纵，每线程独立	33
+kernel scheduling entity	内核调度实体	KSE，内核对之分配 CPU 与其他资源的单位	33
+user-level thread	用户级线程	M:1 模型中由用户空间库调度的线程	33
+kernel-level thread	内核级线程	1:1 模型中每个线程映射一个 KSE 的线程	33
+many-to-one	多对一	M:1 线程实现模型，亦称用户级线程	33
+one-to-one	一对一	1:1 线程实现模型，亦称内核级线程	33
+many-to-many	多对多	M:N 线程实现模型，亦称两级模型	33
+two-level model	两级模型	M:N 线程实现模型的别称	33
+LinuxThreads	LinuxThreads	最初的 Linux 线程实现，Xavier Leroy 开发，已过时	33
+NPTL	本地 POSIX 线程库	Native POSIX Threads Library，现代 Linux 线程实现	33
+NGPT	下一代 POSIX 线程	Next Generation POSIX Threads，IBM 的 M:N 实现，已停止开发	33
+manager thread	管理线程	LinuxThreads 中负责线程创建与终止的额外线程	33
+process-shared mutex	进程共享互斥量	置于进程间共享内存、可供多个进程使用的互斥量	33
+barrier	屏障	使一组线程相互等待、全部到达后才继续的同步原语	33
+read-write lock	读写锁	区分读锁与写锁的同步原语	33
+spin lock	自旋锁	以忙等待方式反复尝试获取的锁	33
+LD_ASSUME_KERNEL	LD_ASSUME_KERNEL	动态链接器环境变量，用于指定假定的内核版本	33
+vfork()	vfork()	不复制地址空间的 fork 变体，保留原文	33
+job	作业	命令或管道，作业控制中的调度单位，常与进程组同义	34
+process group ID (PGID)	进程组 ID	类型为 pid_t，等于进程组组长的进程 ID	34
+session ID (SID)	会话 ID	类型为 pid_t，等于会话首进程的进程 ID	34
+job-control shell	作业控制 shell	支持前后台作业切换的交互式 shell	34
+job-control signal	作业控制信号	SIGTSTP、SIGSTOP、SIGCONT、SIGTTIN、SIGTTOU 等	34
+job number	作业号	shell 为后台作业分配的编号，写作 %num	34
+current job	当前作业	最近在前台停止、否则最近在后台启动的作业，记作 %% 或 %+	34
+foreground job	前台作业	在前台进程组中运行、可读写控制终端的作业	34
+background job	后台作业	在后台进程组中运行、不能读控制终端的作业	34
+terminal driver	终端驱动	内核中处理终端 I/O、信号生成与前后台记录的软件层	34
+terminal window	终端窗口	窗口系统中的终端仿真窗口，其控制终端为伪终端	34
+terminal emulator	终端仿真器	在图形环境中模拟终端的程序，如 xterm	34
+screen-handling program	屏幕处理程序	自行控制终端布局与输入模式的程序，如 vi、less	34
+terminal disconnect	终端断开	调制解调器或终端线路失去信号，或终端窗口被关闭	34
+hangup	挂断	终端连接中断的事件，通常伴随 SIGHUP	34
+terminal output stop (TOSTOP)	终端输出停止	终端标志，置位时后台作业写终端会收到 SIGTTOU	34
+pipeline	管道	用 | 连接的一组命令，shell 将其放入同一进程组	34
+non-job-control shell	非作业控制 shell	不支持作业控制的 shell，如传统 Bourne shell	34
+bit-mapped monitor	位图显示器	以像素而非字符单元显示图形的显示器	34
+dumb terminal	哑终端	只能显示 ASCII 字符的物理终端设备	34
+process group lifetime	进程组生存期	从组长创建进程组到最后一个成员离开的期间	34
