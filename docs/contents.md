@@ -215,4 +215,50 @@
 <a href="../chapters/ch19/#196-较旧的文件事件监控系统dnotify">19.6 较旧的文件事件监控系统：dnotify</a>
 <a href="../chapters/ch19/#197-小结">19.7 小结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch20/"><span class="toc-ch-no">第 20 章</span><span class="toc-ch-title">信号：基本概念</span><span class="toc-ch-en">Signals: Fundamental Concepts</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch20/#201-概念与概述">20.1 概念与概述</a>
+<a href="../chapters/ch20/#202-信号类型与默认动作">20.2 信号类型与默认动作</a>
+<a href="../chapters/ch20/#203-改变信号处置signal">20.3 改变信号处置：signal()</a>
+<a href="../chapters/ch20/#204-信号处理函数入门">20.4 信号处理函数入门</a>
+<a href="../chapters/ch20/#205-发送信号kill">20.5 发送信号：kill()</a>
+<a href="../chapters/ch20/#206-检查进程是否存在">20.6 检查进程是否存在</a>
+<a href="../chapters/ch20/#207-发送信号的其他方式raise-与-killpg">20.7 发送信号的其他方式：raise() 与 killpg()</a>
+<a href="../chapters/ch20/#208-显示信号描述">20.8 显示信号描述</a>
+<a href="../chapters/ch20/#209-信号集">20.9 信号集</a>
+<a href="../chapters/ch20/#2010-信号掩码阻塞信号递送">20.10 信号掩码（阻塞信号递送）</a>
+<a href="../chapters/ch20/#2011-待决信号">20.11 待决信号</a>
+<a href="../chapters/ch20/#2012-信号不入队">20.12 信号不入队</a>
+<a href="../chapters/ch20/#2013-改变信号处置sigaction">20.13 改变信号处置：sigaction()</a>
+<a href="../chapters/ch20/#2014-等待信号pause">20.14 等待信号：pause()</a>
+<a href="../chapters/ch20/#2015-小结">20.15 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch21/"><span class="toc-ch-no">第 21 章</span><span class="toc-ch-title">信号：信号处理函数</span><span class="toc-ch-en">Signals: Signal Handlers</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch21/#211-设计信号处理函数">21.1 设计信号处理函数</a>
+<a href="../chapters/ch21/#212-终止信号处理函数的其他方式">21.2 终止信号处理函数的其他方式</a>
+<a href="../chapters/ch21/#213-在备用栈上处理信号sigaltstack">21.3 在备用栈上处理信号：sigaltstack()</a>
+<a href="../chapters/ch21/#214-sa_siginfo-标志">21.4 SA_SIGINFO 标志</a>
+<a href="../chapters/ch21/#215-系统调用的中断与重启">21.5 系统调用的中断与重启</a>
+<a href="../chapters/ch21/#216-总结">21.6 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch22/"><span class="toc-ch-no">第 22 章</span><span class="toc-ch-title">信号：高级特性</span><span class="toc-ch-en">Signals: Advanced Features</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch22/#221-核心转储文件">22.1 核心转储文件</a>
+<a href="../chapters/ch22/#222-递送处置与处理的特殊情况">22.2 递送、处置与处理的特殊情况</a>
+<a href="../chapters/ch22/#223-可中断与不可中断的进程睡眠状态">22.3 可中断与不可中断的进程睡眠状态</a>
+<a href="../chapters/ch22/#224-硬件生成的信号">22.4 硬件生成的信号</a>
+<a href="../chapters/ch22/#225-信号的同步生成与异步生成">22.5 信号的同步生成与异步生成</a>
+<a href="../chapters/ch22/#226-信号递送的时机与顺序">22.6 信号递送的时机与顺序</a>
+<a href="../chapters/ch22/#227-signal-的实现与可移植性">22.7 signal() 的实现与可移植性</a>
+<a href="../chapters/ch22/#228-实时信号">22.8 实时信号</a>
+<a href="../chapters/ch22/#2281-发送实时信号">22.8.1 发送实时信号</a>
+<a href="../chapters/ch22/#2282-处理实时信号">22.8.2 处理实时信号</a>
+<a href="../chapters/ch22/#229-用掩码等待信号sigsuspend">22.9 用掩码等待信号：sigsuspend()</a>
+<a href="../chapters/ch22/#2210-同步等待信号">22.10 同步等待信号</a>
+<a href="../chapters/ch22/#2211-经由文件描述符取得信号">22.11 经由文件描述符取得信号</a>
+<a href="../chapters/ch22/#2212-用信号进行进程间通信">22.12 用信号进行进程间通信</a>
+<a href="../chapters/ch22/#2213-早期的信号-apisystem-v-与-bsd">22.13 早期的信号 API（System V 与 BSD）</a>
+<a href="../chapters/ch22/#2214-小结">22.14 小结</a>
+</div>
 </div>

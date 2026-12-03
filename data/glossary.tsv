@@ -442,3 +442,59 @@ cookie	cookie	关联重命名相关事件的 32 位标识值	19
 padding null byte	填充空字节	为使后续 inotify_event 对齐而填充的空字节	19
 directory subtree	目录子树	目录及其所有下级目录构成的整体	19
 queue limit	队列限制	内核对 inotify 事件队列等资源设置的限制	19
+signal disposition	信号处置	进程收到信号时所采取的动作，可为默认、忽略或执行处理函数	20
+software interrupt	软件中断	信号常被描述为软件中断，类比硬件中断打断程序正常执行流	20
+standard signal	标准信号	传统信号，Linux 上编号 1～31；与实时信号相对	20
+signal generation	信号生成	某事件导致信号产生的过程	20
+signal delivery	信号递送	把已生成的信号交给目标进程的过程	20
+abnormal process termination	异常进程终止	由信号导致的进程终止，区别于调用 exit() 的正常终止	20
+install a signal handler	安装信号处理函数	即建立（establish）信号处理函数，通知内核在信号递送时调用之	20
+null signal	空信号	信号编号 0，不发送信号，仅用于检查进程存在性或权限	20
+broadcast signal	广播信号	以 kill(-1) 向有权限发送的所有进程发送的信号	20
+controlling process	控制进程	终端断开时接收 SIGHUP 的进程	20
+signal set	信号集	用 sigset_t 表示的多个信号的集合	20
+async-signal-safe	异步信号安全的	可在信号处理函数中安全调用的函数所具备的性质	20
+real-time timer	实时定时器	按墙上时钟时间计时的定时器，由 alarm()/setitimer() 设置；区别于 realtime signal	20
+profiling timer	剖析定时器	统计进程所用 CPU 时间的定时器，含用户态与内核态	20
+virtual timer	虚拟定时器	只统计进程用户态 CPU 时间的定时器	20
+out-of-band data	带外数据	亦称紧急数据，socket 上需优先处理的数据	20
+signal is pending	信号待决	信号已生成但尚未递送的状态	20
+signal number	信号编号	标识信号的整数，从 1 开始顺序编号	20
+sure kill signal	必杀信号	SIGKILL 的别称，不可阻塞、忽略或捕获	20
+sure stop signal	必停信号	SIGSTOP 的别称，不可阻塞、忽略或捕获	20
+terminal special character	终端特殊字符	可产生信号的终端字符，如中断字符、挂起字符、退出字符	20
+hardware exception	硬件异常	硬件检测到错误并通知内核，内核据此向相关进程发送信号	20
+async-signal-safe function	异步信号安全函数	实现保证可从信号处理函数中安全调用的函数	21
+nonreentrant function	非可重入函数	使用静态分配状态、不可被信号处理器重入的函数	21
+alternate signal stack	备用信号栈	调用信号处理函数时替代标准进程栈使用的内存区域	21
+signal stack	信号栈	备用信号栈的简称	21
+guard variable	保护变量	用于确保初始化先于信号处理函数的同步标志变量	21
+siginfo_t	siginfo_t	携带信号附加信息的结构，保留原文	21
+user-context information	用户上下文信息	ucontext_t 结构描述的、信号处理器调用前的进程状态	21
+overrun count	溢出计数	实时信号在被阻塞期间重复生成的次数，存于 si_overrun	21
+SA_SIGINFO	SA_SIGINFO	sigaction 标志，启用三参数信号处理函数，保留原文	21
+SA_RESTART	SA_RESTART	sigaction 标志，自动重启被打断的系统调用，保留原文	21
+SA_ONSTACK	SA_ONSTACK	sigaction 标志，在备用栈上创建处理器栈帧，保留原文	21
+SA_NODEFER	SA_NODEFER	sigaction 标志，执行处理器期间不阻塞该信号，保留原文	21
+sig_atomic_t	sig_atomic_t	保证原子访问的数据类型，保留原文	21
+siginfo_t structure	siginfo_t 结构	保留原文	21
+siginterrupt()	siginterrupt()	修改信号 SA_RESTART 设置的函数，保留原文	21
+sigaltstack()	sigaltstack()	建立/查询备用信号栈的系统调用，保留原文	21
+slow device	慢速设备	可能无限阻塞的 I/O 设备（如终端、管道）	21
+core dump file	核心转储文件	进程终止时生成的内存映像文件；总表已有 core dump（核心转储），本章侧重文件实体	22
+core pattern	核心转储文件名模板	/proc/sys/kernel/core_pattern 中控制核心转储文件命名与位置的模板	22
+format specifier	格式说明符	core_pattern 中以 % 开头、运行时被替换为具体值的片段	22
+default disposition	默认处置	未设置处理函数时内核对信号执行的预设动作	22
+terminal-generated signal	终端生成信号	由终端产生的信号，如 SIGHUP、SIGINT、SIGQUIT 等；exec 时若其处置为 SIG_IGN 通常不应更改	22
+interruptible process sleep	可中断进程睡眠	TASK_INTERRUPTIBLE 状态，进程等待事件时可被信号唤醒	22
+uninterruptible process sleep	不可中断进程睡眠	TASK_UNINTERRUPTIBLE 状态，如等待磁盘 I/O 完成，信号递送被推迟	22
+hardware-generated signal	硬件生成信号	由硬件异常（如除以零、非法内存访问）同步产生的信号	22
+synchronous signal generation	同步信号生成	进程执行指令直接产生信号，递送时机精确可预测	22
+asynchronous signal generation	异步信号生成	由内核或其他进程发送信号，接收方无法精确预知递送时刻	22
+realtime signal queue	实时信号队列	内核中为实时信号维护、可容纳同一信号多个实例的队列	22
+queued signal	排队信号	已生成并存入队列、等待多次递送的实时信号实例	22
+signal queue limit	信号队列限制	可排队实时信号数量的上限，达到上限时 sigqueue() 失败并置 errno 为 EAGAIN	22
+restart of interrupted system call	被中断系统调用的重启	信号处理函数返回后内核自动重启慢系统调用的机制，由 SA_RESTART 控制	22
+self-pipe trick	自管道技巧	用管道把信号到达转换为文件描述符可读事件的技术（第 63 章）	22
+synchronously wait for a signal	同步等待信号	进程主动阻塞并等待信号到达，而非异步另行处理，如 sigwaitinfo()、signalfd()	22
+signal mask and wait	掩码后等待	原子地设置信号掩码并挂起等待信号的模式，由 sigsuspend() 提供	22

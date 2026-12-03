@@ -13,6 +13,7 @@ hide:
 | English | 中文 | 说明 | 章 |
 |---|---|---|---|
 | /proc file system | /proc 文件系统 | 以文件形式暴露内核数据结构的虚拟文件系统 | 2 |
+| abnormal process termination | 异常进程终止 | 由信号导致的进程终止，区别于调用 exit() 的正常终止 | 20 |
 | access ACL | 访问 ACL | 决定进程访问文件时的权限 | 17 |
 | access control list (ACL) | 访问控制列表 | 逐用户或逐组指定文件权限的扩展权限机制，Linux 2.6 起支持 | 17 |
 | ACL entry | ACL 条目 | 由标签类型、可选标签限定符与权限集组成 | 17 |
@@ -20,11 +21,15 @@ hide:
 | alignment | 对齐 | 内存起始地址为某个指定倍数的性质 | 7 |
 | all-or-nothing | 要么全改要么不改 | setresuid() 等调用对多个 ID 的修改具备的原子语义 | 9 |
 | allocated block | 已分配块 | 已由 malloc() 等返回给调用者、正在使用的内存块 | 7 |
+| alternate signal stack | 备用信号栈 | 调用信号处理函数时替代标准进程栈使用的内存区域 | 21 |
 | anonymous mapping | 匿名映射 | 无对应文件、页面初始化为 0 的映射 | 2 |
 | ANSI C | ANSI C | 1989 年 ANSI 的 C 语言标准（C89） | 1 |
 | append-only file | 只追加文件 | 设置 FS_APPEND_FL 后仅能以 O_APPEND 方式写入的文件 | 15 |
 | application binary interface | 应用二进制接口 | ABI，规定二进制程序运行时如何与内核或库交换信息的规则集 | 6 |
 | application programming interface | 应用编程接口 | API，如 SUSv3 一类只保证源码级可移植性的标准化接口 | 6 |
+| async-signal-safe | 异步信号安全的 | 可在信号处理函数中安全调用的函数所具备的性质 | 20 |
+| async-signal-safe function | 异步信号安全函数 | 实现保证可从信号处理函数中安全调用的函数 | 21 |
+| asynchronous signal generation | 异步信号生成 | 由内核或其他进程发送信号，接收方无法精确预知递送时刻 | 22 |
 | atomic | 原子的 | 不可被中断、要么全做要么不做 | 4 |
 | atomicity | 原子性 | 操作的原子性质 | 4 |
 | Austin CSRG | Austin CSRG | 负责合并 POSIX 与 SUS 的工作组 | 1 |
@@ -40,6 +45,7 @@ hide:
 | block group | 块组 | ext2 把文件系统划分为的等大小分组 | 14 |
 | block size | 块大小 | 设备物理块或文件系统逻辑块的分配/传输单位（常见 512、1024、4096 字节） | 13 |
 | boot block | 引导块 | 文件系统中的第一个块，存放引导信息 | 14 |
+| broadcast signal | 广播信号 | 以 kill(-1) 向有权限发送的所有进程发送的信号 | 20 |
 | broken-down time | 分解时间 | 把日历时间拆成年、月、日、时、分、秒等字段的 struct tm | 10 |
 | BSD | BSD | Berkeley Software Distribution | 1 |
 | bss segment | bss 段 | 未初始化数据段的别称，源自旧汇编助记符 block started by symbol | 6 |
@@ -68,11 +74,14 @@ hide:
 | conditional-compilation facility | 条件编译设施 | 按条件选择编译代码的机制 | 1 |
 | conformance test | 一致性测试 | 判定实现是否符合规范的测试 | 1 |
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
+| controlling process | 控制进程 | 终端断开时接收 SIGHUP 的进程 | 20 |
 | controlling terminal | 控制终端 | 与会话关联、至多一个会话可占用的终端 | 2 |
 | conversion specification | 转换说明 | printf/strftime 等格式串中以 % 开头的片段 | 10 |
 | cookie | cookie | 关联重命名相关事件的 32 位标识值 | 19 |
 | Coordinated Universal Time | 协调世界时 | UTC，旧称格林尼治标准时间 | 10 |
 | core dump | 核心转储 | 进程异常终止时生成的内存转储文件 | 3 |
+| core dump file | 核心转储文件 | 进程终止时生成的内存映像文件；总表已有 core dump（核心转储），本章侧重文件实体 | 22 |
+| core pattern | 核心转储文件名模板 | /proc/sys/kernel/core_pattern 中控制核心转储文件命名与位置的模板 | 22 |
 | credentials | 凭证 | 进程用户 ID 与组 ID 的简称，同 process credentials | 9 |
 | current working directory | 当前工作目录 | 解释相对路径名的基准目录 | 2 |
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
@@ -81,6 +90,7 @@ hide:
 | daylight saving time | 夏令时 | DST，夏季把时钟拨快的制度 | 10 |
 | default access control list | 默认访问控制列表 | 父目录上的可选 ACL，影响新文件权限 | 4 |
 | default ACL | 默认 ACL | 目录上的 ACL，决定其中新建文件与子目录的 ACL（总表已有「默认访问控制列表」译法） | 17 |
+| default disposition | 默认处置 | 未设置处理函数时内核对信号执行的预设动作 | 22 |
 | dereference | 解引用 | 对符号链接名追溯其指向的文件 | 15 |
 | DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
 | device driver | 设备驱动程序 | 内核中处理某类设备全部 I/O 请求的代码单元 | 14 |
@@ -141,6 +151,7 @@ hide:
 | first-fit | 首次适应 | 扫描空闲列表时取第一个足够大的块的策略 | 7 |
 | flush | 冲刷 | 将缓冲数据写入下一层（内核缓冲或磁盘） | 13 |
 | foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
+| format specifier | 格式说明符 | core_pattern 中以 % 开头、运行时被替换为具体值的片段 | 22 |
 | fragmentation | 碎片 | 空闲磁盘空间被切成大量过小而无法利用的碎片 | 14 |
 | free block | 空闲块 | 位于空闲列表中、尚未分配出去的内存块 | 7 |
 | free list | 空闲列表 | 由 free() 释放、可供后续 malloc() 复用的内存块链表 | 7 |
@@ -156,10 +167,13 @@ hide:
 | group ID | 组 ID | GID，组的数字标识 | 2 |
 | group membership | 组成员身份 | 用户属于某个组的关系 | 8 |
 | group password | 组口令 | 组的可选口令，现极少使用 | 8 |
+| guard variable | 保护变量 | 用于确保初始化先于信号处理函数的同步标志变量 | 21 |
 | handle | 句柄 | 指代对象或数据结构的抽象术语，表示形式由 API 实现私有 | 17 |
 | hard limit | 硬限制 | 软限制最多可调整到的上限 | 2 |
 | hard link | 硬链接 | 目录中「文件名 + 指针」形式的链接 | 2 |
 | hardware clock | 硬件时钟 | 计算机体系结构内置、供内核度量时间的时钟 | 10 |
+| hardware exception | 硬件异常 | 硬件检测到错误并通知内核，内核据此向相关进程发送信号 | 20 |
+| hardware-generated signal | 硬件生成信号 | 由硬件异常（如除以零、非法内存访问）同步产生的信号 | 22 |
 | hashing function | 散列函数 | 如 MD5 一类的复杂哈希函数 | 8 |
 | header file | 头文件 | 声明函数原型与常量的文件 | 3 |
 | heap | 堆 | 运行时可动态分配变量内存的区域 | 6 |
@@ -181,8 +195,10 @@ hide:
 | inotify file descriptor | inotify 文件描述符 | 引用 inotify 实例的文件描述符 | 19 |
 | inotify instance | inotify 实例 | 由 inotify_init() 创建、以文件描述符引用的监控上下文 | 19 |
 | input event | 输入事件 | 可经 inotify_add_watch() 的 mask 指定的事件位 | 19 |
+| install a signal handler | 安装信号处理函数 | 即建立（establish）信号处理函数，通知内核在信号递送时调用之 | 20 |
 | internationalization | 国际化 | 使程序可适配多种语言与区域的过程，常缩写为 I18N | 10 |
 | interprocess communication | 进程间通信 | IPC，进程之间交换数据与同步动作的机制 | 2 |
+| interruptible process sleep | 可中断进程睡眠 | TASK_INTERRUPTIBLE 状态，进程等待事件时可被信号唤醒 | 22 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
 | jiffy | 节拍 | 软件时钟的计时单位，长度由内核常量 HZ 决定 | 10 |
 | job control | 作业控制 | shell 中同时执行和操作多个命令的交互功能 | 2 |
@@ -243,7 +259,9 @@ hide:
 | nonblocking I/O | 非阻塞 I/O | 由 O_NONBLOCK 标志启用 | 5 |
 | nonblocking mode | 非阻塞模式 | O_NONBLOCK，I/O 不阻塞 | 4 |
 | nonlocal goto | 非局部跳转 | 从当前函数跳转到另一函数中某位置的跳转 | 6 |
+| nonreentrant function | 非可重入函数 | 使用静态分配状态、不可被信号处理器重入的函数 | 21 |
 | normalized codeset | 规范化编码集 | 去掉非字母数字字符、转小写并加 iso 前缀的编码集名 | 10 |
+| null signal | 空信号 | 信号编号 0，不发送信号，仅用于检查进程存在性或权限 | 20 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
 | off-by-one error | 差一错误 | 循环或指针运算中多访问或少访问一个字节的错误 | 7 |
 | one-way encryption | 单向加密 | 无法由密文反推明文的变换 | 8 |
@@ -254,7 +272,9 @@ hide:
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
 | option constant | 选项常量 | unistd.h 中以 _POSIX_ 或 _XOPEN_ 为前缀、用于声明选项支持情况的常量 | 11 |
 | os2 namespace | os2 命名空间 | JFS 独有，兼容传统 OS/2 文件系统扩展属性 | 16 |
+| out-of-band data | 带外数据 | 亦称紧急数据，socket 上需优先处理的数据 | 20 |
 | output event | 输出事件 | read() 返回的 inotify_event.mask 中可能出现的事件位 | 19 |
+| overrun count | 溢出计数 | 实时信号在被阻塞期间重复生成的次数，存于 si_overrun | 21 |
 | padding null byte | 填充空字节 | 为使后续 inotify_event 对齐而填充的空字节 | 19 |
 | page | 页 | 虚拟内存被划分成的小而固定大小的单位 | 6 |
 | page boundary | 页边界 | 虚拟内存页的起始地址，程序中断点按页向上取整 | 7 |
@@ -291,11 +311,13 @@ hide:
 | process group leader | 进程组组长 | 进程组中其 PID 成为进程组 ID 的进程 | 2 |
 | process ID | 进程 ID | PID，进程的唯一整数标识 | 2 |
 | process time | 进程时间 | 进程自创建以来消耗的 CPU 时间 | 10 |
+| profiling timer | 剖析定时器 | 统计进程所用 CPU 时间的定时器，含用户态与内核态 | 20 |
 | program | 程序 | 描述如何在运行时构造进程的信息集合，与进程相区别 | 6 |
 | program break | 程序中断点 | 堆的顶端边界 | 6 |
 | program counter | 程序计数器 | 指向下一条待执行机器语言指令的寄存器 | 6 |
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
 | queue limit | 队列限制 | 内核对 inotify 事件队列等资源设置的限制 | 19 |
+| queued signal | 排队信号 | 已生成并存入队列、等待多次递送的实时信号实例 | 22 |
 | race condition | 竞争条件 | 结果异常地取决于进程获得 CPU 的相对顺序 | 5 |
 | race hazard | 竞争风险 | 竞争条件的别称 | 5 |
 | raw I/O | 裸 I/O | 直接 I/O 的别称，绕过缓冲区高速缓存直接在用户空间与设备间传输数据 | 13 |
@@ -303,14 +325,17 @@ hide:
 | read-write offset | 读写偏移量 | 文件偏移量的别称 | 4 |
 | real time | 实时（日历/经过时间） | 指日历时间或经过时间 | 2 |
 | real user ID | 实际用户 ID | 标识进程所属用户的用户 ID | 2 |
+| real-time timer | 实时定时器 | 按墙上时钟时间计时的定时器，由 alarm()/setitimer() 设置；区别于 realtime signal | 20 |
 | realtime | 实时（系统/应用） | 保证在截止期限内响应的系统或应用 | 2 |
 | realtime signal | 实时信号 | SUSv3 实时信号扩展定义的信号，RTSIG_MAX 为其数量上限 | 11 |
+| realtime signal queue | 实时信号队列 | 内核中为实时信号维护、可容纳同一信号多个实例的队列 | 22 |
 | recursive bind mount | 递归绑定挂载 | 连同子挂载一并复制的绑定挂载 | 14 |
 | reentrant | 可重入的 | 函数不依赖静态分配内存等共享状态、可被重入的性质 | 6 |
 | regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
 | reserved block | 保留块 | 为超级用户预留的文件系统块 | 14 |
 | resident set | 驻留集 | 某时刻驻留于物理内存页框中的页的集合 | 6 |
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
+| restart of interrupted system call | 被中断系统调用的重启 | 信号处理函数返回后内核自动重启慢系统调用的机制，由 SA_RESTART 控制 | 22 |
 | restricted deletion flag | 受限删除标志 | 目录 sticky 位的现代用途：仅属主或目录属主可删除/更名文件 | 15 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
 | root directory | 根目录 | 决定绝对路径名解释起点的进程属性；亦指文件系统的 / | 18 |
@@ -318,6 +343,10 @@ hide:
 | round-robin time-sharing | 轮转分时调度 | 按时间片轮流分配 CPU 的调度算法 | 10 |
 | runtime increasable value | 运行时可增值 | 有固定最小值、但特定系统可在运行时提高的限制 | 11 |
 | runtime invariant value | 运行时不变值 | 对实现固定、但可能不确定而省略于 limits.h 的限制 | 11 |
+| SA_NODEFER | SA_NODEFER | sigaction 标志，执行处理器期间不阻塞该信号，保留原文 | 21 |
+| SA_ONSTACK | SA_ONSTACK | sigaction 标志，在备用栈上创建处理器栈帧，保留原文 | 21 |
+| SA_RESTART | SA_RESTART | sigaction 标志，自动重启被打断的系统调用，保留原文 | 21 |
+| SA_SIGINFO | SA_SIGINFO | sigaction 标志，启用三参数信号处理函数，保留原文 | 21 |
 | salt | 盐值 | crypt() 的 2 字符参数，扰动算法以抵御预计算攻击 | 8 |
 | saved group ID | 保存的组 ID | saved set-group-ID 的同义简称 | 9 |
 | saved set IDs | 保存的设置 ID | saved set-user-ID 与 saved set-group-ID 的合称 | 9 |
@@ -331,6 +360,7 @@ hide:
 | seek time | 寻道时间 | 磁头移动到目标磁道所需时间 | 14 |
 | segment | 段 | 进程的逻辑分区：文本、数据、堆、栈 | 2 |
 | segmentation fault | 段错误 | 访问无效内存地址时触发的 SIGSEGV 对应的错误 | 7 |
+| self-pipe trick | 自管道技巧 | 用管道把信号到达转换为文件描述符可读事件的技术（第 63 章） | 22 |
 | semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
 | session | 会话 | 一组进程组的集合 | 2 |
 | session leader | 会话首进程 | 创建会话、其 PID 成为会话 ID 的进程 | 2 |
@@ -347,15 +377,31 @@ hide:
 | shell | 外壳 | 读取并执行用户命令的命令解释程序 | 2 |
 | shell script | shell 脚本 | 包含 shell 命令的文本文件 | 2 |
 | short text form | 短文本形式 | 以逗号分隔 ACL 条目的单行文本表示 | 17 |
+| sig_atomic_t | sig_atomic_t | 保证原子访问的数据类型，保留原文 | 21 |
+| sigaltstack() | sigaltstack() | 建立/查询备用信号栈的系统调用，保留原文 | 21 |
+| siginfo_t | siginfo_t | 携带信号附加信息的结构，保留原文 | 21 |
+| siginfo_t structure | siginfo_t 结构 | 保留原文 | 21 |
+| siginterrupt() | siginterrupt() | 修改信号 SA_RESTART 设置的函数，保留原文 | 21 |
 | signal | 信号 | 通知进程某事件已发生的「软件中断」 | 2 |
+| signal delivery | 信号递送 | 把已生成的信号交给目标进程的过程 | 20 |
+| signal disposition | 信号处置 | 进程收到信号时所采取的动作，可为默认、忽略或执行处理函数 | 20 |
+| signal generation | 信号生成 | 某事件导致信号产生的过程 | 20 |
 | signal handler | 信号处理函数 | 信号递送时自动调用的程序员定义函数 | 2 |
+| signal is pending | 信号待决 | 信号已生成但尚未递送的状态 | 20 |
 | signal mask | 信号掩码 | 进程当前阻塞的信号集合 | 2 |
+| signal mask and wait | 掩码后等待 | 原子地设置信号掩码并挂起等待信号的模式，由 sigsuspend() 提供 | 22 |
+| signal number | 信号编号 | 标识信号的整数，从 1 开始顺序编号 | 20 |
+| signal queue limit | 信号队列限制 | 可排队实时信号数量的上限，达到上限时 sigqueue() 失败并置 errno 为 EAGAIN | 22 |
+| signal set | 信号集 | 用 sigset_t 表示的多个信号的集合 | 20 |
+| signal stack | 信号栈 | 备用信号栈的简称 | 21 |
 | signal-driven I/O | 信号驱动 I/O | I/O 就绪时产生信号 | 4 |
 | Single UNIX Specification | 单一 UNIX 规范 | SUS，The Open Group 的可移植性规范 | 1 |
+| slow device | 慢速设备 | 可能无限阻塞的 I/O 设备（如终端、管道） | 21 |
 | SMP | 对称多处理 | Symmetric Multiprocessing | 1 |
 | soft limit | 软限制 | 限制进程实际可消耗资源量的限值 | 2 |
 | soft link | 软链接 | 符号链接（symbolic link）的别称 | 18 |
 | software clock | 软件时钟 | 内核以节拍为单位维护的时钟 | 10 |
+| software interrupt | 软件中断 | 信号常被描述为软件中断，类比硬件中断打断程序正常执行流 | 20 |
 | sparsely populated file | 稀疏文件 | 含大量空洞、占用磁盘块少于名义大小的文件 | 4 |
 | spatial locality | 空间局部性 | 倾向于访问与最近访问地址邻近的内存 | 6 |
 | stable branch | 稳定分支 | 内核开发中的稳定版本线 | 1 |
@@ -367,6 +413,7 @@ hide:
 | standard error | 标准错误 | 文件描述符 2 | 2 |
 | standard input | 标准输入 | 文件描述符 0 | 2 |
 | standard output | 标准输出 | 文件描述符 1 | 2 |
+| standard signal | 标准信号 | 传统信号，Linux 上编号 1～31；与实时信号相对 | 20 |
 | stat structure | stat 结构 | stat()/lstat()/fstat() 填充的文件信息结构，字段以 st_ 开头 | 15 |
 | static library | 静态库 | 编译目标模块的结构化集合 | 2 |
 | statically allocated | 静态分配 | 返回的指针指向静态缓冲区，后续调用会覆盖 | 8 |
@@ -378,6 +425,8 @@ hide:
 | superblock | 超级块 | 紧随引导块、记录文件系统参数信息的块 | 14 |
 | superuser | 超级用户 | 用户 ID 为 0、通常登录名为 root 的用户 | 2 |
 | supplementary group ID | 附加组 ID | 进程所属的额外组的 ID | 2 |
+| sure kill signal | 必杀信号 | SIGKILL 的别称，不可阻塞、忽略或捕获 | 20 |
+| sure stop signal | 必停信号 | SIGSTOP 的别称，不可阻塞、忽略或捕获 | 20 |
 | SUSv3 | SUSv3 | 单一 UNIX 规范第 3 版，等同 POSIX.1-2001 | 1 |
 | SUSv4 | SUSv4 | 单一 UNIX 规范第 4 版，等同 POSIX.1-2008 | 1 |
 | swap area | 交换区 | 用于补充 RAM 的预留磁盘空间 | 2 |
@@ -388,6 +437,8 @@ hide:
 | synchronized I/O data integrity completion | 同步 I/O 数据完整性完成 | O_DSYNC 的语义 | 4 |
 | synchronized I/O file integrity completion | 同步 I/O 文件完整性完成 | SUSv3 同步 I/O 完成的一种，要求传输全部更新的文件元数据 | 13 |
 | synchronized write | 同步写 | O_SYNC，数据落盘后 write() 才返回 | 5 |
+| synchronous signal generation | 同步信号生成 | 进程执行指令直接产生信号，递送时机精确可预测 | 22 |
+| synchronously wait for a signal | 同步等待信号 | 进程主动阻塞并等待信号到达，而非异步另行处理，如 sigwaitinfo()、signalfd() | 22 |
 | sysfs | sysfs | 经 /sys 挂载的伪文件系统，向用户空间导出设备等信息 | 14 |
 | system call | 系统调用 | 进程请求内核服务的受控入口 | 3 |
 | system call service routine | 系统调用服务例程 | 内核中实现某系统调用的函数，如 sys_execve() | 3 |
@@ -404,6 +455,8 @@ hide:
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
 | temporal locality | 时间局部性 | 倾向于在不久后再次访问刚访问过的地址 | 6 |
 | temporary file | 临时文件 | 程序运行期间使用、结束后删除的文件 | 5 |
+| terminal special character | 终端特殊字符 | 可产生信号的终端字符，如中断字符、挂起字符、退出字符 | 20 |
+| terminal-generated signal | 终端生成信号 | 由终端产生的信号，如 SIGHUP、SIGINT、SIGQUIT 等；exec 时若其处置为 SIG_IGN 通常不应更改 | 22 |
 | termination status | 终止状态 | 进程终止时留给父进程检查的小非负整数 | 2 |
 | territory | 地区 | 区域设置命名中的地区部分 | 10 |
 | text segment | 文本段 | 存放程序机器语言指令、只读且可共享的内存段 | 6 |
@@ -428,6 +481,7 @@ hide:
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
 | unbuffered | 不缓冲 | stdio 缓冲模式 _IONBF，stderr 的默认模式 | 13 |
 | uninitialized data segment | 未初始化数据段 | 存放未显式初始化的全局与静态变量，程序启动前由系统清零 | 6 |
+| uninterruptible process sleep | 不可中断进程睡眠 | TASK_UNINTERRUPTIBLE 状态，如等待磁盘 I/O 完成，信号递送被推迟 | 22 |
 | universal I/O model | 通用 I/O 模型 | open/read/write/close 一组系统调用 | 4 |
 | UNIX | UNIX | 操作系统家族与商标名，保留原文 | 1 |
 | unprivileged process | 非特权进程 | 有效用户 ID 非零、须遵守内核权限检查的进程 | 9 |
@@ -440,6 +494,7 @@ hide:
 | user list | 用户列表 | 组文件第四字段，逗号分隔的用户名 | 8 |
 | user mode | 用户态 | CPU 只能访问用户空间的运行模式 | 2 |
 | user stack | 用户栈 | 进程用户空间中的栈，与内核栈相区别 | 6 |
+| user-context information | 用户上下文信息 | ucontext_t 结构描述的、信号处理器调用前的进程状态 | 21 |
 | username | 用户名 | 登录名的俗称，正文中与 login name 区分使用 | 8 |
 | vanilla kernel | 原版内核 | 未经修改补丁的内核主线版本，区别于发行版内核 | 13 |
 | virtual file switch | 虚拟文件开关 | virtual file system (VFS) 的别称 | 14 |
@@ -448,6 +503,7 @@ hide:
 | virtual memory file system | 虚拟内存文件系统 | 驻留内存、必要时可使用交换空间的文件系统 | 14 |
 | virtual memory management | 虚拟内存管理 | 利用引用局部性高效使用 CPU 与 RAM 的技术 | 6 |
 | virtual time | 虚拟时间 | 进程在用户态执行所花的 CPU 时间，即 user CPU time | 10 |
+| virtual timer | 虚拟定时器 | 只统计进程用户态 CPU 时间的定时器 | 20 |
 | wall clock time | 墙上时钟时间 | 经过时间的同义说法 | 10 |
 | watch descriptor | 监控描述符 | inotify_add_watch() 返回、用于引用监控项的非负整数 | 19 |
 | watch item | 监控项 | 由路径名与事件掩码组成的监控条目 | 19 |

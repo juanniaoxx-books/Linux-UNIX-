@@ -91,6 +91,9 @@ nav:
       - 第 17 章　访问控制列表: chapters/ch17.md
       - 第 18 章　目录与链接: chapters/ch18.md
       - 第 19 章　监控文件事件: chapters/ch19.md
+      - 第 20 章　信号：基本概念: chapters/ch20.md
+      - 第 21 章　信号：信号处理函数: chapters/ch21.md
+      - 第 22 章　信号：高级特性: chapters/ch22.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
