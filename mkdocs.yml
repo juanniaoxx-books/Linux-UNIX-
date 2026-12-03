@@ -70,7 +70,12 @@ not_in_nav: |
   /contents.md
 
 # NAV:START
-nav: []
+nav:
+  - 第一卷　正文:
+      - 第 1 章　历史与标准: chapters/ch01.md
+  - 附录:
+      - 术语表: glossary.md
+      - 关于本书: about.md
 # NAV:END
 
 extra:
@@ -78,8 +83,22 @@ extra:
   homepage: .
   repo: 
   # BOOKNAV:START
-  booknav: []
-  # BOOKNAV:END
+  booknav:
+    - text: 首页
+      link: .
+    - text: 目录
+      link: contents/
+    - text: 卷
+      children:
+        - text: 第一卷　正文
+          link: chapters/ch01/
+    - text: 附录
+      children:
+        - text: 术语表
+          link: glossary/
+        - text: 关于本书
+          link: about/
+# BOOKNAV:END
 
 extra_css:
   - assets/css/book.css

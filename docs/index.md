@@ -16,10 +16,12 @@ hide:
 </div>
 <div class="vol-grid">
 <!-- VOLUMES:START -->
+<a class="vol-card" href="chapters/ch01/"><div class="vol-no">第一卷</div><div class="vol-title">正文</div><div class="vol-en">Main</div><div class="vol-chap">第 1 章　历史与标准</div></a>
 <!-- VOLUMES:END -->
 </div>
 <div class="cover-stats">
 <!-- STATS:START -->
+<span><b>1</b> 章</span><span><b>4</b> 节</span><span><b>1.2</b> 万字</span><span><b>1</b> 幅插图</span><span><b>0</b> 张表格</span>
 <!-- STATS:END -->
 </div>
 <div class="cover-actions">
