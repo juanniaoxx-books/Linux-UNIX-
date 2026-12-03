@@ -110,3 +110,22 @@ calendar time	日历时间	自某个标准时点（UNIX 纪元）起度量的时
 elapsed time	经过时间	自进程起点等固定时点起度量的时间	2
 session leader	会话首进程	创建会话、其 PID 成为会话 ID 的进程	2
 process group leader	进程组组长	进程组中其 PID 成为进程组 ID 的进程	2
+system call	系统调用	进程请求内核服务的受控入口	3
+library function	库函数	标准 C 库中的函数	3
+wrapper function	包装函数	C 库中封装系统调用的函数	3
+trap	陷阱	陷入内核的机器指令机制	3
+trap handler	陷阱处理程序	内核处理陷阱的例程	3
+system call service routine	系统调用服务例程	内核中实现某系统调用的函数，如 sys_execve()	3
+errno	errno	全局整数变量，保留原文	3
+standard C library	标准 C 库	C 语言标准规定的函数库	3
+GNU C Library	GNU C 库	glibc，Linux 上最常用的 C 库实现	3
+feature test macro	特性测试宏	控制头文件暴露哪些定义的宏	3
+system data type	系统数据类型	SUSv3 规定的标准 typedef 类型	3
+lvalue	左值	指代一块存储区域的表达式	3
+core dump	核心转储	进程异常终止时生成的内存转储文件	3
+nonblocking	非阻塞	不因等待而挂起的调用方式	3
+header file	头文件	声明函数原型与常量的文件	3
+semaphore	信号量	用于进程间同步的计数器	3
+macro	宏	C 预处理器的文本替换机制	3
+command-line option	命令行选项	以连字符开头的命令行参数	3
+error-diagnostic function	错误诊断函数	本书示例中统一处理错误的函数	3

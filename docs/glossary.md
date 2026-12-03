@@ -23,12 +23,14 @@ hide:
 | client-server | 客户-服务器 | 由客户端与服务器两个进程组成的应用架构 | 2 |
 | command interpreter | 命令解释器 | 读取并执行用户命令的程序 | 2 |
 | command-line argument | 命令行参数 | 运行程序时在命令行提供的词 | 2 |
+| command-line option | 命令行选项 | 以连字符开头的命令行参数 | 3 |
 | compatibility library | 兼容库 | 模拟另一 UNIX 变体行为的库 | 1 |
 | condition variable | 条件变量 | 线程间同步原语 | 2 |
 | conditional-compilation facility | 条件编译设施 | 按条件选择编译代码的机制 | 1 |
 | conformance test | 一致性测试 | 判定实现是否符合规范的测试 | 1 |
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
 | controlling terminal | 控制终端 | 与会话关联、至多一个会话可占用的终端 | 2 |
+| core dump | 核心转储 | 进程异常终止时生成的内存转储文件 | 3 |
 | current working directory | 当前工作目录 | 解释相对路径名的基准目录 | 2 |
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
 | dangling link | 悬空链接 | 指向不存在文件的符号链接 | 2 |
@@ -39,17 +41,22 @@ hide:
 | effective user ID | 有效用户 ID | 决定进程访问受保护资源权限的用户 ID | 2 |
 | elapsed time | 经过时间 | 自进程起点等固定时点起度量的时间 | 2 |
 | environment list | 环境列表 | 进程用户空间内存中维护的环境变量集合 | 2 |
+| errno | errno | 全局整数变量，保留原文 | 3 |
+| error-diagnostic function | 错误诊断函数 | 本书示例中统一处理错误的函数 | 3 |
+| feature test macro | 特性测试宏 | 控制头文件暴露哪些定义的宏 | 3 |
 | file descriptor | 文件描述符 | 引用打开文件的（通常较小的）非负整数 | 2 |
 | file mapping | 文件映射 | 把文件某区域映射到进程虚拟内存 | 2 |
 | filter | 过滤器 | 从标准输入读取、变换后写到标准输出的程序 | 2 |
 | FIPS | 联邦信息处理标准 | Federal Information Processing Standard | 1 |
 | foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
 | free software | 自由软件 | 与「免费」不同，强调使用/修改/再分发自由 | 1 |
+| GNU C Library | GNU C 库 | glibc，Linux 上最常用的 C 库实现 | 3 |
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
 | GPL | GNU 通用公共许可证 | GNU General Public License | 1 |
 | group ID | 组 ID | GID，组的数字标识 | 2 |
 | hard limit | 硬限制 | 软限制最多可调整到的上限 | 2 |
 | hard link | 硬链接 | 目录中「文件名 + 指针」形式的链接 | 2 |
+| header file | 头文件 | 声明函数原型与常量的文件 | 3 |
 | implementation standard | 实现标准 | 由具体 UNIX 实现（BSD/SVR4）事实形成的标准 | 1 |
 | independent software vendor | 独立软件供应商 | ISV，独立开发和销售软件的公司 | 1 |
 | init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
@@ -59,13 +66,17 @@ hide:
 | journaling file system | 日志文件系统 | 记录变更日志的文件系统 | 1 |
 | kernel | 内核 | 操作系统的核心 | 1 |
 | kernel mode | 内核态 | CPU 可访问用户空间与内核空间的运行模式 | 2 |
+| library function | 库函数 | 标准 C 库中的函数 | 3 |
 | link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
 | login shell | 登录 shell | 用户登录时创建以运行 shell 的进程 | 2 |
 | LSB | Linux 标准库 | Linux Standard Base，Linux 的二进制兼容标准 | 1 |
+| lvalue | 左值 | 指代一块存储区域的表达式 | 3 |
+| macro | 宏 | C 预处理器的文本替换机制 | 3 |
 | mainline kernel | 主线内核 | Torvalds 维护的官方 Linux 内核 | 1 |
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
 | mutex | 互斥量 | 线程间同步原语 | 2 |
+| nonblocking | 非阻塞 | 不因等待而挂起的调用方式 | 3 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
 | parent process ID | 父进程 ID | PPID，创建该进程的进程标识 | 2 |
@@ -89,6 +100,7 @@ hide:
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
 | segment | 段 | 进程的逻辑分区：文本、数据、堆、栈 | 2 |
+| semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
 | session | 会话 | 一组进程组的集合 | 2 |
 | session leader | 会话首进程 | 创建会话、其 PID 成为会话 ID 的进程 | 2 |
 | shared library | 共享库 | 运行时加载、可被多个程序共享的库 | 2 |
@@ -101,6 +113,7 @@ hide:
 | SMP | 对称多处理 | Symmetric Multiprocessing | 1 |
 | soft limit | 软限制 | 限制进程实际可消耗资源量的限值 | 2 |
 | stable branch | 稳定分支 | 内核开发中的稳定版本线 | 1 |
+| standard C library | 标准 C 库 | C 语言标准规定的函数库 | 3 |
 | standard error | 标准错误 | 文件描述符 2 | 2 |
 | standard input | 标准输入 | 文件描述符 0 | 2 |
 | standard output | 标准输出 | 文件描述符 1 | 2 |
@@ -112,15 +125,21 @@ hide:
 | SUSv4 | SUSv4 | 单一 UNIX 规范第 4 版，等同 POSIX.1-2008 | 1 |
 | swap area | 交换区 | 用于补充 RAM 的预留磁盘空间 | 2 |
 | symbolic link | 符号链接 | 含有另一文件名的特殊标记文件 | 2 |
+| system call | 系统调用 | 进程请求内核服务的受控入口 | 3 |
+| system call service routine | 系统调用服务例程 | 内核中实现某系统调用的函数，如 sys_execve() | 3 |
+| system data type | 系统数据类型 | SUSv3 规定的标准 typedef 类型 | 3 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
 | termination status | 终止状态 | 进程终止时留给父进程检查的小非负整数 | 2 |
 | The Open Group | The Open Group | UNIX 商标持有者 | 1 |
 | thread | 线程 | 共享同一虚拟内存与数据的执行流 | 2 |
+| trap | 陷阱 | 陷入内核的机器指令机制 | 3 |
+| trap handler | 陷阱处理程序 | 内核处理陷阱的例程 | 3 |
 | UNIX | UNIX | 操作系统家族与商标名，保留原文 | 1 |
 | user ID | 用户 ID | UID，用户的数字标识 | 2 |
 | user mode | 用户态 | CPU 只能访问用户空间的运行模式 | 2 |
 | virtual file system | 虚拟文件系统 | 以文件接口暴露内核对象的文件系统 | 2 |
 | virtual memory | 虚拟内存 | 进程独占的虚拟地址空间抽象 | 2 |
+| wrapper function | 包装函数 | C 库中封装系统调用的函数 | 3 |
 | X/Open | X/Open | X/Open Company，后与 OSF 合并为 The Open Group | 1 |
 
