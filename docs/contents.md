@@ -315,4 +315,31 @@
 <a href="../chapters/ch28/#284-exec-与-fork-对进程属性的影响">28.4 `exec()` 与 `fork()` 对进程属性的影响</a>
 <a href="../chapters/ch28/#285-总结">28.5 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch29/"><span class="toc-ch-no">第 29 章</span><span class="toc-ch-title">线程：介绍</span><span class="toc-ch-en">Threads: Introduction</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch29/#291-概述">29.1 概述</a>
+<a href="../chapters/ch29/#292-pthreads-api-的背景细节">29.2 Pthreads API 的背景细节</a>
+<a href="../chapters/ch29/#293-线程创建">29.3 线程创建</a>
+<a href="../chapters/ch29/#294-线程终止">29.4 线程终止</a>
+<a href="../chapters/ch29/#295-线程-id">29.5 线程 ID</a>
+<a href="../chapters/ch29/#296-与已终止线程连接">29.6 与已终止线程连接</a>
+<a href="../chapters/ch29/#297-分离线程">29.7 分离线程</a>
+<a href="../chapters/ch29/#298-线程属性">29.8 线程属性</a>
+<a href="../chapters/ch29/#299-线程与进程的对比">29.9 线程与进程的对比</a>
+<a href="../chapters/ch29/#2910-总结">29.10 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch30/"><span class="toc-ch-no">第 30 章</span><span class="toc-ch-title">线程：线程同步</span><span class="toc-ch-en">Threads: Thread Synchronization</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch30/#301-保护对共享变量的访问互斥量">30.1 保护对共享变量的访问：互斥量</a>
+<a href="../chapters/ch30/#302-通知状态的变化条件变量">30.2 通知状态的变化：条件变量</a>
+<a href="../chapters/ch30/#303-总结">30.3 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch31/"><span class="toc-ch-no">第 31 章</span><span class="toc-ch-title">线程：线程安全与线程私有存储</span><span class="toc-ch-en">Threads: Thread Safety and Per-Thread Storage</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch31/#311-线程安全并重访可重入性">31.1 线程安全（并重访可重入性）</a>
+<a href="../chapters/ch31/#312-一次性初始化">31.2 一次性初始化</a>
+<a href="../chapters/ch31/#313-线程特定数据">31.3 线程特定数据</a>
+<a href="../chapters/ch31/#314-线程局部存储">31.4 线程局部存储</a>
+<a href="../chapters/ch31/#315-总结">31.5 总结</a>
+</div>
 </div>
