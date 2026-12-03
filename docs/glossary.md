@@ -46,6 +46,7 @@ hide:
 | asynchronous signal generation | 异步信号生成 | 由内核或其他进程发送信号，接收方无法精确预知递送时刻 | 22 |
 | atomic | 原子的 | 不可被中断、要么全做要么不做 | 4 |
 | atomicity | 原子性 | 操作的原子性质 | 4 |
+| attach | 附加 | 把共享内存段纳入进程的虚拟地址空间 | 48 |
 | audit trail | 审计线索 | 按时间顺序保留的历史记录 | 40 |
 | Austin CSRG | Austin CSRG | 负责合并 POSIX 与 SUS 的工作组 | 1 |
 | authenticate | 认证 | 验证用户所声称的身份 | 8 |
@@ -57,6 +58,7 @@ hide:
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
 | binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
 | binary semaphore | 二值信号量 | 取值仅限 0 或 1 的信号量 | 43 |
+| binary semaphore protocol | 二值信号量协议 | 仅取可用/已预留两种状态的简化信号量协议 | 47 |
 | bind mount | 绑定挂载 | 把目录或文件挂载到层级中另一位置的机制 | 14 |
 | bit mask | 位掩码 | 以位或方式组合指定所监控事件的掩码 | 19 |
 | bit-mapped monitor | 位图显示器 | 以像素而非字符单元显示图形的显示器 | 34 |
@@ -127,6 +129,7 @@ hide:
 | cookie | cookie | 关联重命名相关事件的 32 位标识值 | 19 |
 | Coordinated Universal Time | 协调世界时 | UTC，旧称格林尼治标准时间 | 10 |
 | copy-on-write | 写时复制 | 内核让父子进程共享只读页面、修改时才复制的技术 | 24 |
+| copy-on-write mapping | 写时复制映射 | 私有映射的别称，修改时才复制页 | 49 |
 | core dump | 核心转储 | 进程异常终止时生成的内存转储文件 | 3 |
 | core dump file | 核心转储文件 | 进程终止时生成的内存映像文件；总表已有 core dump（核心转储），本章侧重文件实体 | 22 |
 | core pattern | 核心转储文件名模板 | /proc/sys/kernel/core_pattern 中控制核心转储文件命名与位置的模板 | 22 |
@@ -207,6 +210,7 @@ hide:
 | extended ACL | 扩展 ACL | 额外含 ACL_USER、ACL_GROUP、ACL_MASK 条目的 ACL | 17 |
 | extended attribute (EA) | 扩展属性 | 以名–值对形式关联到文件 i-node 的元数据，Linux 2.6 起支持 | 16 |
 | facility | 设施 | syslog 消息中标识产生程序类别的属性 | 37 |
+| fault in | 调入 | 页面因被引用而装入物理内存 | 48 |
 | feature test macro | 特性测试宏 | 控制头文件暴露哪些定义的宏 | 3 |
 | field separator | 字段分隔符 | IFS 变量定义、用于把命令切分为词的分隔字符 | 27 |
 | FIFO | FIFO | 命名管道，文件系统中具名的字节流 IPC，任意进程可按权限打开；首次出现作「FIFO（命名管道）」 | 44 |
@@ -230,6 +234,7 @@ hide:
 | file timestamp | 文件时间戳 | st_atime、st_mtime、st_ctime 三类时间戳 | 15 |
 | file tree walk | 文件树遍历 | nftw（new file tree walk）名称的由来，递归走完整棵目录树 | 18 |
 | file type | 文件类型 | st_mode 高位段标识的文件类别（普通文件、目录、设备等） | 15 |
+| file-based mapping | 基于文件的映射 | 文件映射的别称 | 49 |
 | file-system group ID | 文件系统组 ID | Linux 特有，文件系统操作中与文件系统用户 ID 配对使用 | 9 |
 | file-system IDs | 文件系统 ID | 文件系统用户 ID 与文件系统组 ID 的合称 | 9 |
 | file-system persistence | 文件系统持久性 | IPC 对象信息在系统重启后仍然保留 | 43 |
@@ -264,6 +269,7 @@ hide:
 | group ID | 组 ID | GID，组的数字标识 | 2 |
 | group membership | 组成员身份 | 用户属于某个组的关系 | 8 |
 | group password | 组口令 | 组的可选口令，现极少使用 | 8 |
+| guard page | 保护页 | 标记为 PROT_NONE、用于捕获越界访问的页 | 49 |
 | guard variable | 保护变量 | 用于确保初始化先于信号处理函数的同步标志变量 | 21 |
 | handle | 句柄 | 指代对象或数据结构的抽象术语，表示形式由 API 实现私有 | 17 |
 | hangup | 挂断 | 终端连接中断的事件，通常伴随 SIGHUP | 34 |
@@ -280,6 +286,7 @@ hide:
 | high-resolution timer | 高精度定时器 | 自内核 2.6.21 起可选支持（CONFIG_HIGH_RES_TIMERS），精度不再受软件时钟节拍限制 | 23 |
 | high-water mark | 高水位标记 | 程序运行期间程序中断点曾达到的最高位置 | 7 |
 | home directory | 主目录 | 登录后用户的初始目录，成为 HOME 环境变量的值 | 8 |
+| huge page | 大页 | 远大于常规页的内存页，如 x86-32 的 4 MB 页 | 48 |
 | i-node | i-node | 索引节点，保留原文 | 5 |
 | i-node flag | i-node 标志 | 控制内核处理文件行为的非标准 Linux 扩展，经 ioctl() 或 chattr 设置 | 15 |
 | i-node table | i-node 表 | 记录文件系统内所有文件的 i-node | 5 |
@@ -340,6 +347,7 @@ hide:
 | Large File Summit | 大文件峰会 | LFS，扩展 SUSv2 以支持大文件 | 5 |
 | large file support | 大文件支持 | 32 位系统上访问大文件的机制 | 4 |
 | lastlog file | lastlog 文件 | 按用户 ID 索引记录最后登录时间 | 40 |
+| lazy swap reservation | 惰性交换空间预留 | 仅在页实际被访问时才预留交换空间 | 49 |
 | LD_ASSUME_KERNEL | LD_ASSUME_KERNEL | 动态链接器环境变量，用于指定假定的内核版本 | 33 |
 | LDAP | 轻量目录访问协议 | Lightweight Directory Access Protocol，网络目录服务 | 8 |
 | leap second | 闰秒 | 为使人历与回归年一致而偶尔插入的 1 秒 | 10 |
@@ -349,6 +357,7 @@ hide:
 | library function | 库函数 | 标准 C 库中的函数 | 3 |
 | lightweight virtualization | 轻量级虚拟化 | 与容器相关、各隔离环境共享同一内核的虚拟化 | 28 |
 | line-buffered | 行缓冲 | stdio 缓冲模式 _IOLBF，终端设备流的默认模式 | 13 |
+| linear mapping | 线性映射 | 文件页与内存页一一顺序对应 | 49 |
 | link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
 | link count | 链接计数 | st_nlink 字段，指向文件的（硬）链接数 | 15 |
 | linker name | 链接器名称 | 形如 libname.so 的符号链接，用于构建与版本无关的链接命令 | 41 |
@@ -389,6 +398,9 @@ hide:
 | memory leak | 内存泄漏 | 长期运行的程序持续分配却不释放，导致堆不断增长 | 7 |
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
 | memory protection | 内存保护 | 通过页表项标记页的可读、可写、可执行属性 | 6 |
+| memory-mapped file | 内存映射文件 | 被映射到进程虚拟地址空间的文件 | 49 |
+| memory-mapped I/O | 内存映射 I/O | 通过对映射内存的读写代替 read()/write() 完成文件 I/O | 49 |
+| memory-resident | 驻留内存 | 页面当前位于物理内存中 | 48 |
 | message boundary | 消息边界 | 字节流中区分独立消息的定界概念，管道与 FIFO 均不提供 | 44 |
 | message catalog | 消息目录 | 存放本地化消息的目录 | 10 |
 | message digest | 消息摘要 | MD5 对输入产生的 128 位散列值 | 8 |
@@ -429,6 +441,7 @@ hide:
 | nonblocking | 非阻塞 | 不因等待而挂起的调用方式 | 3 |
 | nonblocking I/O | 非阻塞 I/O | 由 O_NONBLOCK 标志启用 | 5 |
 | nonblocking mode | 非阻塞模式 | O_NONBLOCK，I/O 不阻塞 | 4 |
+| nonlinear mapping | 非线性映射 | 文件页在连续内存中以不同顺序出现 | 49 |
 | nonlocal goto | 非局部跳转 | 从当前函数跳转到另一函数中某位置的跳转 | 6 |
 | nonreentrant function | 非可重入函数 | 使用静态分配状态、不可被信号处理器重入的函数 | 21 |
 | normal termination | 正常终止 | 调用 _exit()/exit() 或从 main() 返回所导致的终止 | 25 |
@@ -437,6 +450,7 @@ hide:
 | NPTL | 本地 POSIX 线程库 | Native POSIX Threads Library，现代 Linux 线程实现 | 33 |
 | null signal | 空信号 | 信号编号 0，不发送信号，仅用于检查进程存在性或权限 | 20 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
+| obvious overcommit | 明显过量提交 | 新映射大小超过当前可用空闲内存的情形 | 49 |
 | off-by-one error | 差一错误 | 循环或指针运算中多访问或少访问一个字节的错误 | 7 |
 | once_control | once_control | 保留原文；pthread_once_t 类型的一次性控制变量 | 31 |
 | one-shot timer | 一次性定时器 | 仅到期一次、不再重复的定时器；setitimer()/timer_settime() 的 it_interval 为 0 时即为此类 | 23 |
@@ -455,6 +469,7 @@ hide:
 | orphaned process group | 孤儿进程组 | 因父进程终止而失去上级进程组依托的进程组 | 25 |
 | os2 namespace | os2 命名空间 | JFS 独有，兼容传统 OS/2 文件系统扩展属性 | 16 |
 | out-of-band data | 带外数据 | 亦称紧急数据，socket 上需优先处理的数据 | 20 |
+| out-of-memory killer | 内存耗尽杀手 | OOM killer，内存耗尽时选择并杀死进程 | 49 |
 | output event | 输出事件 | read() 返回的 inotify_event.mask 中可能出现的事件位 | 19 |
 | overrun count | 溢出计数 | 实时信号在被阻塞期间重复生成的次数，存于 si_overrun | 21 |
 | owner ID | 属主 ID | 对象属主的有效用户/组 ID，可经 IPC_SET 修改 | 45 |
@@ -465,6 +480,7 @@ hide:
 | page fault | 缺页异常 | 进程引用未驻留页时内核挂起进程、从磁盘装入该页 | 6 |
 | page frame | 页框 | RAM 中与页等大的物理内存单元 | 6 |
 | page table | 页表 | 每进程一张，描述各虚拟页在 RAM 或磁盘上的位置 | 6 |
+| page-aligned | 页对齐 | 地址为系统页大小的整数倍 | 49 |
 | paged memory management unit | 分页内存管理单元 | PMMU，把虚拟地址翻译为物理地址并通告缺页的硬件 | 6 |
 | parent process | 父进程 | 调用 fork() 创建子进程的进程 | 24 |
 | parent process ID | 父进程 ID | PPID，创建该进程的进程标识 | 2 |
@@ -508,6 +524,9 @@ hide:
 | preemptive multitasking | 抢占式多任务 | 由内核决定进程何时获得 CPU 及使用时长的多任务方式 | 2 |
 | preloading | 预加载 | 通过 LD_PRELOAD 或 /etc/ld.so.preload 让库先于其他库加载 | 42 |
 | preorder traversal | 先序遍历 | 先处理目录本身、再处理其中文件与子目录的树遍历方式 | 18 |
+| private anonymous mapping | 私有匿名映射 | 为零填充的进程私有内存分配，如 malloc() 大块分配 | 49 |
+| private file mapping | 私有文件映射 | 从文件内容初始化私有内存区域 | 49 |
+| private mapping | 私有映射 | MAP_PRIVATE，修改不对外可见、不写回文件 | 49 |
 | privilege check | 权限检查 | 内核判断进程是否具备执行某操作的权限 | 39 |
 | privileged process | 特权进程 | 有效用户 ID 为 0、绕过权限检查的进程 | 2 |
 | privileged program | 特权程序 | 以特权身份运行、可访问普通用户不可用资源的程序 | 38 |
@@ -618,8 +637,19 @@ hide:
 | segmentation fault | 段错误 | 访问无效内存地址时触发的 SIGSEGV 对应的错误 | 7 |
 | selector | 选择器 | syslog.conf 规则中由 facility.level 构成的部分 | 37 |
 | self-pipe trick | 自管道技巧 | 用管道把信号到达转换为文件描述符可读事件的技术（第 63 章） | 22 |
+| semadj value | 信号量调整值 | SUSv3 将 semadj 译为 semaphore adjustment，即撤销总量 | 47 |
 | semaphore | 信号量 | 用于进程间同步的计数器 | 3 |
+| semaphore set | 信号量集 | semget() 一次创建的一组信号量 | 47 |
+| semaphore set identifier | 信号量集标识符 | semget() 返回的 semid | 47 |
+| semaphore undo structure | 信号量撤销结构 | 存放 semadj 值的内核结构 | 47 |
 | semaphore undo value | 信号量撤销值 | System V 信号量的 semadj 撤销量，随 fork()/exec() 处理不同 | 28 |
+| sembuf structure | sembuf 结构 | semop() 中描述单个信号量操作的结构 | 47 |
+| semid_ds structure | semid_ds 结构 | 信号量集的关联数据结构，记录权限、时间与信号量个数 | 47 |
+| seminfo structure | seminfo 结构 | IPC_INFO/SEM_INFO 操作返回的限制与使用信息结构 | 47 |
+| semncnt value | semncnt 值 | 当前等待该信号量值增加的进程数 | 47 |
+| sempid value | sempid 值 | 最后一个对该信号量执行 semop() 的进程 ID | 47 |
+| semun union | semun 联合体 | semctl() 第四个参数所用的联合体，需程序自行定义 | 47 |
+| semzcnt value | semzcnt 值 | 当前等待该信号量值变为 0 的进程数 | 47 |
 | sensitive information | 敏感信息 | 口令等不应留在内存或核心转储中的数据 | 38 |
 | SEQ_MULTIPLIER | SEQ_MULTIPLIER | 标识符计算常数 32768，内核源码中的 IPCMNI | 45 |
 | sequence number | 序号 | 计算 IPC 标识符时使用的递增计数值 | 45 |
@@ -635,12 +665,22 @@ hide:
 | shadow group file | 影子组文件 | /etc/gshadow，存放组口令 | 8 |
 | shadow password | 影子口令 | 存放在影子口令文件中的加密口令 | 8 |
 | shadow password file | 影子口令文件 | /etc/shadow，仅特权程序可读 | 8 |
+| shared anonymous mapping | 共享匿名映射 | fork() 后父子进程共享的匿名内存 | 49 |
+| shared anonymous memory mapping | 共享匿名内存映射 | 无对应文件、可在进程间共享的匿名映射 | 48 |
+| shared file mapping | 共享文件映射 | 多进程共享同一文件区域并可写回文件 | 49 |
 | shared library | 共享库 | 运行时加载、可被多个程序共享的库 | 2 |
+| shared mapping | 共享映射 | MAP_SHARED，修改对其他进程可见并写回文件 | 49 |
 | shared memory | 共享内存 | 多个进程映射同一 RAM 页面从而共享数据的通信方式 | 43 |
+| shared memory identifier | 共享内存标识符 | `shmget()` 返回、供后续 `shmat()`/`shmctl()` 使用的句柄 | 48 |
+| shared memory low boundary address | 共享内存低边界地址 | SHMLBA，指定附加地址时需按此常数对齐 | 48 |
+| shared memory segment | 共享内存段 | 多个进程共享同一物理内存页的段 | 48 |
 | shared subtree | 共享子树 | 可在挂载命名空间之间受控传播挂载的机制 | 14 |
 | shell | 外壳 | 读取并执行用户命令的命令解释程序 | 2 |
 | shell expansion | 外壳展开 | shell 在命令执行前对词所做的各种替换与展开 | 27 |
 | shell script | shell 脚本 | 包含 shell 命令的文本文件 | 2 |
+| shm_info structure | shm_info 结构 | `SHM_INFO` 操作返回的实际资源使用信息 | 48 |
+| shmid_ds structure | shmid_ds 结构 | 共享内存段的关联数据结构 | 48 |
+| shminfo structure | shminfo 结构 | `IPC_INFO` 操作返回的共享内存限制信息 | 48 |
 | short text form | 短文本形式 | 以逗号分隔 ACL 条目的单行文本表示 | 17 |
 | sig_atomic_t | sig_atomic_t | 保证原子访问的数据类型，保留原文 | 21 |
 | sigaltstack() | sigaltstack() | 建立/查询备用信号栈的系统调用，保留原文 | 21 |
@@ -671,6 +711,7 @@ hide:
 | software clock | 软件时钟 | 内核以节拍为单位维护的时钟 | 10 |
 | software interrupt | 软件中断 | 信号常被描述为软件中断，类比硬件中断打断程序正常执行流 | 20 |
 | soname | soname | 共享库的别名（ELF 中的 DT_SONAME 标签），保留原文不译 | 41 |
+| sparse array | 稀疏数组 | 只使用少量分散元素的大数组 | 49 |
 | sparsely populated file | 稀疏文件 | 含大量空洞、占用磁盘块少于名义大小的文件 | 4 |
 | spatial locality | 空间局部性 | 倾向于访问与最近访问地址邻近的内存 | 6 |
 | spawn | spawn（派生） | 其他操作系统中合并 fork 与 exec 的单一操作；posix_spawn() 亦基于此概念 | 24 |
@@ -700,6 +741,7 @@ hide:
 | stdio library | stdio 库 | C 标准 I/O 函数库 | 2 |
 | sticky bit | sticky 位 | 权限位 01000；目录上作受限删除标志 | 15 |
 | STREAMS | STREAMS 机制 | System V 的流式 I/O 框架，与 stdio 流无关，主线 Linux 内核未实现 | 13 |
+| strict overcommitting | 严格过量提交 | overcommit_memory 为 2 时对所有 mmap() 分配严格记账 | 49 |
 | subvert | 破坏 | 通过缺陷或恶意输入使程序按攻击者意图行事 | 38 |
 | superblock | 超级块 | 紧随引导块、记录文件系统参数信息的块 | 14 |
 | superuser | 超级用户 | 用户 ID 为 0、通常登录名为 root 的用户 | 2 |
@@ -710,6 +752,7 @@ hide:
 | SUSv4 | SUSv4 | 单一 UNIX 规范第 4 版，等同 POSIX.1-2008 | 1 |
 | swap area | 交换区 | 用于补充 RAM 的预留磁盘空间 | 2 |
 | swap file | 交换文件 | 换出页可能泄露明文口令 | 8 |
+| swap space overcommitting | 交换空间过量提交 | 允许分配的虚拟内存总量超过 RAM 与交换空间之和 | 49 |
 | symbol relocation | 符号重定位 | 运行时把符号引用修改为其实际虚拟内存位置的过程 | 41 |
 | symbol versioning | 符号版本化 | 让单个共享库提供同一符号多个版本的机制 | 42 |
 | symbol visibility | 符号可见性 | 符号能否被库外绑定或解析的属性 | 42 |
@@ -786,6 +829,7 @@ hide:
 | transaction | 事务 | 一组相关的元数据更新 | 14 |
 | transfer time | 传输时间 | 实际传输所需块的时间 | 14 |
 | transitional LFS API | 过渡性 LFS API | 以 64 为后缀的函数访问大文件的旧接口 | 5 |
+| translation look-aside buffer | 转换后备缓冲器 | TLB，缓存虚拟地址到物理地址的转换项 | 48 |
 | trap | 陷阱 | 陷入内核的机器指令机制 | 3 |
 | trap handler | 陷阱处理程序 | 内核处理陷阱的例程 | 3 |
 | triple indirect pointer | 三重间接指针 | 三重间接寻址的最高层指针 | 14 |
@@ -797,6 +841,8 @@ hide:
 | udev | udev | Linux 2.6 中动态维护 /dev 下设备项的程序 | 14 |
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
 | unbuffered | 不缓冲 | stdio 缓冲模式 _IONBF，stderr 的默认模式 | 13 |
+| undo entry | 撤销条目 | 记录 SEM_UNDO 操作的条目 | 47 |
+| unified virtual memory | 统一虚拟内存 | 映射的页与缓冲区高速缓存共享同一批物理页 | 49 |
 | uninitialized data segment | 未初始化数据段 | 存放未显式初始化的全局与静态变量，程序启动前由系统清零 | 6 |
 | uninterruptible process sleep | 不可中断进程睡眠 | TASK_UNINTERRUPTIBLE 状态，如等待磁盘 I/O 完成，信号递送被推迟 | 22 |
 | universal I/O model | 通用 I/O 模型 | open/read/write/close 一组系统调用 | 4 |
@@ -828,6 +874,7 @@ hide:
 | virtual file system | 虚拟文件系统 | 以文件接口暴露内核对象的文件系统 | 2 |
 | virtual kernel | 虚拟内核 | 虚拟化实现中与同一硬件上其他内核相互隔离的内核实例 | 38 |
 | virtual memory | 虚拟内存 | 进程独占的虚拟地址空间抽象 | 2 |
+| virtual memory area | 虚拟内存区域 | VMA，内核对一段连续映射的描述结构 | 49 |
 | virtual memory file system | 虚拟内存文件系统 | 驻留内存、必要时可使用交换空间的文件系统 | 14 |
 | virtual memory management | 虚拟内存管理 | 利用引用局部性高效使用 CPU 与 RAM 的技术 | 6 |
 | virtual server | 虚拟服务器 | 建立在虚拟内核之上的服务器，隔离性强于 chroot 监牢 | 38 |

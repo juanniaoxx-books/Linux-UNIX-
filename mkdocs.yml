@@ -118,6 +118,9 @@ nav:
       - 第 44 章　管道与 FIFO: chapters/ch44.md
       - 第 45 章　System V IPC 简介: chapters/ch45.md
       - 第 46 章　System V 消息队列: chapters/ch46.md
+      - 第 47 章　System V 信号量: chapters/ch47.md
+      - 第 48 章　System V 共享内存: chapters/ch48.md
+      - 第 49 章　内存映射: chapters/ch49.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

@@ -511,4 +511,47 @@
 <a href="../chapters/ch46/#469-system-v-消息队列的缺点">46.9 System V 消息队列的缺点</a>
 <a href="../chapters/ch46/#4610-总结">46.10 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch47/"><span class="toc-ch-no">第 47 章</span><span class="toc-ch-title">System V 信号量</span><span class="toc-ch-en">System V Semaphores</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch47/#471-概述">47.1 概述</a>
+<a href="../chapters/ch47/#472-创建或打开一个信号量集">47.2 创建或打开一个信号量集</a>
+<a href="../chapters/ch47/#473-信号量控制操作">47.3 信号量控制操作</a>
+<a href="../chapters/ch47/#474-信号量关联数据结构">47.4 信号量关联数据结构</a>
+<a href="../chapters/ch47/#475-信号量初始化">47.5 信号量初始化</a>
+<a href="../chapters/ch47/#476-信号量操作">47.6 信号量操作</a>
+<a href="../chapters/ch47/#477-多个被阻塞的信号量操作的处理">47.7 多个被阻塞的信号量操作的处理</a>
+<a href="../chapters/ch47/#478-信号量撤销值">47.8 信号量撤销值</a>
+<a href="../chapters/ch47/#479-实现二值信号量协议">47.9 实现二值信号量协议</a>
+<a href="../chapters/ch47/#4710-信号量限制">47.10 信号量限制</a>
+<a href="../chapters/ch47/#4711-system-v-信号量的缺点">47.11 System V 信号量的缺点</a>
+<a href="../chapters/ch47/#4712-小结">47.12 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch48/"><span class="toc-ch-no">第 48 章</span><span class="toc-ch-title">System V 共享内存</span><span class="toc-ch-en">System V Shared Memory</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch48/#481-概述">48.1 概述</a>
+<a href="../chapters/ch48/#482-创建或打开一个共享内存段">48.2 创建或打开一个共享内存段</a>
+<a href="../chapters/ch48/#483-使用共享内存">48.3 使用共享内存</a>
+<a href="../chapters/ch48/#484-示例通过共享内存传输数据">48.4 示例：通过共享内存传输数据</a>
+<a href="../chapters/ch48/#485-共享内存在虚拟内存中的位置">48.5 共享内存在虚拟内存中的位置</a>
+<a href="../chapters/ch48/#486-在共享内存中存储指针">48.6 在共享内存中存储指针</a>
+<a href="../chapters/ch48/#487-共享内存控制操作">48.7 共享内存控制操作</a>
+<a href="../chapters/ch48/#488-共享内存关联数据结构">48.8 共享内存关联数据结构</a>
+<a href="../chapters/ch48/#489-共享内存限制">48.9 共享内存限制</a>
+<a href="../chapters/ch48/#4810-小结">48.10 小结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch49/"><span class="toc-ch-no">第 49 章</span><span class="toc-ch-title">内存映射</span><span class="toc-ch-en">Memory Mappings</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch49/#491-概述">49.1 概述</a>
+<a href="../chapters/ch49/#492-创建映射mmap">49.2 创建映射：`mmap()`</a>
+<a href="../chapters/ch49/#493-解除映射munmap">49.3 解除映射：`munmap()`</a>
+<a href="../chapters/ch49/#494-文件映射">49.4 文件映射</a>
+<a href="../chapters/ch49/#495-同步映射区域msync">49.5 同步映射区域：`msync()`</a>
+<a href="../chapters/ch49/#496-mmap-的其他标志">49.6 `mmap()` 的其他标志</a>
+<a href="../chapters/ch49/#497-匿名映射">49.7 匿名映射</a>
+<a href="../chapters/ch49/#498-重映射映射区域mremap">49.8 重映射映射区域：`mremap()`</a>
+<a href="../chapters/ch49/#499-map_noreserve-与交换空间过量提交">49.9 `MAP_NORESERVE` 与交换空间过量提交</a>
+<a href="../chapters/ch49/#4910-map_fixed-标志">49.10 `MAP_FIXED` 标志</a>
+<a href="../chapters/ch49/#4911-非线性映射remap_file_pages">49.11 非线性映射：`remap_file_pages()`</a>
+<a href="../chapters/ch49/#4912-小结">49.12 小结</a>
+</div>
 </div>

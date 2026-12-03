@@ -840,3 +840,50 @@ msginfo structure	msginfo 结构	IPC_INFO 操作返回的、含消息队列各�
 client message queue	客户端消息队列	客户-服务器模型中每个客户端自建的消息队列	46
 file server	文件服务器	按客户端请求返回文件内容的服务器程序	46
 zero-length message	零长度消息	mtext 长度为 0 的消息，用于纯信号用途	46
+semaphore set	信号量集	semget() 一次创建的一组信号量	47
+semaphore set identifier	信号量集标识符	semget() 返回的 semid	47
+semun union	semun 联合体	semctl() 第四个参数所用的联合体，需程序自行定义	47
+semid_ds structure	semid_ds 结构	信号量集的关联数据结构，记录权限、时间与信号量个数	47
+sembuf structure	sembuf 结构	semop() 中描述单个信号量操作的结构	47
+semadj value	信号量调整值	SUSv3 将 semadj 译为 semaphore adjustment，即撤销总量	47
+sempid value	sempid 值	最后一个对该信号量执行 semop() 的进程 ID	47
+semncnt value	semncnt 值	当前等待该信号量值增加的进程数	47
+semzcnt value	semzcnt 值	当前等待该信号量值变为 0 的进程数	47
+undo entry	撤销条目	记录 SEM_UNDO 操作的条目	47
+semaphore undo structure	信号量撤销结构	存放 semadj 值的内核结构	47
+seminfo structure	seminfo 结构	IPC_INFO/SEM_INFO 操作返回的限制与使用信息结构	47
+binary semaphore protocol	二值信号量协议	仅取可用/已预留两种状态的简化信号量协议	47
+shared memory segment	共享内存段	多个进程共享同一物理内存页的段	48
+shared memory identifier	共享内存标识符	`shmget()` 返回、供后续 `shmat()`/`shmctl()` 使用的句柄	48
+attach	附加	把共享内存段纳入进程的虚拟地址空间	48
+huge page	大页	远大于常规页的内存页，如 x86-32 的 4 MB 页	48
+translation look-aside buffer	转换后备缓冲器	TLB，缓存虚拟地址到物理地址的转换项	48
+memory-resident	驻留内存	页面当前位于物理内存中	48
+shared memory low boundary address	共享内存低边界地址	SHMLBA，指定附加地址时需按此常数对齐	48
+shmid_ds structure	shmid_ds 结构	共享内存段的关联数据结构	48
+shminfo structure	shminfo 结构	`IPC_INFO` 操作返回的共享内存限制信息	48
+shm_info structure	shm_info 结构	`SHM_INFO` 操作返回的实际资源使用信息	48
+shared anonymous memory mapping	共享匿名内存映射	无对应文件、可在进程间共享的匿名映射	48
+fault in	调入	页面因被引用而装入物理内存	48
+memory-mapped I/O	内存映射 I/O	通过对映射内存的读写代替 read()/write() 完成文件 I/O	49
+memory-mapped file	内存映射文件	被映射到进程虚拟地址空间的文件	49
+private mapping	私有映射	MAP_PRIVATE，修改不对外可见、不写回文件	49
+shared mapping	共享映射	MAP_SHARED，修改对其他进程可见并写回文件	49
+private file mapping	私有文件映射	从文件内容初始化私有内存区域	49
+shared file mapping	共享文件映射	多进程共享同一文件区域并可写回文件	49
+private anonymous mapping	私有匿名映射	为零填充的进程私有内存分配，如 malloc() 大块分配	49
+shared anonymous mapping	共享匿名映射	fork() 后父子进程共享的匿名内存	49
+file-based mapping	基于文件的映射	文件映射的别称	49
+copy-on-write mapping	写时复制映射	私有映射的别称，修改时才复制页	49
+guard page	保护页	标记为 PROT_NONE、用于捕获越界访问的页	49
+page-aligned	页对齐	地址为系统页大小的整数倍	49
+unified virtual memory	统一虚拟内存	映射的页与缓冲区高速缓存共享同一批物理页	49
+lazy swap reservation	惰性交换空间预留	仅在页实际被访问时才预留交换空间	49
+swap space overcommitting	交换空间过量提交	允许分配的虚拟内存总量超过 RAM 与交换空间之和	49
+strict overcommitting	严格过量提交	overcommit_memory 为 2 时对所有 mmap() 分配严格记账	49
+obvious overcommit	明显过量提交	新映射大小超过当前可用空闲内存的情形	49
+out-of-memory killer	内存耗尽杀手	OOM killer，内存耗尽时选择并杀死进程	49
+sparse array	稀疏数组	只使用少量分散元素的大数组	49
+nonlinear mapping	非线性映射	文件页在连续内存中以不同顺序出现	49
+linear mapping	线性映射	文件页与内存页一一顺序对应	49
+virtual memory area	虚拟内存区域	VMA，内核对一段连续映射的描述结构	49
