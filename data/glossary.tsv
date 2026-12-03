@@ -706,3 +706,57 @@ level	级别	syslog 消息的严重程度（priority）	37
 selector	选择器	syslog.conf 规则中由 facility.level 构成的部分	37
 format-string attack	格式化字符串攻击	把用户输入直接当作格式串所导致的攻击	37
 system break-in	系统入侵	未经授权进入系统的行为	37
+privileged program	特权程序	以特权身份运行、可访问普通用户不可用资源的程序	38
+least privilege	最小特权	程序始终只持有完成当前任务所需的特权	38
+temporarily drop privileges	临时放弃特权	如用 seteuid(getuid()) 暂时降低权限，需要时再取回	38
+permanently drop privileges	永久放弃特权	重置全部用户/组 ID，使保存的设置 ID 也一并失效	38
+reacquire privileges	重新获得特权	借助保存的设置用户 ID 恢复有效用户 ID	38
+compromise	攻破	系统、程序或安全因缺陷或攻击而受损	38
+subvert	破坏	通过缺陷或恶意输入使程序按攻击者意图行事	38
+sensitive information	敏感信息	口令等不应留在内存或核心转储中的数据	38
+virtual server	虚拟服务器	建立在虚拟内核之上的服务器，隔离性强于 chroot 监牢	38
+virtual kernel	虚拟内核	虚拟化实现中与同一硬件上其他内核相互隔离的内核实例	38
+time-of-check, time-of-use race condition	检查时-使用时竞争条件	检查之后环境被改变，程序仍依据失效的假设行事	38
+publicly writable directory	公共可写目录	如 /tmp，任意用户均可在其中创建文件	38
+buffer overrun	缓冲区溢出	输入值或复制的字符串超出已分配的缓冲区空间	38
+stack crashing	栈破坏	利用缓冲区溢出把精心编码的字节写入栈帧以执行任意代码	38
+stack smashing	栈粉碎	stack crashing 的别称	38
+address-space randomization	地址空间随机化	随机变化栈及内存映射位置以增加攻击难度	38
+denial-of-service attack	拒绝服务攻击	使合法客户端无法使用某项服务	38
+load throttling	负载抑制	负载超过预定限制时丢弃请求	38
+algorithmic-complexity attack	算法复杂度攻击	构造输入使数据结构退化、性能骤降	38
+disk quota	磁盘配额	限制用户或组可用的磁盘空间	38
+spoof	伪造	如伪造网络数据包的源 IP 地址	38
+distributed attack	分布式攻击	借助多台不知情的中间主机向目标发起攻击	38
+securebits flag	securebits 标志	控制能力在 exec 前后如何保留的标志	38
+capability set	能力集	进程或文件关联的 permitted/effective/inheritable 集合	39
+permitted capability set	许可能力集	能力集之一，为有效集的上界	39
+effective capability set	有效能力集	内核执行权限检查时实际使用的能力集	39
+inheritable capability set	可继承能力集	可跨越 exec() 传递、再与文件可继承集按位与	39
+capability bounding set	能力边界集	限制 exec() 可获得的能力，并作为可继承集上界	39
+file capability set	文件能力集	与可执行文件关联的能力集，存于 security.capability	39
+capability-dumb	能力无感知的	不知道能力机制、按传统 set-user-ID-root 方式设计的程序	39
+capability-aware	能力感知的	按能力框架设计、自行升降能力的程序	39
+securebits	securebits	机制名，正文保留原文；相关标志为 SECBIT_*	39
+capability-only environment	纯能力环境	root 不享受任何特殊待遇、仅靠能力授权的环境	39
+root semantics	root 语义	root 拥有全部特权、exec 时忽略文件能力的传统行为	39
+privilege check	权限检查	内核判断进程是否具备执行某操作的权限	39
+coarse granularity	粗粒度	以有效用户 ID 是否为 0 划分权限的缺点	39
+security extended attribute	安全扩展属性	文件能力存放于名为 security.capability 的扩展属性	39
+forced capability	强制能力	文件许可能力的旧称，已废弃	39
+allowed capability	允许能力	文件可继承能力的旧称，已废弃	39
+system-wide capability bounding set	系统级能力边界集	2.6.25 前全系统共用的能力边界集	39
+capability transformation	能力转换	exec() 时按公式由旧能力集和文件能力集算出新能力集	39
+per-thread attribute	每线程属性	能力与能力边界集实际按线程维护	39
+login accounting	登录记账	记录当前及历史登录与注销的机制	40
+login accounting file	登录记账文件	utmp、wtmp、lastlog 等文件的总称	40
+utmp file	utmp 文件	记录当前已登录用户	40
+wtmp file	wtmp 文件	全部登录与注销的审计线索	40
+audit trail	审计线索	按时间顺序保留的历史记录	40
+login session	登录会话	一次用户登录到注销的完整过程	40
+utmpx structure	utmpx 结构	utmp/wtmp 记录的结构体，定义于 <utmpx.h>	40
+run-level	运行级	init 控制的系统运行状态	40
+terminal line	终端线路	连接到系统的终端设备通道	40
+login process	登录进程	代表一次用户登录的会话首进程，如 login(1)	40
+lastlog file	lastlog 文件	按用户 ID 索引记录最后登录时间	40
+process termination status	进程终止状态	记录进程因何终止的状态值	40

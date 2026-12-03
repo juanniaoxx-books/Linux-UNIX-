@@ -397,4 +397,44 @@
 <a href="../chapters/ch37/#375-用-syslog-记录消息和错误">37.5 用 syslog 记录消息和错误</a>
 <a href="../chapters/ch37/#376-总结">37.6 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch38/"><span class="toc-ch-no">第 38 章</span><span class="toc-ch-title">编写安全的特权程序</span><span class="toc-ch-en">Writing Secure Privileged Programs</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch38/#381-是否需要-set-user-id-或-set-group-id-程序">38.1 是否需要 set-user-ID 或 set-group-ID 程序？</a>
+<a href="../chapters/ch38/#382-以最小特权运行">38.2 以最小特权运行</a>
+<a href="../chapters/ch38/#383-执行程序时要小心">38.3 执行程序时要小心</a>
+<a href="../chapters/ch38/#384-避免泄露敏感信息">38.4 避免泄露敏感信息</a>
+<a href="../chapters/ch38/#385-限制进程的活动范围">38.5 限制进程的活动范围</a>
+<a href="../chapters/ch38/#386-警惕信号与竞争条件">38.6 警惕信号与竞争条件</a>
+<a href="../chapters/ch38/#387-执行文件操作和文件-io-时的陷阱">38.7 执行文件操作和文件 I/O 时的陷阱</a>
+<a href="../chapters/ch38/#388-不要信任输入或环境">38.8 不要信任输入或环境</a>
+<a href="../chapters/ch38/#389-警惕缓冲区溢出">38.9 警惕缓冲区溢出</a>
+<a href="../chapters/ch38/#3810-警惕拒绝服务攻击">38.10 警惕拒绝服务攻击</a>
+<a href="../chapters/ch38/#3811-检查返回状态并安全失败">38.11 检查返回状态并安全失败</a>
+<a href="../chapters/ch38/#3812-总结">38.12 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch39/"><span class="toc-ch-no">第 39 章</span><span class="toc-ch-title">能力（capabilities）</span><span class="toc-ch-en">Capabilities</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch39/#391-能力的动机">39.1 能力的动机</a>
+<a href="../chapters/ch39/#392-linux-能力">39.2 Linux 能力</a>
+<a href="../chapters/ch39/#393-进程能力与文件能力">39.3 进程能力与文件能力</a>
+<a href="../chapters/ch39/#394-现代能力实现">39.4 现代能力实现</a>
+<a href="../chapters/ch39/#395-exec-期间进程能力的转换">39.5 exec() 期间进程能力的转换</a>
+<a href="../chapters/ch39/#396-修改用户-id-对进程能力的影响">39.6 修改用户 ID 对进程能力的影响</a>
+<a href="../chapters/ch39/#397-以编程方式修改进程能力">39.7 以编程方式修改进程能力</a>
+<a href="../chapters/ch39/#398-创建纯能力环境">39.8 创建纯能力环境</a>
+<a href="../chapters/ch39/#399-探测程序所需的能力">39.9 探测程序所需的能力</a>
+<a href="../chapters/ch39/#3910-旧内核与不支持文件能力的系统">39.10 旧内核与不支持文件能力的系统</a>
+<a href="../chapters/ch39/#3911-总结">39.11 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch40/"><span class="toc-ch-no">第 40 章</span><span class="toc-ch-title">登录记账</span><span class="toc-ch-en">Login Accounting</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch40/#401-utmp-与-wtmp-文件概述">40.1 utmp 与 wtmp 文件概述</a>
+<a href="../chapters/ch40/#402-utmpx-api">40.2 utmpx API</a>
+<a href="../chapters/ch40/#403-utmpx-结构">40.3 utmpx 结构</a>
+<a href="../chapters/ch40/#404-从-utmp-与-wtmp-文件读取信息">40.4 从 utmp 与 wtmp 文件读取信息</a>
+<a href="../chapters/ch40/#405-获取登录名getlogin">40.5 获取登录名：getlogin()</a>
+<a href="../chapters/ch40/#406-为登录会话更新-utmp-与-wtmp-文件">40.6 为登录会话更新 utmp 与 wtmp 文件</a>
+<a href="../chapters/ch40/#407-lastlog-文件">40.7 lastlog 文件</a>
+<a href="../chapters/ch40/#408-总结">40.8 总结</a>
+</div>
 </div>

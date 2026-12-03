@@ -109,6 +109,9 @@ nav:
       - 第 35 章　进程优先级与调度: chapters/ch35.md
       - 第 36 章　进程资源: chapters/ch36.md
       - 第 37 章　守护进程: chapters/ch37.md
+      - 第 38 章　编写安全的特权程序: chapters/ch38.md
+      - 第 39 章　能力（capabilities）: chapters/ch39.md
+      - 第 40 章　登录记账: chapters/ch40.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
