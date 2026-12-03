@@ -37,6 +37,10 @@ def ids_of(path):
 
 
 for html_file in SITE.rglob("*.html"):
+    # MkDocs 的 404 模板使用相对站点根目录的绝对 URL，且可能被部署在任意深度，
+    # 不能按本地文件路径解析；跳过它，其余页面照常检查。
+    if html_file.name == "404.html":
+        continue
     p = P()
     p.feed(html_file.read_text(encoding="utf-8", errors="ignore"))
     for kind, url in p.links:

@@ -333,6 +333,9 @@ def sync_nav(book):
 
 def main():
     book = load_book()
+    total_chapters = len(book["chapters"])
+    # 只构建已经产出译文的章节；未翻译章仍保留在 book.yml 注册表中
+    book["chapters"] = [c for c in book["chapters"] if (ROOT / c["src"]).exists()]
     info = write_chapters(book)
     (DOCS / "contents.md").write_text(build_contents(book, info) + "\n", encoding="utf-8")
     (DOCS / "glossary.md").write_text(build_glossary(book) + "\n", encoding="utf-8")
@@ -344,7 +347,7 @@ def main():
         index.write_text(text, encoding="utf-8")
     sync_images()
     sync_nav(book)
-    print("已生成 %d 个章节页、目录、术语表，并同步导航。" % len(book["chapters"]))
+    print("已生成 %d 个章节页（全书 %d 章）、目录、术语表，并同步导航。" % (len(book["chapters"]), total_chapters))
 
 
 if __name__ == "__main__":

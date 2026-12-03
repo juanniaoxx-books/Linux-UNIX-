@@ -63,16 +63,18 @@ def chapter_map(reader):
     entries = outline_entries(reader)
     chapters = []
     current = None
+    cur_depth = None
     for e in entries:
         title = (e["title"] or "").strip()
-        if e["depth"] == 1 and (
+        if e["depth"] <= 1 and (
             re.match(r"^Chapter\s+\d+\s", title)
             or re.match(r"^\d+:\s*\S", title)  # TLPI 风格 "15:File Attributes"
         ):
+            cur_depth = e["depth"]
             current = {"title": title, "start": e["page"], "sections": [], "end": None}
             chapters.append(current)
-        elif e["depth"] == 2 and current is not None:
-            current["sections"].append({"title": (e["title"] or "").strip(), "page": e["page"]})
+        elif current is not None and cur_depth is not None and e["depth"] == cur_depth + 1:
+            current["sections"].append({"title": title, "page": e["page"]})
     for i, c in enumerate(chapters):
         nxt = chapters[i + 1]["start"] if i + 1 < len(chapters) else len(reader.pages)
         body_end = nxt

@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -125,7 +126,7 @@ def main():
              "  publisher: %s" % args.publisher, "  site_url: %s" % args.site_url,
              "  repo: %s" % args.repo, "volumes:"]
     for v in vols:
-        lines.append("  - {no: %s, zh: %s, en: %s}" % (v["no"], v["zh"], v["en"]))
+        lines.append('  - {"no": %s, "zh": %s, "en": %s}' % (json.dumps(v["no"], ensure_ascii=False), json.dumps(v["zh"], ensure_ascii=False), json.dumps(v["en"], ensure_ascii=False)))
     lines.append("chapters:")
     for c, v in zip(chapters, vol_of):
         lines.append("  - {num: %d, src: c%d.md, vol: %d, zh: 第%d章, en: %s}" % (c["num"], c["num"], v, c["num"], c["en"]))

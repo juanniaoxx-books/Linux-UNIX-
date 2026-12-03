@@ -95,7 +95,8 @@ def main():
     body = re.sub(r"^!!! abstract.*(?:\n(?:[ \t]{4,}.*|[ \t]*)\n)+", "", body, flags=re.M)
     body = re.sub(r"^## 术语表[\s\S]*$", "", body, flags=re.M)
     body = re.sub(r"^[ \t]*•[ \t]+", "- ", body, flags=re.M)
-    body = re.sub(r"^[ \t]*•[ \t]+", "- ", body, flags=re.M)
+    # TLPI 的 Wingdings 项目符号被抽取为 "z"
+    body = re.sub(r"^[ \t]*z[ \t]+", "- ", body, flags=re.M)
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
 
     counter = [0]
