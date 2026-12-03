@@ -107,4 +107,15 @@
 <a href="../chapters/ch09/#97-获取与修改进程凭证">9.7 获取与修改进程凭证</a>
 <a href="../chapters/ch09/#98-小结">9.8 小结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch10/"><span class="toc-ch-no">第 10 章</span><span class="toc-ch-title">时间</span><span class="toc-ch-en">Time</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch10/#101-日历时间">10.1 日历时间</a>
+<a href="../chapters/ch10/#102-时间转换函数">10.2 时间转换函数</a>
+<a href="../chapters/ch10/#103-时区">10.3 时区</a>
+<a href="../chapters/ch10/#104-区域设置locales">10.4 区域设置（Locales）</a>
+<a href="../chapters/ch10/#105-设置系统时钟">10.5 设置系统时钟</a>
+<a href="../chapters/ch10/#106-软件时钟jiffies">10.6 软件时钟（Jiffies）</a>
+<a href="../chapters/ch10/#107-进程时间">10.7 进程时间</a>
+<a href="../chapters/ch10/#108-小结">10.8 小结</a>
+</div>
 </div>

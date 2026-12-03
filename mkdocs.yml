@@ -81,6 +81,7 @@ nav:
       - 第 7 章　内存分配: chapters/ch07.md
       - 第 8 章　用户与组: chapters/ch08.md
       - 第 9 章　进程凭证: chapters/ch09.md
+      - 第 10 章　时间: chapters/ch10.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md

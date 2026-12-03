@@ -278,3 +278,38 @@ NGROUPS_MAX	NGROUPS_MAX	进程可隶属的附加组数量上限，2.6.4 起为 6
 CAP_SETUID	CAP_SETUID	允许进程任意修改其用户 ID 的能力	9
 CAP_SETGID	CAP_SETGID	允许进程任意修改其组 ID 的能力	9
 CAP_FOWNER	CAP_FOWNER	允许进程为任意文件设置 set-user-ID/set-group-ID 位的能力	9
+wall clock time	墙上时钟时间	经过时间的同义说法	10
+Epoch	纪元	UNIX 纪元，即 1970-01-01 00:00:00 UTC	10
+Coordinated Universal Time	协调世界时	UTC，旧称格林尼治标准时间	10
+Greenwich Mean Time	格林尼治标准时间	GMT，UTC 的旧称	10
+broken-down time	分解时间	把日历时间拆成年、月、日、时、分、秒等字段的 struct tm	10
+leap second	闰秒	为使人历与回归年一致而偶尔插入的 1 秒	10
+tropical year	回归年	天文意义上的精确年，约 365.24219 天	10
+Year 2038 problem	2038 年问题	32 位有符号 time_t 在 2038-01-19 溢出的问题	10
+timezone	时区	按地理位置划分的时间制度	10
+daylight saving time	夏令时	DST，夏季把时钟拨快的制度	10
+DST regime	夏令时制度	某一时区施行夏令时的规则集合	10
+timezone file	时区文件	/usr/share/zoneinfo 下描述某地区时间制度的文件	10
+locale	区域设置	依赖语言与文化习惯的用户环境子集	10
+internationalization	国际化	使程序可适配多种语言与区域的过程，常缩写为 I18N	10
+localization	本地化	使程序在特定区域按当地习惯工作的过程	10
+locale category	区域设置类别	LC_TIME、LC_NUMERIC 等类别常量	10
+codeset	编码集	区域设置名中指定的字符编码集	10
+normalized codeset	规范化编码集	去掉非字母数字字符、转小写并加 iso 前缀的编码集名	10
+collation rule	排序规则	定义字符集「字母」顺序的规则	10
+conversion specification	转换说明	printf/strftime 等格式串中以 % 开头的片段	10
+jiffy	节拍	软件时钟的计时单位，长度由内核常量 HZ 决定	10
+clock tick	时钟滴答	clock_t 的计时单位；每秒滴答数由 sysconf(_SC_CLK_TCK) 取得	10
+software clock	软件时钟	内核以节拍为单位维护的时钟	10
+hardware clock	硬件时钟	计算机体系结构内置、供内核度量时间的时钟	10
+process time	进程时间	进程自创建以来消耗的 CPU 时间	10
+user CPU time	用户态 CPU 时间	进程在用户态执行所耗时间	10
+system CPU time	内核态 CPU 时间	进程在内核态执行系统调用等所耗时间	10
+Network Time Protocol	网络时间协议	NTP，用于同步系统时钟的协议	10
+CAP_SYS_TIME	CAP_SYS_TIME	允许进程修改系统时钟的能力	10
+territory	地区	区域设置命名中的地区部分	10
+modifier	修饰符	区域设置命名中的附加修饰部分	10
+message catalog	消息目录	存放本地化消息的目录	10
+system clock	系统时钟	由内核维护的日历时间	10
+virtual time	虚拟时间	进程在用户态执行所花的 CPU 时间，即 user CPU time	10
+round-robin time-sharing	轮转分时调度	按时间片轮流分配 CPU 的调度算法	10

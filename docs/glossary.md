@@ -30,6 +30,7 @@ hide:
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
 | binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
 | block | 块 | 文件系统分配磁盘空间的基本单位 | 4 |
+| broken-down time | 分解时间 | 把日历时间拆成年、月、日、时、分、秒等字段的 struct tm | 10 |
 | BSD | BSD | Berkeley Software Distribution | 1 |
 | bss segment | bss 段 | 未初始化数据段的别称，源自旧汇编助记符 block started by symbol | 6 |
 | buffer cache | 缓冲区高速缓存 | 内核用于缓存磁盘 I/O 的内存区域 | 4 |
@@ -38,10 +39,14 @@ hide:
 | CAP_FOWNER | CAP_FOWNER | 允许进程为任意文件设置 set-user-ID/set-group-ID 位的能力 | 9 |
 | CAP_SETGID | CAP_SETGID | 允许进程任意修改其组 ID 的能力 | 9 |
 | CAP_SETUID | CAP_SETUID | 允许进程任意修改其用户 ID 的能力 | 9 |
+| CAP_SYS_TIME | CAP_SYS_TIME | 允许进程修改系统时钟的能力 | 10 |
 | capability | 能力 | Linux 2.2 起将超级用户特权细分成的单元 | 2 |
 | client-server | 客户-服务器 | 由客户端与服务器两个进程组成的应用架构 | 2 |
+| clock tick | 时钟滴答 | clock_t 的计时单位；每秒滴答数由 sysconf(_SC_CLK_TCK) 取得 | 10 |
 | close-on-exec flag | 执行时关闭标志 | FD_CLOEXEC，exec 时自动关闭描述符 | 4 |
 | coalesce | 合并 | 把相邻的空闲块合并为一个更大的空闲块 | 7 |
+| codeset | 编码集 | 区域设置名中指定的字符编码集 | 10 |
+| collation rule | 排序规则 | 定义字符集「字母」顺序的规则 | 10 |
 | command interpreter | 命令解释器 | 读取并执行用户命令的程序 | 2 |
 | command-line argument | 命令行参数 | 运行程序时在命令行提供的词 | 2 |
 | command-line option | 命令行选项 | 以连字符开头的命令行参数 | 3 |
@@ -52,17 +57,21 @@ hide:
 | conformance test | 一致性测试 | 判定实现是否符合规范的测试 | 1 |
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
 | controlling terminal | 控制终端 | 与会话关联、至多一个会话可占用的终端 | 2 |
+| conversion specification | 转换说明 | printf/strftime 等格式串中以 % 开头的片段 | 10 |
+| Coordinated Universal Time | 协调世界时 | UTC，旧称格林尼治标准时间 | 10 |
 | core dump | 核心转储 | 进程异常终止时生成的内存转储文件 | 3 |
 | credentials | 凭证 | 进程用户 ID 与组 ID 的简称，同 process credentials | 9 |
 | current working directory | 当前工作目录 | 解释相对路径名的基准目录 | 2 |
 | daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
 | dangling link | 悬空链接 | 指向不存在文件的符号链接 | 2 |
+| daylight saving time | 夏令时 | DST，夏季把时钟拨快的制度 | 10 |
 | default access control list | 默认访问控制列表 | 父目录上的可选 ACL，影响新文件权限 | 4 |
 | DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
 | directory | 目录 | 内容为文件名及对应引用表的特殊文件 | 2 |
 | directory part | 目录部分 | 路径名中最后一个斜杠之前的部分 | 2 |
 | directory permissions | 目录权限 | 影响能否访问或创建目录中的文件 | 4 |
 | distribution | 发行版 | Linux 内核与用户态软件的组合与分发 | 1 |
+| DST regime | 夏令时制度 | 某一时区施行夏令时的规则集合 | 10 |
 | dynamic data structure | 动态数据结构 | 大小仅在运行时才能确定的数据结构，如链表、二叉树 | 7 |
 | dynamic linker | 动态链接器 | 运行时加载共享库并完成符号解析的程序 | 2 |
 | effective user ID | 有效用户 ID | 决定进程访问受保护资源权限的用户 ID | 2 |
@@ -70,6 +79,7 @@ hide:
 | encrypted password | 加密口令 | 经 crypt() 单向变换后存放的口令串 | 8 |
 | environment list | 环境列表 | 进程用户空间内存中维护的环境变量集合 | 2 |
 | environment variable | 环境变量 | 环境列表中 name=value 字符串的 name 部分 | 6 |
+| Epoch | 纪元 | UNIX 纪元，即 1970-01-01 00:00:00 UTC | 10 |
 | errno | errno | 全局整数变量，保留原文 | 3 |
 | error-diagnostic function | 错误诊断函数 | 本书示例中统一处理错误的函数 | 3 |
 | execed file | 被执行的文件 | 作为 exec() 参数装入进程内存的可执行文件 | 9 |
@@ -97,12 +107,14 @@ hide:
 | GNU C Library | GNU C 库 | glibc，Linux 上最常用的 C 库实现 | 3 |
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
 | GPL | GNU 通用公共许可证 | GNU General Public License | 1 |
+| Greenwich Mean Time | 格林尼治标准时间 | GMT，UTC 的旧称 | 10 |
 | group file | 组文件 | /etc/group，每行四个冒号分隔字段 | 8 |
 | group ID | 组 ID | GID，组的数字标识 | 2 |
 | group membership | 组成员身份 | 用户属于某个组的关系 | 8 |
 | group password | 组口令 | 组的可选口令，现极少使用 | 8 |
 | hard limit | 硬限制 | 软限制最多可调整到的上限 | 2 |
 | hard link | 硬链接 | 目录中「文件名 + 指针」形式的链接 | 2 |
+| hardware clock | 硬件时钟 | 计算机体系结构内置、供内核度量时间的时钟 | 10 |
 | hashing function | 散列函数 | 如 MD5 一类的复杂哈希函数 | 8 |
 | header file | 头文件 | 声明函数原型与常量的文件 | 3 |
 | heap | 堆 | 运行时可动态分配变量内存的区域 | 6 |
@@ -115,8 +127,10 @@ hide:
 | init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
 | initialized data segment | 已初始化数据段 | 存放显式初始化的全局与静态变量，值从可执行文件读入 | 6 |
 | inline code | 内联代码 | 由编译器直接展开、无需函数调用开销的代码 | 7 |
+| internationalization | 国际化 | 使程序可适配多种语言与区域的过程，常缩写为 I18N | 10 |
 | interprocess communication | 进程间通信 | IPC，进程之间交换数据与同步动作的机制 | 2 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
+| jiffy | 节拍 | 软件时钟的计时单位，长度由内核常量 HZ 决定 | 10 |
 | job control | 作业控制 | shell 中同时执行和操作多个命令的交互功能 | 2 |
 | journaling file system | 日志文件系统 | 记录变更日志的文件系统 | 1 |
 | kernel | 内核 | 操作系统的核心 | 1 |
@@ -126,11 +140,15 @@ hide:
 | Large File Summit | 大文件峰会 | LFS，扩展 SUSv2 以支持大文件 | 5 |
 | large file support | 大文件支持 | 32 位系统上访问大文件的机制 | 4 |
 | LDAP | 轻量目录访问协议 | Lightweight Directory Access Protocol，网络目录服务 | 8 |
+| leap second | 闰秒 | 为使人历与回归年一致而偶尔插入的 1 秒 | 10 |
 | LFS | LFS | Large File Summit 的缩写 | 5 |
 | library function | 库函数 | 标准 C 库中的函数 | 3 |
 | link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
+| locale | 区域设置 | 依赖语言与文化习惯的用户环境子集 | 10 |
+| locale category | 区域设置类别 | LC_TIME、LC_NUMERIC 等类别常量 | 10 |
 | locality of reference | 引用局部性 | 程序倾向于集中访问相近或最近访问过的内存地址 | 6 |
+| localization | 本地化 | 使程序在特定区域按当地习惯工作的过程 | 10 |
 | login name | 登录名 | 用户登录时输入的唯一名称；username 为同义俗称 | 8 |
 | login shell | 登录 shell | 用户登录时创建以运行 shell 的进程 | 2 |
 | LSB | Linux 标准库 | Linux Standard Base，Linux 的二进制兼容标准 | 1 |
@@ -145,15 +163,19 @@ hide:
 | memory leak | 内存泄漏 | 长期运行的程序持续分配却不释放，导致堆不断增长 | 7 |
 | memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
 | memory protection | 内存保护 | 通过页表项标记页的可读、可写、可执行属性 | 6 |
+| message catalog | 消息目录 | 存放本地化消息的目录 | 10 |
 | message digest | 消息摘要 | MD5 对输入产生的 128 位散列值 | 8 |
+| modifier | 修饰符 | 区域设置命名中的附加修饰部分 | 10 |
 | mutex | 互斥量 | 线程间同步原语 | 2 |
 | name-value pair | 名-值对 | 环境列表中 name=value 形式的信息单元 | 6 |
 | Network Information System | 网络信息系统 | 原文作 Network Information System (NIS)，在网络中分发口令等信息；标准名亦作 Network Information Service | 8 |
+| Network Time Protocol | 网络时间协议 | NTP，用于同步系统时钟的协议 | 10 |
 | NGROUPS_MAX | NGROUPS_MAX | 进程可隶属的附加组数量上限，2.6.4 起为 65536 | 9 |
 | nonblocking | 非阻塞 | 不因等待而挂起的调用方式 | 3 |
 | nonblocking I/O | 非阻塞 I/O | 由 O_NONBLOCK 标志启用 | 5 |
 | nonblocking mode | 非阻塞模式 | O_NONBLOCK，I/O 不阻塞 | 4 |
 | nonlocal goto | 非局部跳转 | 从当前函数跳转到另一函数中某位置的跳转 | 6 |
+| normalized codeset | 规范化编码集 | 去掉非字母数字字符、转小写并加 iso 前缀的编码集名 | 10 |
 | object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
 | off-by-one error | 差一错误 | 循环或指针运算中多访问或少访问一个字节的错误 | 7 |
 | one-way encryption | 单向加密 | 无法由密文反推明文的变换 | 8 |
@@ -187,6 +209,7 @@ hide:
 | process group | 进程组 | 一组相关进程，共享进程组标识 | 2 |
 | process group leader | 进程组组长 | 进程组中其 PID 成为进程组 ID 的进程 | 2 |
 | process ID | 进程 ID | PID，进程的唯一整数标识 | 2 |
+| process time | 进程时间 | 进程自创建以来消耗的 CPU 时间 | 10 |
 | program | 程序 | 描述如何在运行时构造进程的信息集合，与进程相区别 | 6 |
 | program break | 程序中断点 | 堆的顶端边界 | 6 |
 | program counter | 程序计数器 | 指向下一条待执行机器语言指令的寄存器 | 6 |
@@ -202,6 +225,7 @@ hide:
 | resident set | 驻留集 | 某时刻驻留于物理内存页框中的页的集合 | 6 |
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
+| round-robin time-sharing | 轮转分时调度 | 按时间片轮流分配 CPU 的调度算法 | 10 |
 | salt | 盐值 | crypt() 的 2 字符参数，扰动算法以抵御预计算攻击 | 8 |
 | saved group ID | 保存的组 ID | saved set-group-ID 的同义简称 | 9 |
 | saved set IDs | 保存的设置 ID | saved set-user-ID 与 saved set-group-ID 的合称 | 9 |
@@ -233,6 +257,7 @@ hide:
 | Single UNIX Specification | 单一 UNIX 规范 | SUS，The Open Group 的可移植性规范 | 1 |
 | SMP | 对称多处理 | Symmetric Multiprocessing | 1 |
 | soft limit | 软限制 | 限制进程实际可消耗资源量的限值 | 2 |
+| software clock | 软件时钟 | 内核以节拍为单位维护的时钟 | 10 |
 | sparsely populated file | 稀疏文件 | 含大量空洞、占用磁盘块少于名义大小的文件 | 4 |
 | spatial locality | 空间局部性 | 倾向于访问与最近访问地址邻近的内存 | 6 |
 | stable branch | 稳定分支 | 内核开发中的稳定版本线 | 1 |
@@ -260,19 +285,25 @@ hide:
 | synchronized write | 同步写 | O_SYNC，数据落盘后 write() 才返回 | 5 |
 | system call | 系统调用 | 进程请求内核服务的受控入口 | 3 |
 | system call service routine | 系统调用服务例程 | 内核中实现某系统调用的函数，如 sys_execve() | 3 |
+| system clock | 系统时钟 | 由内核维护的日历时间 | 10 |
+| system CPU time | 内核态 CPU 时间 | 进程在内核态执行系统调用等所耗时间 | 10 |
 | system data type | 系统数据类型 | SUSv3 规定的标准 typedef 类型 | 3 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
 | temporal locality | 时间局部性 | 倾向于在不久后再次访问刚访问过的地址 | 6 |
 | temporary file | 临时文件 | 程序运行期间使用、结束后删除的文件 | 5 |
 | termination status | 终止状态 | 进程终止时留给父进程检查的小非负整数 | 2 |
+| territory | 地区 | 区域设置命名中的地区部分 | 10 |
 | text segment | 文本段 | 存放程序机器语言指令、只读且可共享的内存段 | 6 |
 | The Open Group | The Open Group | UNIX 商标持有者 | 1 |
 | thread | 线程 | 共享同一虚拟内存与数据的执行流 | 2 |
+| timezone | 时区 | 按地理位置划分的时间制度 | 10 |
+| timezone file | 时区文件 | /usr/share/zoneinfo 下描述某地区时间制度的文件 | 10 |
 | tracing | 跟踪 | 把内存分配函数的调用记录到文件以供事后分析 | 7 |
 | transitional LFS API | 过渡性 LFS API | 以 64 为后缀的函数访问大文件的旧接口 | 5 |
 | trap | 陷阱 | 陷入内核的机器指令机制 | 3 |
 | trap handler | 陷阱处理程序 | 内核处理陷阱的例程 | 3 |
+| tropical year | 回归年 | 天文意义上的精确年，约 365.24219 天 | 10 |
 | umask | 文件模式创建掩码 | 影响新建文件的实际权限 | 4 |
 | uninitialized data segment | 未初始化数据段 | 存放未显式初始化的全局与静态变量，程序启动前由系统清零 | 6 |
 | universal I/O model | 通用 I/O 模型 | open/read/write/close 一组系统调用 | 4 |
@@ -281,6 +312,7 @@ hide:
 | unwinding the stack | 栈展开 | longjmp() 丢弃中间各函数栈帧、重置栈指针的过程 | 6 |
 | user account | 用户账户 | 口令文件中的一条用户记录 | 8 |
 | user authentication | 用户认证 | 依据用户名与口令验证身份 | 8 |
+| user CPU time | 用户态 CPU 时间 | 进程在用户态执行所耗时间 | 10 |
 | user ID | 用户 ID | UID，用户的数字标识 | 2 |
 | user list | 用户列表 | 组文件第四字段，逗号分隔的用户名 | 8 |
 | user mode | 用户态 | CPU 只能访问用户空间的运行模式 | 2 |
@@ -289,6 +321,9 @@ hide:
 | virtual file system | 虚拟文件系统 | 以文件接口暴露内核对象的文件系统 | 2 |
 | virtual memory | 虚拟内存 | 进程独占的虚拟地址空间抽象 | 2 |
 | virtual memory management | 虚拟内存管理 | 利用引用局部性高效使用 CPU 与 RAM 的技术 | 6 |
+| virtual time | 虚拟时间 | 进程在用户态执行所花的 CPU 时间，即 user CPU time | 10 |
+| wall clock time | 墙上时钟时间 | 经过时间的同义说法 | 10 |
 | wrapper function | 包装函数 | C 库中封装系统调用的函数 | 3 |
 | X/Open | X/Open | X/Open Company，后与 OSF 合并为 The Open Group | 1 |
+| Year 2038 problem | 2038 年问题 | 32 位有符号 time_t 在 2038-01-19 溢出的问题 | 10 |
 
