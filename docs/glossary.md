@@ -13,6 +13,9 @@ hide:
 | English | 中文 | 说明 | 章 |
 |---|---|---|---|
 | /proc file system | /proc 文件系统 | 以文件形式暴露内核数据结构的虚拟文件系统 | 2 |
+| access ACL | 访问 ACL | 决定进程访问文件时的权限 | 17 |
+| access control list (ACL) | 访问控制列表 | 逐用户或逐组指定文件权限的扩展权限机制，Linux 2.6 起支持 | 17 |
+| ACL entry | ACL 条目 | 由标签类型、可选标签限定符与权限集组成 | 17 |
 | aligned memory | 对齐内存 | 起始地址按指定 2 的幂边界对齐而分配的内存 | 7 |
 | alignment | 对齐 | 内存起始地址为某个指定倍数的性质 | 7 |
 | all-or-nothing | 要么全改要么不改 | setresuid() 等调用对多个 ID 的修改具备的原子语义 | 9 |
@@ -31,6 +34,7 @@ hide:
 | best-fit | 最佳适应 | 扫描空闲列表时取大小最接近需求的块的策略 | 7 |
 | binary format identification | 二进制格式标识 | 程序文件中描述可执行文件格式、供内核解释文件其余内容的元信息 | 6 |
 | bind mount | 绑定挂载 | 把目录或文件挂载到层级中另一位置的机制 | 14 |
+| bit mask | 位掩码 | 以位或方式组合指定所监控事件的掩码 | 19 |
 | block | 块 | 文件系统分配磁盘空间的基本单位 | 4 |
 | block device | 块设备 | 按块处理数据的设备，如磁盘、磁带机 | 14 |
 | block group | 块组 | ext2 把文件系统划分为的等大小分组 | 14 |
@@ -48,6 +52,7 @@ hide:
 | CAP_SYS_TIME | CAP_SYS_TIME | 允许进程修改系统时钟的能力 | 10 |
 | capability | 能力 | Linux 2.2 起将超级用户特权细分成的单元 | 2 |
 | character device | 字符设备 | 按逐字符处理数据的设备，如终端、键盘 | 14 |
+| chroot jail | chroot 监牢 | 通过 chroot() 把进程限制在文件系统某一子树中的隔离环境 | 18 |
 | client-server | 客户-服务器 | 由客户端与服务器两个进程组成的应用架构 | 2 |
 | clock tick | 时钟滴答 | clock_t 的计时单位；每秒滴答数由 sysconf(_SC_CLK_TCK) 取得 | 10 |
 | close-on-exec flag | 执行时关闭标志 | FD_CLOEXEC，exec 时自动关闭描述符 | 4 |
@@ -65,6 +70,7 @@ hide:
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
 | controlling terminal | 控制终端 | 与会话关联、至多一个会话可占用的终端 | 2 |
 | conversion specification | 转换说明 | printf/strftime 等格式串中以 % 开头的片段 | 10 |
+| cookie | cookie | 关联重命名相关事件的 32 位标识值 | 19 |
 | Coordinated Universal Time | 协调世界时 | UTC，旧称格林尼治标准时间 | 10 |
 | core dump | 核心转储 | 进程异常终止时生成的内存转储文件 | 3 |
 | credentials | 凭证 | 进程用户 ID 与组 ID 的简称，同 process credentials | 9 |
@@ -74,6 +80,7 @@ hide:
 | data block | 数据块 | 存放构成文件与目录的数据的块 | 14 |
 | daylight saving time | 夏令时 | DST，夏季把时钟拨快的制度 | 10 |
 | default access control list | 默认访问控制列表 | 父目录上的可选 ACL，影响新文件权限 | 4 |
+| default ACL | 默认 ACL | 目录上的 ACL，决定其中新建文件与子目录的 ACL（总表已有「默认访问控制列表」译法） | 17 |
 | dereference | 解引用 | 对符号链接名追溯其指向的文件 | 15 |
 | DES | 数据加密标准 | Data Encryption Standard，历史 UNIX 口令加密算法 | 8 |
 | device driver | 设备驱动程序 | 内核中处理某类设备全部 I/O 请求的代码单元 | 14 |
@@ -82,10 +89,14 @@ hide:
 | direct I/O | 直接 I/O | 以 O_DIRECT 绕过缓冲区高速缓存、直接在用户空间与文件/设备间传输数据，也称 raw I/O | 13 |
 | direct pointer | 直接指针 | i-node 中直接指向文件数据块的指针 | 14 |
 | directory | 目录 | 内容为文件名及对应引用表的特殊文件 | 2 |
+| directory entry | 目录项 | 目录表中的一条「文件名 + i-node 号」记录 | 18 |
 | directory part | 目录部分 | 路径名中最后一个斜杠之前的部分 | 2 |
 | directory permissions | 目录权限 | 影响能否访问或创建目录中的文件 | 4 |
+| directory stream | 目录流 | opendir() 返回的 DIR 类型句柄，用于后续 readdir() 等调用 | 18 |
+| directory subtree | 目录子树 | 目录及其所有下级目录构成的整体 | 19 |
 | disk partition | 磁盘分区 | 磁盘上划分出的互不重叠的区域，内核视作独立设备 | 14 |
 | distribution | 发行版 | Linux 内核与用户态软件的组合与分发 | 1 |
+| dnotify | dnotify | inotify 之前的旧文件事件监控机制，基于信号通知 | 19 |
 | double indirect pointer | 双重间接指针 | 指向指针块的指针块的指针 | 14 |
 | DST regime | 夏令时制度 | 某一时区施行夏令时的规则集合 | 10 |
 | dynamic data structure | 动态数据结构 | 大小仅在运行时才能确定的数据结构，如链表、二叉树 | 7 |
@@ -99,9 +110,11 @@ hide:
 | Epoch | 纪元 | UNIX 纪元，即 1970-01-01 00:00:00 UTC | 10 |
 | errno | errno | 全局整数变量，保留原文 | 3 |
 | error-diagnostic function | 错误诊断函数 | 本书示例中统一处理错误的函数 | 3 |
+| event queue | 事件队列 | inotify 实例中有序排列的待读事件 | 19 |
 | execed file | 被执行的文件 | 作为 exec() 参数装入进程内存的可执行文件 | 9 |
 | Executable and Linking Format | 可执行与可链接格式 | ELF，现代 UNIX 实现（含 Linux）采用的可执行文件格式 | 6 |
 | ext2 extended file attributes | ext2 扩展文件属性 | i-node 标志的别称 | 15 |
+| extended ACL | 扩展 ACL | 额外含 ACL_USER、ACL_GROUP、ACL_MASK 条目的 ACL | 17 |
 | extended attribute (EA) | 扩展属性 | 以名–值对形式关联到文件 i-node 的元数据，Linux 2.6 起支持 | 16 |
 | feature test macro | 特性测试宏 | 控制头文件暴露哪些定义的宏 | 3 |
 | file access mode | 文件访问模式 | O_RDONLY/O_WRONLY/O_RDWR | 4 |
@@ -110,6 +123,7 @@ hide:
 | file descriptor | 文件描述符 | 引用打开文件的（通常较小的）非负整数 | 2 |
 | file descriptor flag | 文件描述符标志 | 每个描述符私有，如 close-on-exec | 5 |
 | file descriptor table | 文件描述符表 | 每个进程一张 | 5 |
+| file event | 文件事件 | 受监控文件或目录上发生的事件 | 19 |
 | file hole | 文件空洞 | 文件末尾之外写入数据时留下的未分配区域 | 4 |
 | file mapping | 文件映射 | 把文件某区域映射到进程虚拟内存 | 2 |
 | file metadata | 文件元数据 | 描述文件属性的数据；总表中已有 metadata（元数据），本章统一作「文件元数据」 | 15 |
@@ -117,6 +131,7 @@ hide:
 | file permission mask | 文件权限掩码 | st_mode 中为属主/组/其他定义读、写、执行权限的 9 位掩码 | 15 |
 | file system | 文件系统 | 文件与目录的有组织集合 | 14 |
 | file timestamp | 文件时间戳 | st_atime、st_mtime、st_ctime 三类时间戳 | 15 |
+| file tree walk | 文件树遍历 | nftw（new file tree walk）名称的由来，递归走完整棵目录树 | 18 |
 | file type | 文件类型 | st_mode 高位段标识的文件类别（普通文件、目录、设备等） | 15 |
 | file-system group ID | 文件系统组 ID | Linux 特有，文件系统操作中与文件系统用户 ID 配对使用 | 9 |
 | file-system IDs | 文件系统 ID | 文件系统用户 ID 与文件系统组 ID 的合称 | 9 |
@@ -136,10 +151,12 @@ hide:
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
 | GPL | GNU 通用公共许可证 | GNU General Public License | 1 |
 | Greenwich Mean Time | 格林尼治标准时间 | GMT，UTC 的旧称 | 10 |
+| group class | 组类 | ACL 中所有 ACL_USER、ACL_GROUP、ACL_GROUP_OBJ 条目的集合 | 17 |
 | group file | 组文件 | /etc/group，每行四个冒号分隔字段 | 8 |
 | group ID | 组 ID | GID，组的数字标识 | 2 |
 | group membership | 组成员身份 | 用户属于某个组的关系 | 8 |
 | group password | 组口令 | 组的可选口令，现极少使用 | 8 |
+| handle | 句柄 | 指代对象或数据结构的抽象术语，表示形式由 API 实现私有 | 17 |
 | hard limit | 硬限制 | 软限制最多可调整到的上限 | 2 |
 | hard link | 硬链接 | 目录中「文件名 + 指针」形式的链接 | 2 |
 | hardware clock | 硬件时钟 | 计算机体系结构内置、供内核度量时间的时钟 | 10 |
@@ -160,6 +177,10 @@ hide:
 | init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
 | initialized data segment | 已初始化数据段 | 存放显式初始化的全局与静态变量，值从可执行文件读入 | 6 |
 | inline code | 内联代码 | 由编译器直接展开、无需函数调用开销的代码 | 7 |
+| inotify | inotify | Linux 特有的文件事件监控机制，自内核 2.6.13 起提供 | 19 |
+| inotify file descriptor | inotify 文件描述符 | 引用 inotify 实例的文件描述符 | 19 |
+| inotify instance | inotify 实例 | 由 inotify_init() 创建、以文件描述符引用的监控上下文 | 19 |
+| input event | 输入事件 | 可经 inotify_add_watch() 的 mask 指定的事件位 | 19 |
 | internationalization | 国际化 | 使程序可适配多种语言与区域的过程，常缩写为 I18N | 10 |
 | interprocess communication | 进程间通信 | IPC，进程之间交换数据与同步动作的机制 | 2 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
@@ -188,6 +209,7 @@ hide:
 | logical block | 逻辑块 | 文件系统分配空间的基本单位，由若干连续物理块组成 | 14 |
 | login name | 登录名 | 用户登录时输入的唯一名称；username 为同义俗称 | 8 |
 | login shell | 登录 shell | 用户登录时创建以运行 shell 的进程 | 2 |
+| long text form | 长文本形式 | 每行一个 ACL 条目、可含 # 注释的文本表示 | 17 |
 | LSB | Linux 标准库 | Linux Standard Base，Linux 的二进制兼容标准 | 1 |
 | lvalue | 左值 | 指代一块存储区域的表达式 | 3 |
 | macro | 宏 | C 预处理器的文本替换机制 | 3 |
@@ -204,6 +226,7 @@ hide:
 | message catalog | 消息目录 | 存放本地化消息的目录 | 10 |
 | message digest | 消息摘要 | MD5 对输入产生的 128 位散列值 | 8 |
 | metadata | 元数据 | 描述文件属性的数据（属主、权限、大小、时间戳等） | 13 |
+| minimal ACL | 最小 ACL | 仅含 ACL_USER_OBJ、ACL_GROUP_OBJ、ACL_OTHER 三个条目，语义等价于传统权限 | 17 |
 | minor ID | 次设备号 | 在同一大类内唯一标识某具体设备的编号 | 14 |
 | modifier | 修饰符 | 区域设置命名中的附加修饰部分 | 10 |
 | mount namespace | 挂载命名空间 | 每进程各自可见的一组挂载点 | 14 |
@@ -231,6 +254,8 @@ hide:
 | operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
 | option constant | 选项常量 | unistd.h 中以 _POSIX_ 或 _XOPEN_ 为前缀、用于声明选项支持情况的常量 | 11 |
 | os2 namespace | os2 命名空间 | JFS 独有，兼容传统 OS/2 文件系统扩展属性 | 16 |
+| output event | 输出事件 | read() 返回的 inotify_event.mask 中可能出现的事件位 | 19 |
+| padding null byte | 填充空字节 | 为使后续 inotify_event 对齐而填充的空字节 | 19 |
 | page | 页 | 虚拟内存被划分成的小而固定大小的单位 | 6 |
 | page boundary | 页边界 | 虚拟内存页的起始地址，程序中断点按页向上取整 | 7 |
 | page cache | 页高速缓存 | 内核缓存页面的统一机制，自内核 2.4 起包含文件 I/O 缓冲与内存映射文件页 | 13 |
@@ -250,12 +275,15 @@ hide:
 | PDP-7 | PDP-7 | DEC 小型机，第一个 UNIX 的运行平台 | 1 |
 | pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
 | permission bit | 权限位 | st_mode 低 12 位中控制访问权限的位 | 15 |
+| permission set | 权限集 | 条目授予的读、写、执行权限 | 17 |
 | physical block | 物理块 | 驱动器可读写的最小信息单位，通常 512 字节 | 14 |
 | platter | 盘片 | 硬盘中高速旋转的磁性圆盘 | 14 |
 | portability | 可移植性 | 软件在不同实现间迁移的能力 | 1 |
 | POSIX | POSIX | Portable Operating System Interface | 1 |
 | POSIX.1 | POSIX.1 | 基于 UNIX 的接口标准 | 1 |
+| postorder traversal | 后序遍历 | 先处理目录内容、最后处理目录本身的树遍历方式（FTW_DEPTH） | 18 |
 | preemptive multitasking | 抢占式多任务 | 由内核决定进程何时获得 CPU 及使用时长的多任务方式 | 2 |
+| preorder traversal | 先序遍历 | 先处理目录本身、再处理其中文件与子目录的树遍历方式 | 18 |
 | privileged process | 特权进程 | 有效用户 ID 为 0、绕过权限检查的进程 | 2 |
 | process | 进程 | 运行中的程序实例 | 2 |
 | process credentials | 进程凭证 | 进程关联的一组用户 ID 与组 ID 的统称 | 9 |
@@ -267,6 +295,7 @@ hide:
 | program break | 程序中断点 | 堆的顶端边界 | 6 |
 | program counter | 程序计数器 | 指向下一条待执行机器语言指令的寄存器 | 6 |
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
+| queue limit | 队列限制 | 内核对 inotify 事件队列等资源设置的限制 | 19 |
 | race condition | 竞争条件 | 结果异常地取决于进程获得 CPU 的相对顺序 | 5 |
 | race hazard | 竞争风险 | 竞争条件的别称 | 5 |
 | raw I/O | 裸 I/O | 直接 I/O 的别称，绕过缓冲区高速缓存直接在用户空间与设备间传输数据 | 13 |
@@ -284,6 +313,7 @@ hide:
 | resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
 | restricted deletion flag | 受限删除标志 | 目录 sticky 位的现代用途：仅属主或目录属主可删除/更名文件 | 15 |
 | root | 根 | 超级用户登录名；亦指根目录 / | 2 |
+| root directory | 根目录 | 决定绝对路径名解释起点的进程属性；亦指文件系统的 / | 18 |
 | rotational latency | 旋转延迟 | 等待目标扇区转到磁头下方所需时间 | 14 |
 | round-robin time-sharing | 轮转分时调度 | 按时间片轮流分配 CPU 的调度算法 | 10 |
 | runtime increasable value | 运行时可增值 | 有固定最小值、但特定系统可在运行时提高的限制 | 11 |
@@ -316,6 +346,7 @@ hide:
 | shared subtree | 共享子树 | 可在挂载命名空间之间受控传播挂载的机制 | 14 |
 | shell | 外壳 | 读取并执行用户命令的命令解释程序 | 2 |
 | shell script | shell 脚本 | 包含 shell 命令的文本文件 | 2 |
+| short text form | 短文本形式 | 以逗号分隔 ACL 条目的单行文本表示 | 17 |
 | signal | 信号 | 通知进程某事件已发生的「软件中断」 | 2 |
 | signal handler | 信号处理函数 | 信号递送时自动调用的程序员定义函数 | 2 |
 | signal mask | 信号掩码 | 进程当前阻塞的信号集合 | 2 |
@@ -323,6 +354,7 @@ hide:
 | Single UNIX Specification | 单一 UNIX 规范 | SUS，The Open Group 的可移植性规范 | 1 |
 | SMP | 对称多处理 | Symmetric Multiprocessing | 1 |
 | soft limit | 软限制 | 限制进程实际可消耗资源量的限值 | 2 |
+| soft link | 软链接 | 符号链接（symbolic link）的别称 | 18 |
 | software clock | 软件时钟 | 内核以节拍为单位维护的时钟 | 10 |
 | sparsely populated file | 稀疏文件 | 含大量空洞、占用磁盘块少于名义大小的文件 | 4 |
 | spatial locality | 空间局部性 | 倾向于访问与最近访问地址邻近的内存 | 6 |
@@ -366,6 +398,8 @@ hide:
 | system limit | 系统限制 | 实现可能对系统特性与资源施加的上限 | 11 |
 | system option | 系统选项 | 实现可选择支持或不支持的标准特性 | 11 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
+| tag qualifier | 标签限定符 | ACL_USER 与 ACL_GROUP 条目中标识具体用户或组的 UID/GID | 17 |
+| tag type | 标签类型 | 条目适用的用户类别：ACL_USER_OBJ/ACL_USER/ACL_GROUP_OBJ/ACL_GROUP/ACL_MASK/ACL_OTHER | 17 |
 | tail packing | 尾部打包 | Reiserfs 把小文件尾部塞入元数据块以节省空间的特性 | 14 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
 | temporal locality | 时间局部性 | 倾向于在不久后再次访问刚访问过的地址 | 6 |
@@ -415,6 +449,9 @@ hide:
 | virtual memory management | 虚拟内存管理 | 利用引用局部性高效使用 CPU 与 RAM 的技术 | 6 |
 | virtual time | 虚拟时间 | 进程在用户态执行所花的 CPU 时间，即 user CPU time | 10 |
 | wall clock time | 墙上时钟时间 | 经过时间的同义说法 | 10 |
+| watch descriptor | 监控描述符 | inotify_add_watch() 返回、用于引用监控项的非负整数 | 19 |
+| watch item | 监控项 | 由路径名与事件掩码组成的监控条目 | 19 |
+| watch list | 监控列表 | inotify 实例中全部监控项的集合 | 19 |
 | wrapper function | 包装函数 | C 库中封装系统调用的函数 | 3 |
 | X/Open | X/Open | X/Open Company，后与 OSF 合并为 The Open Group | 1 |
 | Year 2038 problem | 2038 年问题 | 32 位有符号 time_t 在 2038-01-19 溢出的问题 | 10 |

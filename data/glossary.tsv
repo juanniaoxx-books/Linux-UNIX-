@@ -405,3 +405,40 @@ system EA	system 扩展属性	内核用于关联系统对象（如访问控制�
 security EA	security 扩展属性	存储文件安全标签、关联文件能力的扩展属性	16
 os2 namespace	os2 命名空间	JFS 独有，兼容传统 OS/2 文件系统扩展属性	16
 file capabilities	文件能力	与可执行文件关联的能力（第 39 章）	16
+access control list (ACL)	访问控制列表	逐用户或逐组指定文件权限的扩展权限机制，Linux 2.6 起支持	17
+ACL entry	ACL 条目	由标签类型、可选标签限定符与权限集组成	17
+tag type	标签类型	条目适用的用户类别：ACL_USER_OBJ/ACL_USER/ACL_GROUP_OBJ/ACL_GROUP/ACL_MASK/ACL_OTHER	17
+tag qualifier	标签限定符	ACL_USER 与 ACL_GROUP 条目中标识具体用户或组的 UID/GID	17
+permission set	权限集	条目授予的读、写、执行权限	17
+minimal ACL	最小 ACL	仅含 ACL_USER_OBJ、ACL_GROUP_OBJ、ACL_OTHER 三个条目，语义等价于传统权限	17
+extended ACL	扩展 ACL	额外含 ACL_USER、ACL_GROUP、ACL_MASK 条目的 ACL	17
+group class	组类	ACL 中所有 ACL_USER、ACL_GROUP、ACL_GROUP_OBJ 条目的集合	17
+access ACL	访问 ACL	决定进程访问文件时的权限	17
+default ACL	默认 ACL	目录上的 ACL，决定其中新建文件与子目录的 ACL（总表已有「默认访问控制列表」译法）	17
+long text form	长文本形式	每行一个 ACL 条目、可含 # 注释的文本表示	17
+short text form	短文本形式	以逗号分隔 ACL 条目的单行文本表示	17
+handle	句柄	指代对象或数据结构的抽象术语，表示形式由 API 实现私有	17
+directory entry	目录项	目录表中的一条「文件名 + i-node 号」记录	18
+directory stream	目录流	opendir() 返回的 DIR 类型句柄，用于后续 readdir() 等调用	18
+root directory	根目录	决定绝对路径名解释起点的进程属性；亦指文件系统的 /	18
+soft link	软链接	符号链接（symbolic link）的别称	18
+chroot jail	chroot 监牢	通过 chroot() 把进程限制在文件系统某一子树中的隔离环境	18
+preorder traversal	先序遍历	先处理目录本身、再处理其中文件与子目录的树遍历方式	18
+postorder traversal	后序遍历	先处理目录内容、最后处理目录本身的树遍历方式（FTW_DEPTH）	18
+file tree walk	文件树遍历	nftw（new file tree walk）名称的由来，递归走完整棵目录树	18
+inotify	inotify	Linux 特有的文件事件监控机制，自内核 2.6.13 起提供	19
+dnotify	dnotify	inotify 之前的旧文件事件监控机制，基于信号通知	19
+inotify instance	inotify 实例	由 inotify_init() 创建、以文件描述符引用的监控上下文	19
+inotify file descriptor	inotify 文件描述符	引用 inotify 实例的文件描述符	19
+watch item	监控项	由路径名与事件掩码组成的监控条目	19
+watch list	监控列表	inotify 实例中全部监控项的集合	19
+watch descriptor	监控描述符	inotify_add_watch() 返回、用于引用监控项的非负整数	19
+file event	文件事件	受监控文件或目录上发生的事件	19
+bit mask	位掩码	以位或方式组合指定所监控事件的掩码	19
+input event	输入事件	可经 inotify_add_watch() 的 mask 指定的事件位	19
+output event	输出事件	read() 返回的 inotify_event.mask 中可能出现的事件位	19
+event queue	事件队列	inotify 实例中有序排列的待读事件	19
+cookie	cookie	关联重命名相关事件的 32 位标识值	19
+padding null byte	填充空字节	为使后续 inotify_event 对齐而填充的空字节	19
+directory subtree	目录子树	目录及其所有下级目录构成的整体	19
+queue limit	队列限制	内核对 inotify 事件队列等资源设置的限制	19

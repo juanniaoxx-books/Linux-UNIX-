@@ -175,4 +175,44 @@
 <a href="../chapters/ch16/#163-操作扩展属性的系统调用">16.3 操作扩展属性的系统调用</a>
 <a href="../chapters/ch16/#164-总结">16.4 总结</a>
 </div>
+<a class="toc-ch" href="../chapters/ch17/"><span class="toc-ch-no">第 17 章</span><span class="toc-ch-title">访问控制列表</span><span class="toc-ch-en">Access Control Lists</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch17/#171-概述">17.1 概述</a>
+<a href="../chapters/ch17/#172-acl-权限检查算法">17.2 ACL 权限检查算法</a>
+<a href="../chapters/ch17/#173-acl-的长文本形式与短文本形式">17.3 ACL 的长文本形式与短文本形式</a>
+<a href="../chapters/ch17/#174-acl_mask-条目与-acl-组类">17.4 ACL_MASK 条目与 ACL 组类</a>
+<a href="../chapters/ch17/#175-getfacl-和-setfacl-命令">17.5 getfacl 和 setfacl 命令</a>
+<a href="../chapters/ch17/#176-默认-acl-与文件创建">17.6 默认 ACL 与文件创建</a>
+<a href="../chapters/ch17/#177-acl-实现的限制">17.7 ACL 实现的限制</a>
+<a href="../chapters/ch17/#178-acl-api">17.8 ACL API</a>
+<a href="../chapters/ch17/#179-总结">17.9 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch18/"><span class="toc-ch-no">第 18 章</span><span class="toc-ch-title">目录与链接</span><span class="toc-ch-en">Directories and Links</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch18/#181-目录与硬链接">18.1 目录与（硬）链接</a>
+<a href="../chapters/ch18/#182-符号软链接">18.2 符号（软）链接</a>
+<a href="../chapters/ch18/#183-创建和移除硬链接link-和-unlink">18.3 创建和移除（硬）链接：`link()` 和 `unlink()`</a>
+<a href="../chapters/ch18/#184-更改文件名rename">18.4 更改文件名：`rename()`</a>
+<a href="../chapters/ch18/#185-操作符号链接symlink-和-readlink">18.5 操作符号链接：`symlink()` 和 `readlink()`</a>
+<a href="../chapters/ch18/#186-创建和移除目录mkdir-和-rmdir">18.6 创建和移除目录：`mkdir()` 和 `rmdir()`</a>
+<a href="../chapters/ch18/#187-移除文件或目录remove">18.7 移除文件或目录：`remove()`</a>
+<a href="../chapters/ch18/#188-读取目录opendir-和-readdir">18.8 读取目录：`opendir()` 和 `readdir()`</a>
+<a href="../chapters/ch18/#189-遍历文件树nftw">18.9 遍历文件树：`nftw()`</a>
+<a href="../chapters/ch18/#1810-进程的当前工作目录">18.10 进程的当前工作目录</a>
+<a href="../chapters/ch18/#1811-基于目录文件描述符进行操作">18.11 基于目录文件描述符进行操作</a>
+<a href="../chapters/ch18/#1812-改变进程的根目录chroot">18.12 改变进程的根目录：`chroot()`</a>
+<a href="../chapters/ch18/#1813-解析路径名realpath">18.13 解析路径名：`realpath()`</a>
+<a href="../chapters/ch18/#1814-解析路径名字符串dirname-和-basename">18.14 解析路径名字符串：`dirname()` 和 `basename()`</a>
+<a href="../chapters/ch18/#1815-总结">18.15 总结</a>
+</div>
+<a class="toc-ch" href="../chapters/ch19/"><span class="toc-ch-no">第 19 章</span><span class="toc-ch-title">监控文件事件</span><span class="toc-ch-en">Monitoring File Events</span></a>
+<div class="toc-secs">
+<a href="../chapters/ch19/#191-概述">19.1 概述</a>
+<a href="../chapters/ch19/#192-inotify-api">19.2 inotify API</a>
+<a href="../chapters/ch19/#193-inotify-事件">19.3 inotify 事件</a>
+<a href="../chapters/ch19/#194-读取-inotify-事件">19.4 读取 inotify 事件</a>
+<a href="../chapters/ch19/#195-队列限制与-proc-文件">19.5 队列限制与 /proc 文件</a>
+<a href="../chapters/ch19/#196-较旧的文件事件监控系统dnotify">19.6 较旧的文件事件监控系统：dnotify</a>
+<a href="../chapters/ch19/#197-小结">19.7 小结</a>
+</div>
 </div>
