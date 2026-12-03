@@ -12,39 +12,115 @@ hide:
 
 | English | 中文 | 说明 | 章 |
 |---|---|---|---|
+| /proc file system | /proc 文件系统 | 以文件形式暴露内核数据结构的虚拟文件系统 | 2 |
+| anonymous mapping | 匿名映射 | 无对应文件、页面初始化为 0 的映射 | 2 |
 | ANSI C | ANSI C | 1989 年 ANSI 的 C 语言标准（C89） | 1 |
 | Austin CSRG | Austin CSRG | 负责合并 POSIX 与 SUS 的工作组 | 1 |
+| background process group | 后台进程组 | 不能从控制终端读写的进程组 | 2 |
 | BSD | BSD | Berkeley Software Distribution | 1 |
+| calendar time | 日历时间 | 自某个标准时点（UNIX 纪元）起度量的时间 | 2 |
+| capability | 能力 | Linux 2.2 起将超级用户特权细分成的单元 | 2 |
+| client-server | 客户-服务器 | 由客户端与服务器两个进程组成的应用架构 | 2 |
+| command interpreter | 命令解释器 | 读取并执行用户命令的程序 | 2 |
+| command-line argument | 命令行参数 | 运行程序时在命令行提供的词 | 2 |
 | compatibility library | 兼容库 | 模拟另一 UNIX 变体行为的库 | 1 |
+| condition variable | 条件变量 | 线程间同步原语 | 2 |
 | conditional-compilation facility | 条件编译设施 | 按条件选择编译代码的机制 | 1 |
 | conformance test | 一致性测试 | 判定实现是否符合规范的测试 | 1 |
 | consortium | 联盟 | 多个组织组成的协作团体 | 1 |
+| controlling terminal | 控制终端 | 与会话关联、至多一个会话可占用的终端 | 2 |
+| current working directory | 当前工作目录 | 解释相对路径名的基准目录 | 2 |
+| daemon | 守护进程 | 长期后台运行、无控制终端的进程 | 2 |
+| dangling link | 悬空链接 | 指向不存在文件的符号链接 | 2 |
+| directory | 目录 | 内容为文件名及对应引用表的特殊文件 | 2 |
+| directory part | 目录部分 | 路径名中最后一个斜杠之前的部分 | 2 |
 | distribution | 发行版 | Linux 内核与用户态软件的组合与分发 | 1 |
+| dynamic linker | 动态链接器 | 运行时加载共享库并完成符号解析的程序 | 2 |
+| effective user ID | 有效用户 ID | 决定进程访问受保护资源权限的用户 ID | 2 |
+| elapsed time | 经过时间 | 自进程起点等固定时点起度量的时间 | 2 |
+| environment list | 环境列表 | 进程用户空间内存中维护的环境变量集合 | 2 |
+| file descriptor | 文件描述符 | 引用打开文件的（通常较小的）非负整数 | 2 |
+| file mapping | 文件映射 | 把文件某区域映射到进程虚拟内存 | 2 |
+| filter | 过滤器 | 从标准输入读取、变换后写到标准输出的程序 | 2 |
 | FIPS | 联邦信息处理标准 | Federal Information Processing Standard | 1 |
+| foreground process group | 前台进程组 | 可从控制终端读取输入、向其写出输出的进程组 | 2 |
 | free software | 自由软件 | 与「免费」不同，强调使用/修改/再分发自由 | 1 |
 | GNU Project | GNU 项目 | GNU's Not UNIX，自由软件项目 | 1 |
 | GPL | GNU 通用公共许可证 | GNU General Public License | 1 |
+| group ID | 组 ID | GID，组的数字标识 | 2 |
+| hard limit | 硬限制 | 软限制最多可调整到的上限 | 2 |
+| hard link | 硬链接 | 目录中「文件名 + 指针」形式的链接 | 2 |
 | implementation standard | 实现标准 | 由具体 UNIX 实现（BSD/SVR4）事实形成的标准 | 1 |
 | independent software vendor | 独立软件供应商 | ISV，独立开发和销售软件的公司 | 1 |
+| init | init 进程 | 所有进程的父进程，PID 恒为 1 | 2 |
+| interprocess communication | 进程间通信 | IPC，进程之间交换数据与同步动作的机制 | 2 |
 | ISO C | ISO C | ISO/IEC 9899 系列 C 语言标准 | 1 |
+| job control | 作业控制 | shell 中同时执行和操作多个命令的交互功能 | 2 |
 | journaling file system | 日志文件系统 | 记录变更日志的文件系统 | 1 |
 | kernel | 内核 | 操作系统的核心 | 1 |
+| kernel mode | 内核态 | CPU 可访问用户空间与内核空间的运行模式 | 2 |
+| link | 链接 | 文件名与对应文件引用之间的关联 | 2 |
 | Linux kernel | Linux 内核 | Linus Torvalds 于 1991 年发起 | 1 |
+| login shell | 登录 shell | 用户登录时创建以运行 shell 的进程 | 2 |
 | LSB | Linux 标准库 | Linux Standard Base，Linux 的二进制兼容标准 | 1 |
 | mainline kernel | 主线内核 | Torvalds 维护的官方 Linux 内核 | 1 |
+| memory mapping | 内存映射 | 通过 mmap() 在进程虚拟地址空间中建立的映射 | 2 |
+| mutex | 互斥量 | 线程间同步原语 | 2 |
+| object library | 目标库 | 包含一组函数已编译目标代码的文件 | 2 |
+| operating system | 操作系统 | 管理计算机资源的核心软件及其配套工具，或仅指核心软件 | 2 |
+| parent process ID | 父进程 ID | PPID，创建该进程的进程标识 | 2 |
+| pathname | 路径名 | 由斜杠分隔的文件名序列 | 2 |
 | PDP-7 | PDP-7 | DEC 小型机，第一个 UNIX 的运行平台 | 1 |
+| pending signal | 待决信号 | 已生成但尚未递送给进程的信号 | 2 |
 | portability | 可移植性 | 软件在不同实现间迁移的能力 | 1 |
 | POSIX | POSIX | Portable Operating System Interface | 1 |
 | POSIX.1 | POSIX.1 | 基于 UNIX 的接口标准 | 1 |
+| preemptive multitasking | 抢占式多任务 | 由内核决定进程何时获得 CPU 及使用时长的多任务方式 | 2 |
+| privileged process | 特权进程 | 有效用户 ID 为 0、绕过权限检查的进程 | 2 |
+| process | 进程 | 运行中的程序实例 | 2 |
+| process group | 进程组 | 一组相关进程，共享进程组标识 | 2 |
+| process group leader | 进程组组长 | 进程组中其 PID 成为进程组 ID 的进程 | 2 |
+| process ID | 进程 ID | PID，进程的唯一整数标识 | 2 |
 | pseudoterminal | 伪终端 | PTY，主从设备对模拟终端 | 1 |
+| real time | 实时（日历/经过时间） | 指日历时间或经过时间 | 2 |
+| real user ID | 实际用户 ID | 标识进程所属用户的用户 ID | 2 |
+| realtime | 实时（系统/应用） | 保证在截止期限内响应的系统或应用 | 2 |
+| regular file | 普通文件 | 存储普通数据的文件类型 | 2 |
+| resource limit | 资源限制 | 进程对某类资源消耗的上限 | 2 |
+| root | 根 | 超级用户登录名；亦指根目录 / | 2 |
+| segment | 段 | 进程的逻辑分区：文本、数据、堆、栈 | 2 |
+| session | 会话 | 一组进程组的集合 | 2 |
+| session leader | 会话首进程 | 创建会话、其 PID 成为会话 ID 的进程 | 2 |
+| shared library | 共享库 | 运行时加载、可被多个程序共享的库 | 2 |
+| shell | 外壳 | 读取并执行用户命令的命令解释程序 | 2 |
+| shell script | shell 脚本 | 包含 shell 命令的文本文件 | 2 |
+| signal | 信号 | 通知进程某事件已发生的「软件中断」 | 2 |
+| signal handler | 信号处理函数 | 信号递送时自动调用的程序员定义函数 | 2 |
+| signal mask | 信号掩码 | 进程当前阻塞的信号集合 | 2 |
 | Single UNIX Specification | 单一 UNIX 规范 | SUS，The Open Group 的可移植性规范 | 1 |
 | SMP | 对称多处理 | Symmetric Multiprocessing | 1 |
+| soft limit | 软限制 | 限制进程实际可消耗资源量的限值 | 2 |
 | stable branch | 稳定分支 | 内核开发中的稳定版本线 | 1 |
+| standard error | 标准错误 | 文件描述符 2 | 2 |
+| standard input | 标准输入 | 文件描述符 0 | 2 |
+| standard output | 标准输出 | 文件描述符 1 | 2 |
+| static library | 静态库 | 编译目标模块的结构化集合 | 2 |
+| stdio library | stdio 库 | C 标准 I/O 函数库 | 2 |
+| superuser | 超级用户 | 用户 ID 为 0、通常登录名为 root 的用户 | 2 |
+| supplementary group ID | 附加组 ID | 进程所属的额外组的 ID | 2 |
 | SUSv3 | SUSv3 | 单一 UNIX 规范第 3 版，等同 POSIX.1-2001 | 1 |
 | SUSv4 | SUSv4 | 单一 UNIX 规范第 4 版，等同 POSIX.1-2008 | 1 |
+| swap area | 交换区 | 用于补充 RAM 的预留磁盘空间 | 2 |
+| symbolic link | 符号链接 | 含有另一文件名的特殊标记文件 | 2 |
 | System V | System V | AT&T 的 UNIX 分支 | 1 |
 | technical corrigendum | 技术勘误 | 对标准技术细节的修正文档 | 1 |
+| termination status | 终止状态 | 进程终止时留给父进程检查的小非负整数 | 2 |
 | The Open Group | The Open Group | UNIX 商标持有者 | 1 |
+| thread | 线程 | 共享同一虚拟内存与数据的执行流 | 2 |
 | UNIX | UNIX | 操作系统家族与商标名，保留原文 | 1 |
+| user ID | 用户 ID | UID，用户的数字标识 | 2 |
+| user mode | 用户态 | CPU 只能访问用户空间的运行模式 | 2 |
+| virtual file system | 虚拟文件系统 | 以文件接口暴露内核对象的文件系统 | 2 |
+| virtual memory | 虚拟内存 | 进程独占的虚拟地址空间抽象 | 2 |
 | X/Open | X/Open | X/Open Company，后与 OSF 合并为 The Open Group | 1 |
 

@@ -73,6 +73,10 @@ not_in_nav: |
 nav:
   - 第一卷　正文:
       - 第 1 章　历史与标准: chapters/ch01.md
+      - 第 2 章　基本概念: chapters/ch02.md
+      - 第 3 章　系统编程概念: chapters/ch03.md
+      - 第 4 章　文件 I/O：通用 I/O 模型: chapters/ch04.md
+      - 第 5 章　文件 I/O：进阶: chapters/ch05.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
