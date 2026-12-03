@@ -129,3 +129,23 @@ semaphore	信号量	用于进程间同步的计数器	3
 macro	宏	C 预处理器的文本替换机制	3
 command-line option	命令行选项	以连字符开头的命令行参数	3
 error-diagnostic function	错误诊断函数	本书示例中统一处理错误的函数	3
+universal I/O model	通用 I/O 模型	open/read/write/close 一组系统调用	4
+file offset	文件偏移量	下一次 read/write 的起始位置	4
+read-write offset	读写偏移量	文件偏移量的别称	4
+file hole	文件空洞	文件末尾之外写入数据时留下的未分配区域	4
+sparsely populated file	稀疏文件	含大量空洞、占用磁盘块少于名义大小的文件	4
+block	块	文件系统分配磁盘空间的基本单位	4
+buffer cache	缓冲区高速缓存	内核用于缓存磁盘 I/O 的内存区域	4
+open file status flags	打开文件状态标志	可用 fcntl() F_GETFL/F_SETFL 读写	4
+file creation flags	文件创建标志	影响 open() 行为、不可读取或修改	4
+file access mode	文件访问模式	O_RDONLY/O_WRONLY/O_RDWR	4
+umask	文件模式创建掩码	影响新建文件的实际权限	4
+default access control list	默认访问控制列表	父目录上的可选 ACL，影响新文件权限	4
+atomic	原子的	不可被中断、要么全做要么不做	4
+atomicity	原子性	操作的原子性质	4
+close-on-exec flag	执行时关闭标志	FD_CLOEXEC，exec 时自动关闭描述符	4
+signal-driven I/O	信号驱动 I/O	I/O 就绪时产生信号	4
+large file support	大文件支持	32 位系统上访问大文件的机制	4
+synchronized I/O data integrity completion	同步 I/O 数据完整性完成	O_DSYNC 的语义	4
+nonblocking mode	非阻塞模式	O_NONBLOCK，I/O 不阻塞	4
+directory permissions	目录权限	影响能否访问或创建目录中的文件	4
