@@ -3,3 +3,7 @@ site/
 work/
 __pycache__/
 *.pyc
+docs/chapters/
+docs/images/
+docs/contents.md
+docs/glossary.md
