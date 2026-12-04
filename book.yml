@@ -7,7 +7,12 @@ book:
   site_url: https://example.github.io/book/
   repo: 
 volumes:
-  - {"no": "第一卷", "zh": "正文", "en": "Main"}
+  - {"no": "第一卷", "zh": "基础与文件 I/O", "en": "Fundamentals and File I/O"}
+  - {"no": "第二卷", "zh": "文件系统与属性", "en": "File Systems and File Attributes"}
+  - {"no": "第三卷", "zh": "信号与进程管理", "en": "Signals, Timers, and Process Management"}
+  - {"no": "第四卷", "zh": "线程与系统服务", "en": "Threads, Scheduling, and System Services"}
+  - {"no": "第五卷", "zh": "进程间通信", "en": "Interprocess Communication"}
+  - {"no": "第六卷", "zh": "套接字与终端", "en": "Sockets, Terminals, and Alternative I/O"}
 chapters:
   - num: 1
     src: c1.md
@@ -76,256 +81,256 @@ chapters:
     en: 'File I/O Buffering'
   - num: 14
     src: c14.md
-    vol: 0
+    vol: 1
     zh: '文件系统'
     en: 'File Systems'
   - num: 15
     src: c15.md
-    vol: 0
+    vol: 1
     zh: '文件属性'
     en: 'File Attributes'
   - num: 16
     src: c16.md
-    vol: 0
+    vol: 1
     zh: '扩展属性'
     en: 'Extended Attributes'
   - num: 17
     src: c17.md
-    vol: 0
+    vol: 1
     zh: '访问控制列表'
     en: 'Access Control Lists'
   - num: 18
     src: c18.md
-    vol: 0
+    vol: 1
     zh: '目录与链接'
     en: 'Directories and Links'
   - num: 19
     src: c19.md
-    vol: 0
+    vol: 1
     zh: '监控文件事件'
     en: 'Monitoring File Events'
   - num: 20
     src: c20.md
-    vol: 0
+    vol: 2
     zh: '信号：基本概念'
     en: 'Signals: Fundamental Concepts'
   - num: 21
     src: c21.md
-    vol: 0
+    vol: 2
     zh: '信号：信号处理函数'
     en: 'Signals: Signal Handlers'
   - num: 22
     src: c22.md
-    vol: 0
+    vol: 2
     zh: '信号：高级特性'
     en: 'Signals: Advanced Features'
   - num: 23
     src: c23.md
-    vol: 0
+    vol: 2
     zh: '定时器与休眠'
     en: 'Timers and Sleeping'
   - num: 24
     src: c24.md
-    vol: 0
+    vol: 2
     zh: '进程的创建'
     en: 'Process Creation'
   - num: 25
     src: c25.md
-    vol: 0
+    vol: 2
     zh: '进程的终止'
     en: 'Process Termination'
   - num: 26
     src: c26.md
-    vol: 0
+    vol: 2
     zh: '监控子进程'
     en: 'Monitoring Child Processes'
   - num: 27
     src: c27.md
-    vol: 0
+    vol: 2
     zh: '程序的执行'
     en: 'Program Execution'
   - num: 28
     src: c28.md
-    vol: 0
+    vol: 2
     zh: '深入解析进程创建与程序执行'
     en: 'Process Creation and Program Execution in More Detail'
   - num: 29
     src: c29.md
-    vol: 0
+    vol: 3
     zh: '线程：介绍'
     en: 'Threads: Introduction'
   - num: 30
     src: c30.md
-    vol: 0
+    vol: 3
     zh: '线程：线程同步'
     en: 'Threads: Thread Synchronization'
   - num: 31
     src: c31.md
-    vol: 0
+    vol: 3
     zh: '线程：线程安全与线程私有存储'
     en: 'Threads: Thread Safety and Per-Thread Storage'
   - num: 32
     src: c32.md
-    vol: 0
+    vol: 3
     zh: '线程：线程取消'
     en: 'Threads: Thread Cancellation'
   - num: 33
     src: c33.md
-    vol: 0
+    vol: 3
     zh: '线程：进阶'
     en: 'Threads: Further Details'
   - num: 34
     src: c34.md
-    vol: 0
+    vol: 3
     zh: '进程组、会话与作业控制'
     en: 'Process Groups, Sessions, and Job Control'
   - num: 35
     src: c35.md
-    vol: 0
+    vol: 3
     zh: '进程优先级与调度'
     en: 'Process Priorities and Scheduling'
   - num: 36
     src: c36.md
-    vol: 0
+    vol: 3
     zh: '进程资源'
     en: 'Process Resources'
   - num: 37
     src: c37.md
-    vol: 0
+    vol: 3
     zh: '守护进程'
     en: 'Daemons'
   - num: 38
     src: c38.md
-    vol: 0
+    vol: 3
     zh: '编写安全的特权程序'
     en: 'Writing Secure Privileged Programs'
   - num: 39
     src: c39.md
-    vol: 0
+    vol: 3
     zh: '能力（capabilities）'
     en: 'Capabilities'
   - num: 40
     src: c40.md
-    vol: 0
+    vol: 3
     zh: '登录记账'
     en: 'Login Accounting'
   - num: 41
     src: c41.md
-    vol: 0
+    vol: 3
     zh: '共享库基础'
     en: 'Fundamentals of Shared Libraries'
   - num: 42
     src: c42.md
-    vol: 0
+    vol: 3
     zh: '共享库高级特性'
     en: 'Advanced Features of Shared Libraries'
   - num: 43
     src: c43.md
-    vol: 0
+    vol: 4
     zh: '进程间通信概述'
     en: 'Interprocess Communication Overview'
   - num: 44
     src: c44.md
-    vol: 0
+    vol: 4
     zh: '管道与 FIFO'
     en: 'Pipes and FIFOs'
   - num: 45
     src: c45.md
-    vol: 0
+    vol: 4
     zh: 'System V IPC 简介'
     en: 'Introduction to System V IPC'
   - num: 46
     src: c46.md
-    vol: 0
+    vol: 4
     zh: 'System V 消息队列'
     en: 'System V Message Queues'
   - num: 47
     src: c47.md
-    vol: 0
+    vol: 4
     zh: 'System V 信号量'
     en: 'System V Semaphores'
   - num: 48
     src: c48.md
-    vol: 0
+    vol: 4
     zh: 'System V 共享内存'
     en: 'System V Shared Memory'
   - num: 49
     src: c49.md
-    vol: 0
+    vol: 4
     zh: '内存映射'
     en: 'Memory Mappings'
   - num: 50
     src: c50.md
-    vol: 0
+    vol: 4
     zh: '虚拟内存操作'
     en: 'Virtual Memory Operations'
   - num: 51
     src: c51.md
-    vol: 0
+    vol: 4
     zh: 'POSIX IPC 简介'
     en: 'Introduction to POSIX IPC'
   - num: 52
     src: c52.md
-    vol: 0
+    vol: 4
     zh: 'POSIX 消息队列'
     en: 'POSIX Message Queues'
   - num: 53
     src: c53.md
-    vol: 0
+    vol: 4
     zh: 'POSIX 信号量'
     en: 'POSIX Semaphores'
   - num: 54
     src: c54.md
-    vol: 0
+    vol: 4
     zh: 'POSIX 共享内存'
     en: 'POSIX Shared Memory'
   - num: 55
     src: c55.md
-    vol: 0
+    vol: 4
     zh: '文件锁定'
     en: 'File Locking'
   - num: 56
     src: c56.md
-    vol: 0
+    vol: 5
     zh: '套接字：介绍'
     en: 'Sockets: Introduction'
   - num: 57
     src: c57.md
-    vol: 0
+    vol: 5
     zh: '套接字：UNIX 域'
     en: 'Sockets: UNIX Domain'
   - num: 58
     src: c58.md
-    vol: 0
+    vol: 5
     zh: '套接字：TCP/IP 网络基础'
     en: 'Sockets: Fundamentals of TCP/IP Networks'
   - num: 59
     src: c59.md
-    vol: 0
+    vol: 5
     zh: '套接字：Internet 域'
     en: 'Sockets: Internet Domains'
   - num: 60
     src: c60.md
-    vol: 0
+    vol: 5
     zh: '套接字：服务器设计'
     en: 'Sockets: Server Design'
   - num: 61
     src: c61.md
-    vol: 0
+    vol: 5
     zh: '套接字：高级主题'
     en: 'Sockets: Advanced Topics'
   - num: 62
     src: c62.md
-    vol: 0
+    vol: 5
     zh: '终端'
     en: 'Terminals'
   - num: 63
     src: c63.md
-    vol: 0
+    vol: 5
     zh: '其他 I/O 模型'
     en: 'Alternative I/O Models'
   - num: 64
     src: c64.md
-    vol: 0
+    vol: 5
     zh: '伪终端'
     en: 'Pseudoterminals'

@@ -106,9 +106,9 @@ def main():
 
     def renum(m):
         counter[0] += 1
-        return '!!! note "注 %d.%d　' % (args.chapter, counter[0])
+        return '!!! note "注 %d-%d　' % (args.chapter, counter[0])
 
-    body = re.sub(r'!!! note "注 \d+\.\d+　', renum, body)
+    body = re.sub(r'!!! note "注 \d+[.-]\d+　', renum, body)
 
     abstract_path = WORK / ("ch%d_abstract.md" % args.chapter)
     intro_path = WORK / ("ch%d_intro.md" % args.chapter)

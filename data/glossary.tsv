@@ -1058,3 +1058,114 @@ reserved port	保留端口	特权端口的别称	58
 virtual circuit	虚电路	面向连接网络中的连接概念；IP 不提供	58
 best effort	尽力而为	IP 的传输语义，不保证送达或顺序	58
 dynamic or private port	动态或私有端口	IANA 指定 49152～65535 范围，供本地应用及临时端口使用	58
+Internet domain socket	Internet 域套接字	AF_INET/AF_INET6 域中的套接字；函数名与常量保留原文	59
+big endian	大端	最高有效字节存储在最低内存地址的字节序	59
+little endian	小端	最低有效字节存储在最低内存地址的字节序	59
+most significant byte	最高有效字节	MSB，保留缩写	59
+least significant byte	最低有效字节	LSB，保留缩写	59
+host byte order	主机字节序	特定机器采用的整数字节序	59
+network byte order	网络字节序	网络上传输整数所用的标准字节序，即大端	59
+marshalling	编组	把数据编码成适合异构系统间传输的标准格式的过程	59
+presentation format	表示格式	人类可读的地址字符串形式，inet_pton() 中的 p	59
+hostname	主机名	连网系统的符号标识符，可能对应多个 IP 地址	59
+service name	服务名	端口号的符号表示	59
+canonical hostname	规范主机名	主机的正式或主要名称	59
+alias	别名	主机名或服务名的替代名称	59
+numbers-and-dots notation	点号分隔数字记法	inet_aton() 支持的比点分十进制更一般的地址写法	59
+sockaddr_in structure	sockaddr_in 结构	IPv4 套接字地址结构	59
+sockaddr_in6 structure	sockaddr_in6 结构	IPv6 套接字地址结构	59
+sockaddr_storage structure	sockaddr_storage 结构	足够容纳任意类型套接字地址的通用结构	59
+addrinfo structure	addrinfo 结构	getaddrinfo() 动态分配的链表节点类型	59
+hints argument	hints 参数	指向 addrinfo 结构、指定返回地址筛选条件的输入参数	59
+domain name	域名	DNS 层次中从某节点到根的所有标签以点连接而成	59
+fully qualified domain name (FQDN)	完全限定域名	FQDN，以句点结尾、可唯一标识层次中的主机	59
+anonymous root	匿名根	DNS 层次顶端的未命名节点	59
+top-level domain (TLD)	顶级域名	TLD，紧跟匿名根之下的域名节点	59
+second-level domain	二级域名	顶级域名之下的域名层级	59
+generic TLD	通用顶级域名	如 com、edu、net、org 等	59
+country TLD	国家顶级域名	按 ISO 3166-1 分配的两字符地理顶级域名	59
+zone	区域	DNS 树中由某个名称服务器负责管理的一个分支	59
+name server	名称服务器	管理 DNS 区域中名称数据库的服务器	59
+primary master name server	主名称服务器	区域的主要名称服务器	59
+slave name server	从名称服务器	为主名称服务器提供备份的名称服务器	59
+resolver library	解析器库	与本地 DNS 服务器通信以解析域名的一组库函数	59
+resolver	解析器	执行名称解析的库代码	59
+recursive request	递归请求	请求服务器完成整个解析任务的 DNS 请求	59
+iterative request	迭代请求	服务器逐级查询其他 DNS 服务器以完成解析的请求	59
+recursive resolution	递归解析	由解析器要求服务器完成全部解析工作的过程	59
+iterative resolution	迭代解析	本地服务器沿 DNS 层次逐级查询的过程	59
+Internet domain sockets library	Internet 域套接字库	本章 59.12 节封装 inetConnect() 等函数的库	59
+hostent structure	hostent 结构	gethostbyname()/gethostbyaddr() 返回的静态分配结构	59
+servent structure	servent 结构	getservbyname()/getservbyport() 返回的静态分配结构	59
+h_errno	h_errno	旧名称解析函数出错时设置的全局变量，保留原文	59
+name resolution	名称解析	把主机名或服务名转换为数字形式的过程	59
+echo service	回显服务	RFC 862 定义的回显服务，监听 UDP/TCP 端口 7	60
+preforked server	预派生服务器	启动时预先创建固定数量子进程的服务器	60
+prethreaded server	预创建线程服务器	启动时预先创建固定数量线程的服务器	60
+server pool	服务器池	预创建的一组子进程（或线程）的集合	60
+server farm	服务器群	由多台服务器系统组成、用于应对高客户端负载的集群	60
+DNS round-robin load sharing	DNS 轮转负载分担	权威名称服务器把同一域名映射到多个 IP 并轮流返回	60
+server load balancing	服务器负载均衡	由单一负载均衡服务器把客户端请求分发到服务器群成员	60
+load-balancing server	负载均衡服务器	对外呈现单一 IP、负责分发请求并检测故障的服务器	60
+server affinity	服务器亲和性	把同一客户端的请求序列定向到同一服务器以保持状态	60
+Internet superserver	因特网超级服务器	inetd 的别称，因其监管多种服务并按需启动其他服务器	60
+TCP daemon wrapper	TCP 守护进程包装器	tcpd(8)，在 exec 真正服务程序前做日志与访问控制检查	60
+authoritative name server	权威名称服务器	DNS 中负责某区域、把域名映射到 IP 的服务器	60
+partial read	部分读	流套接字上 read() 返回的字节数少于请求数的情形；总表已有 partial write（部分写）	61
+half-close	半关闭	用 shutdown() 只关闭双向通信的一个方向	61
+shutdown()	shutdown()	半关闭连接系统调用，保留原文	61
+recv()	recv()	带 flags 参数的套接字接收调用，保留原文	61
+send()	send()	带 flags 参数的套接字发送调用，保留原文	61
+sendfile()	sendfile()	在内核缓冲区与套接字间直接复制数据的系统调用，保留原文	61
+getsockname()	getsockname()	取得套接字本地地址，保留原文	61
+getpeername()	getpeername()	取得套接字对端地址，保留原文	61
+TCP_CORK	TCP_CORK	Linux 专有套接字选项，塞住输出以聚合成单个 TCP 段，保留原文	61
+TCP pseudoheader	TCP 伪首部	校验和计算中把 IP 首部字段纳入的虚拟首部	61
+urgent pointer	紧急指针	TCP 首部中指示紧急数据位置的字段	61
+urgent mode	紧急模式	TCP 实现带外数据的机制	61
+TCP segment	TCP 段	TCP 传输层的数据单元	61
+acknowledgement number	确认号	TCP 段中指明期望接收的下一字节序号的字段	61
+window size	窗口大小	TCP 段中用于流量控制的字段	61
+header length	首部长度	TCP 段首部长度字段	61
+maximum segment lifetime (MSL)	最大段生存期（MSL）	段在网络中可存活的最长时间假设值	61
+TIME_WAIT state	TIME_WAIT 状态	主动关闭方在连接终止后停留的状态，持续 2MSL	61
+active close	主动关闭	首先调用 close() 的一方所执行的关闭	61
+passive close	被动关闭	响应对端 FIN 的一方所执行的关闭	61
+TCP state machine	TCP 状态机	TCP 连接的有限状态自动机	61
+state transition diagram	状态转换图	描述 TCP 状态之间转换的图	61
+RST segment	RST 段	复位段，用于拒绝无效连接或报告错误	61
+4-tuple	四元组	{本地 IP, 本地端口, 对端 IP, 对端端口}，唯一标识一条 TCP 连接	61
+connection incarnation	连接实例	一条 TCP 连接从建立到终止的一次具体存在	61
+SO_REUSEADDR	SO_REUSEADDR	允许绑定到处于 TIME_WAIT 的本地地址的套接字选项，保留原文	61
+netstat	netstat	网络状态查看命令，保留原文	61
+tcpdump	tcpdump	网络报文抓取命令，保留原文	61
+ancillary data	辅助数据	经 sendmsg()/recvmsg() 传递的特定域控制信息，亦称 control information	61
+control information	控制信息	ancillary data 的别称	61
+recvmmsg()	recvmmsg()	一次系统调用接收多个数据报，Linux 2.6.33 新增，保留原文	61
+sendmmsg()	sendmmsg()	一次系统调用发送多个数据报，保留原文	61
+sequenced-packet socket	顺序包套接字	SOCK_SEQPACKET，兼具面向连接与保留消息边界的套接字	61
+SOCK_SEQPACKET	SOCK_SEQPACKET	顺序包套接字类型常量，保留原文	61
+Stream Control Transmission Protocol (SCTP)	流控制传输协议（SCTP）	可靠、面向连接、保留消息边界、支持多流的传输层协议	61
+Datagram Congestion Control Protocol (DCCP)	数据报拥塞控制协议（DCCP）	提供拥塞控制但不保证可靠/有序交付的传输层协议	61
+multistream support	多流支持	SCTP 在单条连接上承载多个逻辑数据流的特性	61
+sender credentials	发送方凭据	UNIX 域套接字辅助数据中携带的用户 ID、组 ID 与进程 ID	61
+passing file descriptors	传递文件描述符	经 UNIX 域套接字把打开文件描述的引用传给另一进程的技术	61
+canonical mode	规范模式	逐行处理输入并启用行编辑的终端输入模式	62
+noncanonical mode	非规范模式	不把输入聚集成行的终端输入模式	62
+terminal attribute	终端属性	termios 结构中描述的终端设置	62
+line discipline	线路规程	终端驱动中对输入输出进行处理的规则，Linux 上通常沿用终端驱动的说法	62
+special character	特殊字符	c_cc 数组定义的在输入/输出中触发特定动作的字符	62
+terminal flag	终端标志	termios 的输入、输出、控制和本地四种标志字段中的设置	62
+line speed	线路速度	终端线路的位速率	62
+terminal identification	终端标识	确定与文件描述符关联的终端设备的名称与类型	62
+I/O multiplexing	I/O 多路复用	用单个进程同时监视多个文件描述符的 I/O 模型	63
+level-triggered notification	水平触发通知	只要文件描述符处于就绪状态就持续通知	63
+edge-triggered notification	边沿触发通知	仅在文件描述符状态变化时通知一次	63
+readiness	就绪	文件描述符可进行 I/O 操作而不会阻塞的状态	63
+file descriptor set	文件描述符集合	select() 用于指定待监视描述符的 fd_set	63
+interest list	兴趣列表	epoll 实例中记录的被监视文件描述符集合	63
+epoll instance	epoll 实例	由 epoll_create() 创建、保存兴趣列表的内核对象	63
+pseudoterminal master	伪终端主设备	伪终端对的 master 端，通常由驱动终端导向程序的进程持有	64
+pseudoterminal slave	伪终端从设备	伪终端对的 slave 端，表现为终端设备	64
+terminal-oriented program	面向终端的程序	期望连接到终端设备的程序，如 vi	64
+pty pair	伪终端对	由主设备与从设备构成的成对设备	64

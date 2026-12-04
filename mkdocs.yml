@@ -71,7 +71,7 @@ not_in_nav: |
 
 # NAV:START
 nav:
-  - 第一卷　正文:
+  - 第一卷　基础与文件 I/O:
       - 第 1 章　历史与标准: chapters/ch01.md
       - 第 2 章　基本概念: chapters/ch02.md
       - 第 3 章　系统编程概念: chapters/ch03.md
@@ -85,12 +85,14 @@ nav:
       - 第 11 章　系统限制与选项: chapters/ch11.md
       - 第 12 章　系统与进程信息: chapters/ch12.md
       - 第 13 章　文件 I/O 缓冲: chapters/ch13.md
+  - 第二卷　文件系统与属性:
       - 第 14 章　文件系统: chapters/ch14.md
       - 第 15 章　文件属性: chapters/ch15.md
       - 第 16 章　扩展属性: chapters/ch16.md
       - 第 17 章　访问控制列表: chapters/ch17.md
       - 第 18 章　目录与链接: chapters/ch18.md
       - 第 19 章　监控文件事件: chapters/ch19.md
+  - 第三卷　信号与进程管理:
       - 第 20 章　信号：基本概念: chapters/ch20.md
       - 第 21 章　信号：信号处理函数: chapters/ch21.md
       - 第 22 章　信号：高级特性: chapters/ch22.md
@@ -100,6 +102,7 @@ nav:
       - 第 26 章　监控子进程: chapters/ch26.md
       - 第 27 章　程序的执行: chapters/ch27.md
       - 第 28 章　深入解析进程创建与程序执行: chapters/ch28.md
+  - 第四卷　线程与系统服务:
       - 第 29 章　线程：介绍: chapters/ch29.md
       - 第 30 章　线程：线程同步: chapters/ch30.md
       - 第 31 章　线程：线程安全与线程私有存储: chapters/ch31.md
@@ -114,6 +117,7 @@ nav:
       - 第 40 章　登录记账: chapters/ch40.md
       - 第 41 章　共享库基础: chapters/ch41.md
       - 第 42 章　共享库高级特性: chapters/ch42.md
+  - 第五卷　进程间通信:
       - 第 43 章　进程间通信概述: chapters/ch43.md
       - 第 44 章　管道与 FIFO: chapters/ch44.md
       - 第 45 章　System V IPC 简介: chapters/ch45.md
@@ -127,9 +131,16 @@ nav:
       - 第 53 章　POSIX 信号量: chapters/ch53.md
       - 第 54 章　POSIX 共享内存: chapters/ch54.md
       - 第 55 章　文件锁定: chapters/ch55.md
+  - 第六卷　套接字与终端:
       - 第 56 章　套接字：介绍: chapters/ch56.md
       - 第 57 章　套接字：UNIX 域: chapters/ch57.md
       - 第 58 章　套接字：TCP/IP 网络基础: chapters/ch58.md
+      - 第 59 章　套接字：Internet 域: chapters/ch59.md
+      - 第 60 章　套接字：服务器设计: chapters/ch60.md
+      - 第 61 章　套接字：高级主题: chapters/ch61.md
+      - 第 62 章　终端: chapters/ch62.md
+      - 第 63 章　其他 I/O 模型: chapters/ch63.md
+      - 第 64 章　伪终端: chapters/ch64.md
   - 附录:
       - 术语表: glossary.md
       - 关于本书: about.md
@@ -147,8 +158,18 @@ extra:
       link: contents/
     - text: 卷
       children:
-        - text: 第一卷　正文
+        - text: 第一卷　基础与文件 I/O
           link: chapters/ch01/
+        - text: 第二卷　文件系统与属性
+          link: chapters/ch14/
+        - text: 第三卷　信号与进程管理
+          link: chapters/ch20/
+        - text: 第四卷　线程与系统服务
+          link: chapters/ch29/
+        - text: 第五卷　进程间通信
+          link: chapters/ch43/
+        - text: 第六卷　套接字与终端
+          link: chapters/ch56/
     - text: 附录
       children:
         - text: 术语表
