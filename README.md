@@ -1,94 +1,145 @@
-# CS 教材中文译注 · 开箱即用套件
+# Linux/UNIX 系统编程接口
 
-把一本英文计算机教材（PDF）丢给 AI agent，逐章翻译成中文译注，并生成 MkDocs + Material 站点（可直接发布到 GitHub Pages）。
+**The Linux Programming Interface**
 
-## 一、最快路径
+中文译注 · Michael Kerrisk · No Starch Press, 2010 · 第 1 版
 
-1. **装依赖**（只需一次）：
-   ```bash
-   python3 -m venv .venv
-   .venv/bin/pip install -r requirements.txt
-   ```
+[书库首页](https://juanniaoxx.github.io/CS-Books-Chinese/) · [开始阅读](https://juanniaoxx.github.io/Linux-UNIX-/) · [完整目录](https://juanniaoxx.github.io/Linux-UNIX-/contents/) · [术语表](https://juanniaoxx.github.io/Linux-UNIX-/glossary/) · [GitHub 源码](https://github.com/juanniaoxx/Linux-UNIX-)
 
-2. **初始化项目**：把套件目录当工作区，原书 PDF 放在任意位置：
-   ```bash
-   python scripts/init_book.py --pdf "/path/book.pdf" \
-       --title "数据库系统概念" --en-title "Database System Concepts" \
-       --edition "第七版" --authors "Abraham Silberschatz 等" \
-       --publisher "McGraw-Hill, 2020" --dest .
-   ```
-   生成 `book.yml`（章与卷）、`mkdocs.yml`、`docs/`、`images/`、`work/` 等。
-   然后手工把 `book.yml` 里每章的 `zh: 第N章` 改成真正的中文标题（这是唯一必须手改的地方）。
+> 64 章覆盖 Linux/UNIX 系统编程全貌，示例密集，案头常备的接口手册。
 
-3. **把 `TRANSLATION_WORKFLOW.md` 整段交给 AI agent**，并把里面的
-   `{{PDF_PATH}}`、`{{SITE_DIR}}` 等占位符换成本项目的实际值。
-   agent 会按「抽取 → 裁图 → 切分 → 并行翻译 → 统稿 → 构建 → 提交」逐章推进。
+## 导读
 
-## 二、目录结构
+Michael Kerrisk 的《Linux/UNIX 系统编程接口》是系统编程领域的百科全书。64 章、6 卷，从历史与标准、文件 I/O、进程、内存、用户与权限，到信号、线程、进程间通信、套接字与终端，几乎覆盖 Linux 系统调用与库函数的全部常用面。
 
-```text
-book.yml                 卷与章的注册表（唯一的项目配置）
-mkdocs.yml               站点配置（nav 由脚本写入标记区间）
-scripts/
-  init_book.py           读 PDF 目录，生成 project 骨架
-  extract_pdf.py         按章抽取英文正文（带页码标记）
-  crop_figures.py        按图题自动裁切插图（PyMuPDF）
-  split_chapter.py       按页把一章切成若干分片
-  assemble_chapter.py    合并分片：脚注重编号、断句拼接、注号重排
-  build_site.py          生成章节页/目录/术语表/导航/封面统计
-  check_links.py         检查站内链接与锚点
-templates/               首页、关于页、mkdocs、译文规范模板
-theme/                   CSS、JS、字体、页头与 404 覆写
-docs/                    站点源（首页、关于、assets、生成物）
-images/chNN/             每章插图
-data/glossary.tsv        全书术语表（en / zh / note / chapter）
-work/                    抽取的原文、译文草稿、导读（不入库）
-```
+它的价值在于「细节密度」：每个接口的系统调用号、错误码、可移植性陷阱与可运行示例都写得很实在。适合通读建立框架，也适合在实现某个功能时按主题查阅。
 
-## 三、逐章操作（手工版）
+**适合读者**：系统程序员、运维与 SRE、后端工程师；准备深入 Linux 或做系统方向面试的读者。
 
-```bash
-# 1. 抽取一章（BOOK_PDF 也可用环境变量）
-.venv/bin/python scripts/extract_pdf.py --pdf "$BOOK_PDF" --chapter 15
+**阅读建议**
 
-# 2. 裁图（生成 images/ch15/fig-15-N.png）
-.venv/bin/python scripts/crop_figures.py --pdf "$BOOK_PDF" --chapter 15
+- 第 1–13 章是基础：历史、文件 I/O、进程、内存、用户与时间。
+- 第 14–19 章文件系统与属性，第 20–28 章信号与进程管理。
+- 第 29–42 章线程与系统服务，第 43–55 章 IPC，第 56–64 章套接字与终端。
 
-# 3. 切分（页码见 PDF 书签）
-.venv/bin/python scripts/split_chapter.py --chapter 15 \
-  --spec "A:718-729:15.1 概述/15.2 代价,B:730-747:15.4 排序/15.5 连接,C:748-764:其余"
+## 内容概览
 
-# 4. 派单翻译（见 TRANSLATION_WORKFLOW.md 的模板），草稿写到 work/drafts/ch15.partA.md 等
+第 1–64 章正文全译，共 6 卷。
 
-# 5. 写章首材料
-#    work/ch15_abstract.md（本章导读）
-#    work/ch15_intro.md（章首总述段）
-#    work/ch15_terms.tsv（新增术语，en/zh/说明）
+| 卷 | 主题 | 范围 | 篇数 |
+| --- | --- | --- | --- |
+| 第一卷 | 基础与文件 I/O | 第 1–13 章 | 13 |
+| 第二卷 | 文件系统与属性 | 第 14–19 章 | 6 |
+| 第三卷 | 信号与进程管理 | 第 20–28 章 | 9 |
+| 第四卷 | 线程与系统服务 | 第 29–42 章 | 14 |
+| 第五卷 | 进程间通信 | 第 43–55 章 | 13 |
+| 第六卷 | 套接字与终端 | 第 56–64 章 | 9 |
 
-# 6. 统稿
-.venv/bin/python scripts/assemble_chapter.py --chapter 15 --parts A,B,C
+<details>
+<summary>展开完整章目（64 篇）</summary>
 
-# 7. 构建
-.venv/bin/python scripts/build_site.py
-.venv/bin/mkdocs build --strict
-.venv/bin/mkdocs serve        # 预览 http://127.0.0.1:8000/<site_url 路径>/
-```
+**第一卷　基础与文件 I/O**
 
-## 四、质量闸门
+- 第 1 章　历史与标准
+- 第 2 章　基本概念
+- 第 3 章　系统编程概念
+- 第 4 章　文件 I/O：通用 I/O 模型
+- 第 5 章　文件 I/O：进阶
+- 第 6 章　进程
+- 第 7 章　内存分配
+- 第 8 章　用户与组
+- 第 9 章　进程凭证
+- 第 10 章　时间
+- 第 11 章　系统限制与选项
+- 第 12 章　系统与进程信息
+- 第 13 章　文件 I/O 缓冲
 
-- `mkdocs build --strict` 必须零警告；
-- `python scripts/check_links.py` 无缺失链接、无缺失锚点；
-- 截图抽查：章节页顶部、一个代码块、一幅图、一处表格、页脚；
-- 术语一致性：新词不得与 `data/glossary.tsv` 冲突；
-- 每章单独 commit，便于回滚。
+**第二卷　文件系统与属性**
 
-## 五、发布到 GitHub Pages
+- 第 14 章　文件系统
+- 第 15 章　文件属性
+- 第 16 章　扩展属性
+- 第 17 章　访问控制列表
+- 第 18 章　目录与链接
+- 第 19 章　监控文件事件
 
-1. 新建仓库，把目录推送到 `main`；
-2. 修改 `mkdocs.yml` 的 `site_url` 与 `extra.repo`；
-3. 仓库 Settings → Pages → Source 选 **GitHub Actions**；
-4. 推送后 `.github/workflows/deploy.yml` 自动构建发布。
+**第三卷　信号与进程管理**
 
-## 六、说明
+- 第 20 章　信号：基本概念
+- 第 21 章　信号：信号处理函数
+- 第 22 章　信号：高级特性
+- 第 23 章　定时器与休眠
+- 第 24 章　进程的创建
+- 第 25 章　进程的终止
+- 第 26 章　监控子进程
+- 第 27 章　程序的执行
+- 第 28 章　深入解析进程创建与程序执行
 
-译文仅供学习交流，原书版权归原作者与出版方所有。请勿将整本译文用于商业用途。
+**第四卷　线程与系统服务**
+
+- 第 29 章　线程：介绍
+- 第 30 章　线程：线程同步
+- 第 31 章　线程：线程安全与线程私有存储
+- 第 32 章　线程：线程取消
+- 第 33 章　线程：进阶
+- 第 34 章　进程组、会话与作业控制
+- 第 35 章　进程优先级与调度
+- 第 36 章　进程资源
+- 第 37 章　守护进程
+- 第 38 章　编写安全的特权程序
+- 第 39 章　能力（capabilities）
+- 第 40 章　登录记账
+- 第 41 章　共享库基础
+- 第 42 章　共享库高级特性
+
+**第五卷　进程间通信**
+
+- 第 43 章　进程间通信概述
+- 第 44 章　管道与 FIFO
+- 第 45 章　System V IPC 简介
+- 第 46 章　System V 消息队列
+- 第 47 章　System V 信号量
+- 第 48 章　System V 共享内存
+- 第 49 章　内存映射
+- 第 50 章　虚拟内存操作
+- 第 51 章　POSIX IPC 简介
+- 第 52 章　POSIX 消息队列
+- 第 53 章　POSIX 信号量
+- 第 54 章　POSIX 共享内存
+- 第 55 章　文件锁定
+
+**第六卷　套接字与终端**
+
+- 第 56 章　套接字：介绍
+- 第 57 章　套接字：UNIX 域
+- 第 58 章　套接字：TCP/IP 网络基础
+- 第 59 章　套接字：Internet 域
+- 第 60 章　套接字：服务器设计
+- 第 61 章　套接字：高级主题
+- 第 62 章　终端
+- 第 63 章　其他 I/O 模型
+- 第 64 章　伪终端
+
+</details>
+
+## 译本特色
+
+- 64 章、6 卷全译，示例与错误处理细节完整。
+- 115 幅插图、85 张表格，编号沿用原书。
+- 示例与接口细节密集，适合按主题查阅。
+- 术语首次出现写作「中文（English）」，书末[术语表](https://juanniaoxx.github.io/Linux-UNIX-/glossary/)收录 1170 条。
+- 全文可检索，支持浅色/深色模式、字号调节与阅读进度；插图可点击放大；代码块可一键复制。
+
+## 书库导航
+
+同一书架上的全部书目：
+
+| 分类 | 书目 |
+| --- | --- |
+| 系统与底层 | [操作系统：三个简单部分](https://juanniaoxx.github.io/OSTEP_Chinese/) · [UNIX 环境高级编程](https://juanniaoxx.github.io/APUN-Chinese/) · **Linux/UNIX 系统编程接口** |
+| C++ 语言与工程 | [C++ Primer 第 5 版](https://juanniaoxx.github.io/C-Primer_Chinese/) · [Effective C++ 双卷中文译注](https://juanniaoxx.github.io/Effective-morden-C-Chinese-Version/) · [C++ 模板：完整指南](https://juanniaoxx.github.io/Cpp_Templates-Chinese-Version/) · [C++ 并发编程实战](https://juanniaoxx.github.io/C-Concurrency-in-Action-Chinese-Version/) · [STL源码剖析](https://juanniaoxx.github.io/STL-/) |
+| 数据、网络与算法 | [数据库系统概念](https://juanniaoxx.github.io/CMU15445_Book/) · [数据密集型应用系统设计](https://juanniaoxx.github.io/DDIA-Chinese/) · [计算机网络：自顶向下方法](https://juanniaoxx.github.io/ComputerNetwork_Top_to_Down_Chinese/) · [破解编程面试：189 道编程题与解答](https://juanniaoxx.github.io/CTCI-Chinese-Version/) |
+
+## 版权说明
+
+本书译文仅供学习交流。原书版权归 Michael Kerrisk 与 No Starch Press, 2010 所有，请勿用于商业用途。

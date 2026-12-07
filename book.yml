@@ -4,8 +4,8 @@ book:
   edition: 第 1 版
   authors: Michael Kerrisk
   publisher: No Starch Press, 2010
-  site_url: https://example.github.io/book/
-  repo: 
+  site_url: https://juanniaoxx.github.io/Linux-UNIX-/
+  repo: https://github.com/juanniaoxx/Linux-UNIX-
 volumes:
   - {"no": "第一卷", "zh": "基础与文件 I/O", "en": "Fundamentals and File I/O"}
   - {"no": "第二卷", "zh": "文件系统与属性", "en": "File Systems and File Attributes"}
