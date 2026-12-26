@@ -34,6 +34,7 @@ theme:
         name: 切换到浅色模式
   features:
     - navigation.sections
+    - navigation.indexes
     - navigation.top
     - navigation.footer
     - navigation.tracking
@@ -141,7 +142,14 @@ nav:
       - 第 60 章　套接字：服务器设计: chapters/ch60.md
       - 第 61 章　套接字：高级主题: chapters/ch61.md
       - 第 62 章　终端: chapters/ch62.md
-      - 第 63 章　其他 I/O 模型: chapters/ch63.md
+      - 第 63 章　其他 I/O 模型:
+          - "章首与导读": chapters/ch63/index.md
+          - "63.1 概述": chapters/ch63/631-概述.md
+          - "63.2 I/O 多路复用": chapters/ch63/632-io-多路复用.md
+          - "63.3 信号驱动 I/O": chapters/ch63/633-信号驱动-io.md
+          - "63.4 epoll API": chapters/ch63/634-epoll-api.md
+          - "63.5 等待信号与文件描述符": chapters/ch63/635-等待信号与文件描述符.md
+          - "63.6 总结": chapters/ch63/636-总结.md
       - 第 64 章　伪终端: chapters/ch64.md
   - 附录:
       - 术语表: glossary.md
@@ -185,3 +193,4 @@ extra_css:
 
 extra_javascript:
   - assets/js/book.js
+  - assets/js/chapter-redirect.js
