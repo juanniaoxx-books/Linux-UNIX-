@@ -193,4 +193,5 @@ extra_css:
 
 extra_javascript:
   - assets/js/book.js
+  - assets/js/footnote.js
   - assets/js/chapter-redirect.js
